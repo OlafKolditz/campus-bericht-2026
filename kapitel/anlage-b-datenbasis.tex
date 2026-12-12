@@ -1,0 +1,648 @@
+% =====================================================================
+%  Anlage B: Geologische und hydrogeologische Datenbasis
+%  Grundlage: „geologie-zusammenfassung_v3.pdf“ (Stand 11.12.2026)
+% =====================================================================
+\chapter{Geologische und hydrogeologische Datenbasis}\label{anl:datenbasis}
+
+% Kurzschreibweisen für diese Anlage
+\newcommand{\lam}{$\lambda$}
+\newcommand{\cv}{$c_v$}
+\newcommand{\kf}{$k_f$}
+\newcommand{\promille}{\,\textperthousand}
+
+\begin{kernaussagen}[Standort und Datenstand]
+\begin{itemize}
+  \item \textbf{Standort:} UFZ-Campus Permoserstraße, Leipzig; E~320905 / N~5692110
+        (UTM~33N, ETRS89, EPSG:25833); Geländeoberkante (GOK) \SI{125,0}{m}~NHN.
+  \item \textbf{Grundwasserflurabstand:} \SI{12,03}{m} (Ruhewasserstand der Bohrung B~7/6/1997
+        am 12.11.1997, \SI{29}{m} nördlich der Feldmitte); 2017 und 2023 rund \SI{11,3}{m}
+        (Abschnitt~\ref{anl:gw-campus}).
+  \item \textbf{Datenstand:} 11.12.2026. Eigene Auswertungen veröffentlichter Daten sind als
+        solche gekennzeichnet; die Quellen sind in Abschnitt~\ref{anl:quellen} zusammengestellt.
+\end{itemize}
+\end{kernaussagen}
+
+Diese Anlage stellt die verfügbaren geologischen, thermischen und hydrogeologischen Daten
+für den Standort des geplanten Erdwärmesondenfeldes zusammen. Sie ist die Datengrundlage
+für das Standortmodell (Kapitel~\ref{kap:standortmodell}) und die Planung der
+geophysikalischen Erkundung (Kapitel~\ref{kap:geophysik}).
+
+% =====================================================================
+\section{Schichtenaufbau}\label{anl:schichten}
+
+Grundlage ist das hydrogeologische 3D-Landesmodell HYK50 des LfULG \parencite{HYK50},
+ein rasterbasiertes Säulenmodell mit \SIrange{25}{50}{m} Rasterweite über die obersten
+\SIrange{200}{250}{m} unter Gelände. Die Einheiten werden über einen fünfstelligen
+Schlüssel (HYE) geführt.
+
+Das Normalprofil des Gebiets umfasst elf Einheiten, von denen neun am Standort ausgebildet
+sind (Tabelle~\ref{tab:anl-hyk50}). Nicht ausgebildet sind die Grundmoräne S2 (Bruckdorfer
+Vorstoß, HYE~14160) und der Flözkomplex Bitterfeld (HYE~22333). Da das Bitterfelder Flöz hier
+auskeilt, grenzen im HYK50 der quartäre und der tertiäre Grundwasserleiter unmittelbar
+aneinander und bilden ein zusammenhängendes hydraulisches System. Die Bohrung B~7/6/1997
+(\SI{29}{m} nördlich der Feldmitte) endet unter der Mittelterrasse jedoch in Ton der
+Spremberg-Formation unbekannter Mächtigkeit; die unmittelbare Verbindung ist am Feld daher
+nicht belegt (Abschnitt~\ref{anl:bohrungen}).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l r >{\raggedright\arraybackslash}p{27mm} >{\raggedright\arraybackslash}p{27mm}@{}}
+\tabkopf \tk{HYE} & \tk{Einheit} & \tk{Tiefe u.\ GOK [m]} & \tk{Mächt.\ [m]} & \tk{Petrographie} & \tk{Hydraul.\ Funktion} \\
+11100 & Anthropogene Bildungen, undifferenziert & 0,00--2,04 & 2,04 & Aufschüttung & Mischtyp \\
+\rowcolor{campushell}
+14202 & Fluviatile/glazifluviatile Sedimente, Drenthe-Stadium & 2,04--4,24 & 2,20 & Sand, schwach schluffig/tonig, verzahnt mit Kies & Grundwasserleiter (hier ungesättigt) \\
+14270 & Grundmoräne S1 (Zeitzer Phase) & 4,24--8,53 & 4,29 & Geschiebemergel, z.\,T. Geschiebelehm & Grundwasser\-geringleiter \\
+\rowcolor{campushell}
+14510 & Tiefere Mittelterrasse (TMT) & 8,53--23,15 & 14,62 & Kies & Grundwasserleiter \\
+23120 & Cottbus-Formation, ungegliedert & 23,15--48,68 & 25,53 & Kies, Sand; z.\,T. Schluff, tonig & Grundwasserleiter \\
+\rowcolor{campushell}
+23210 & Rupelschluff, Muschelschluff, Septarienton (Böhlen-Fm.) & 48,68--62,25 & 13,57 & Schluff, feinsandig; mit Ton und Braunkohle & Grundwasser\-geringleiter \\
+23235 & Flöz 4 (\enquote{Oberflözkomplex}; Gröbers, Dieskau, Lochau) & 62,25--72,73 & 10,48 & Braunkohle mit Zwischenmitteln & Grundwasser\-geringleiter \\
+\rowcolor{campushell}
+24121 & Liegendes Flözkomplex 4, überwiegend rollig (\enquote{Rupelbasissand}) & 72,73--76,53 & 3,80 & Sand; z.\,T. Schluff & Grundwasserleiter \\
+88330 & (Meta-)Grauwacke, Leipzig/Kamenz-Gruppe; Vendium/Ediacara & ab 76,53 & -- & (Meta-)Grauwacke & Grundwasser\-geringleiter \\
+\bottomrule
+\end{tabularx}
+\caption{Schichtenaufbau am Standort nach HYK50 \parencite{HYK50}.}
+\label{tab:anl-hyk50}
+\end{table}
+
+Die Einheiten 11100 bis 14510 sind quartäres Lockergestein, 23120 bis 24121 tertiäres
+Lockergestein; 88330 ist Festgestein (Metamorphit). Die Oberkante der (Meta-)Grauwacke streut
+im regionalen Modell zwischen \SI{34}{m} und \SI{127}{m} u.\,GOK; am Standort liegt sie bei
+\SI{76,53}{m} (\SI{48,47}{m}~NHN). Ob dort unverwitterte (Meta-)Grauwacke oder eine
+kaolinisierte Verwitterungszone ansteht, ist offen (Abschnitt~\ref{anl:bohrungen}).
+
+% ---------------------------------------------------------------------
+\subsection{Abgleich mit Bohrungen und älteren Kartenwerken}\label{anl:bohrungen}
+
+\emph{Eigene Auswertung} der Bohrungen am Campus und im Umkreis von etwa \SI{3}{km}
+\parencite{LfULG-Bohrungen,GK25-Leipzig}. Die HYK50-Werte in Tabelle~\ref{tab:anl-hyk50}
+bleiben unverändert; die Bohrungen zeigen, wo und wie weit sie am Feld unsicher sind.
+Entfernung und Richtung beziehen sich auf den Standortpunkt.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm} >{\raggedright\arraybackslash}p{17mm} >{\raggedright\arraybackslash}X@{}}
+\tabkopf \tk{Bohrung} & \tk{Lage} & \tk{Befund} \\
+B 7/6/1997, \enquote{Grundwasserbrunnen in Leipzig, Permoser Str.} (\SI{24}{m}) & \SI{29}{m} N der Feldmitte &
+  saaleglaziale Sande und Geschiebemergel 0--9,30\,m (Leipziger Phase, Bruckdorfer Vorstoß, Zeitzer Phase; zuunterst Geschiebemergel 8,00--9,30\,m); TMT 9,30--23,20\,m (Mittelsand, sandiger Kies, Schluff-/Tonlage 15,80--16,30\,m); Ton der Spremberg-Fm.\ 23,20--24,00\,m (Endteufe). Wasser angetroffen bei 9,22\,m, Ruhewasserstand 12,03\,m am 12.11.1997 \\
+\rowcolor{campushell}
+GWM 16/02-UP, Permoserstr.~15 (2002, \SI{27}{m}) & 0,37\,km, 105° &
+  Aufschüttung 0--1,5\,m; Geschiebemergel 1,5--9,5\,m ohne Sandlage; Kies 9,5--21,0\,m (Schlufflage 14,0--14,5\,m); flintfreier Kies 21--22\,m, Grobsand 22--25\,m, kohliger Feinsand 25--27\,m (Tertiär, fraglich); Filter 23--26\,m \\
+EWS Eisenbahnstr.~172 (2017, \SI{124}{m}) & 0,97\,km, 213° &
+  Flöz 12,0\,m (66--78\,m), darüber 4\,m kohliger Schluff; darunter $\geq$\,46\,m Fein- bis Mittelsand, Grundgebirge nicht erreicht \\
+\rowcolor{campushell}
+Bohrloch 11 der GK25, Schönefeld (1892, \SI{122}{m}) & 1,32\,km, 309° &
+  Flöz 19,5\,m (Oberkante 67,4\,m~NN); darunter 54,5\,m Ton, in der Datenbank als Vendium eingestuft, also kaolinisierte (Meta-)Grauwacke; Oberkante 47,9\,m~NN \\
+EWS Schloss Schönefeld (2011, \SI{130}{m}) & 1,68\,km, 300° &
+  Flöz 20\,+\,2\,m; darunter 24\,m Feinsand und Feinkies; Grauwacke ab 102\,m \\
+\rowcolor{campushell}
+Wismut-Bohrung (1970, \SI{145}{m}) & 1,91\,km, 79° &
+  kein Flöz verzeichnet (grobes Profil); Granit ab 138\,m \\
+Kartierungsbohrung Berliner Str.\ (1961, \SI{288}{m}) & 2,64\,km, 279° &
+  Flöz 6,1\,m; 8,1\,m Schluff/Ton; Kaolin 64,2--86,0\,m (Oberkante 47,5\,m~NN), darunter Grauwacke/Siltstein \\
+\rowcolor{campushell}
+Bohrloch 19 der GK25, N Heiterblick (1925, \SI{76}{m}) & 3,2\,km, 43° &
+  Kies 13,50--27,90\,m (14,40\,m); Flöz 0,4\,m; darunter 6,25\,m \enquote{Weißliegendes}, ab 74,80\,m \enquote{Rotliegendes} (Oberkarbon) \\
+\bottomrule
+\end{tabularx}
+\caption{Bohrungen am Campus und im Umkreis von etwa \SI{3}{km} (eigene Auswertung).}
+\label{tab:anl-bohrungen}
+\end{table}
+
+Die Stratigraphie der Bohrmeister-Profile (EWS 2011, 2017) ist unzuverlässig; ausgewertet ist
+ihre Lithologie in \SI{2}{m}-Schritten. Die Lage der GK25-Bohrlöcher ist auf der
+georeferenzierten Karte von 1926 bestimmt (Fehler ca.\ $\pm$\SI{100}{m}; Bohrloch~11 stimmt mit
+der Datenbank auf etwa \SI{35}{m} überein).
+
+\paragraph{Folgerungen (eigene Auswertung)}
+\begin{itemize}
+  \item \textbf{Tiefere Mittelterrasse (HYE 14510).} Die Oberkante ist bei \SI{9,30}{m}
+    (B~7/6/1997) bzw.\ \SI{9,5}{m} (GWM~16) erbohrt, gegenüber \SI{8,53}{m} im HYK50; die Basis bei
+    \SI{23,20}{m} (B~7/6/1997) stimmt mit dem HYK50 (\SI{23,15}{m}) überein, in GWM~16 liegt sie bei
+    \SIrange{21}{22}{m}. Beide Bohrungen zeigen eine etwa \SI{0,5}{m} mächtige Schluff-/Tonlage im
+    Kies. Die GK25 beschreibt bei Paunsdorf, Altsellerhausen und Schönefeld \SIrange{1}{1,5}{m}
+    älteren Geschiebelehm zwischen zwei Muldeschottern. Das HYK50 führt keine solche Trennlage
+    (mögliche vertikale Anisotropie).
+  \item \textbf{Drenthe-Sand (HYE 14202) und Grundmoräne S2.} GWM~16 zeigt zwischen \SI{1,5}{m}
+    und \SI{9,5}{m} durchgehend Geschiebemergel ohne Sandlage. B~7/6/1997 führt im selben
+    Tiefenbereich Sande und Geschiebemergel und ordnet einen Teil dem Bruckdorfer Vorstoß zu, der
+    nach HYK50 am Standort nicht ausgebildet ist. Die Karte von 1926 zeigt am Standort
+    Geschiebelehm an der Oberfläche, am Rand eines Geschiebesand-Feldes.
+  \item \textbf{Verbindung Quart\_AQ--Tert\_AQ1.} B~7/6/1997 endet unter der Mittelterrasse in Ton
+    der Spremberg-Formation unbekannter Mächtigkeit. GWM~16 zeigt unter dem Kies flintfreien Kies
+    und Grobsand, die noch Grundwasserleiter sein können. Die im HYK50 unmittelbare Verbindung
+    ist am Feld daher nicht belegt.
+  \item \textbf{Flöz 4 (HYE 23235).} Die Mächtigkeit schwankt im Umkreis von \SI{3}{km} stark:
+    \SIrange{19,5}{22}{m} bei Schönefeld (\SIrange{1,3}{1,7}{km} NW), \SI{12}{m} \SI{1,0}{km} SW
+    (die nächste Flözbohrung), \SI{6,1}{m} \SI{2,6}{km} W, kein Flöz verzeichnet \SI{1,9}{km} E,
+    \SI{0,4}{m} \SI{3,2}{km} NE. Nach Osten und Nordosten nimmt sie ab; die GK25 beschreibt ein
+    Flöz, das nach Osten schwächer wird und nach Nordosten Richtung Taucha auskeilt. Der
+    HYK50-Wert von \SI{10,48}{m} passt in dieses Bild; plausibel am Standort sind etwa
+    \SIrange{8}{16}{m}. Die Flözoberkante streut innerhalb von \SI{2}{km} um etwa $\pm$\SI{10}{m}
+    (\SIrange{52}{67}{m}~NN).
+  \item \textbf{Rupelschluff (HYE 23210).} Nach der GK25 ist das marine Mitteloligozän bei Leipzig
+    \enquote{durchweg sehr sandig}; bei Heiterblick \SI{4,30}{m} Sand, \SI{11,30}{m} sandiger Ton und
+    \SI{1,45}{m} Sand über dem Flöz. Die Einheit ist damit sandiger als die Petrographie im HYK50
+    angibt und hydraulisch möglicherweise eine zusätzliche durchströmte Lage.
+  \item \textbf{Liegendes Flözkomplex 4 (HYE 24121).} Im Umkreis von \SI{3}{km} gibt es zwei
+    Endglieder: direkt unter dem Flöz kaolinisierte (Meta-)Grauwacke bzw.\
+    \enquote{Weißliegendes} ohne Sand (1892, 1961, 1925) oder mächtiger Sand unter dem Flöz
+    (2011: \SI{24}{m}; 2017: $\geq$\,\SI{46}{m}), der bis in über \SI{100}{m} Tiefe reicht. Die
+    \SI{3,80}{m} Sand des HYK50 entsprechen einem der beiden Endglieder.
+  \item \textbf{(Meta-)Grauwacke (HYE 88330).} Die HYK50-Oberkante am Standort
+    (\SI{48,47}{m}~NHN) liegt auf derselben Höhe wie die Kaolinoberkante in Bohrloch~11
+    (\SI{47,9}{m}~NN) und in der Bohrung Berliner Str.\ (\SI{47,5}{m}~NN). Sie ist wahrscheinlich die
+    Oberkante der Verwitterungszone, nicht unverwitterte (Meta-)Grauwacke. Wo Kaolin erbohrt ist,
+    ist er \SI{21,8}{m} bis über \SI{54,5}{m} mächtig; am Standort wäre er dann von \SI{76,53}{m}
+    bis in mindestens rund \SI{98}{m} Tiefe zu erwarten. Die Bohrungen 2011 und 2017 zeigen in
+    diesem Niveau Sand statt Kaolin; die Kaolinvariante ist daher eine Spanne, kein Befund.
+    Wärmeleitfähigkeit ab \SI{76,53}{m} (wassergesättigt): \SI{2,6}{W/(m.K)} (unverwitterte
+    (Meta-)Grauwacke, \cite[Tab.~10]{Reinhardt2020}), \SI{2,0}{W/(m.K)} (verwittert, teilweise
+    kaolinisiert; Schätzwert), \SI{1,7}{W/(m.K)} (Ton wassergesättigt, \cite{VDI4640-1},
+    Mittelwert), \SI{1,5}{W/(m.K)} als unteres Ende.
+\end{itemize}
+
+% =====================================================================
+\section{Thermische und hydraulische Kennwerte am Standort}\label{anl:kennwerte}
+
+\lam{} und \cv{} stammen aus \textcite[Tab.~10]{Reinhardt2020} (geothermische Eigenschaften der
+Modellschichten, Modellgebiet Leipzig), \kf{} und nutzbare Porosität aus Tab.~9 desselben
+Hefts, die Durchlässigkeitsklasse aus dem HYK50. Für Quart\_AQ liegen Standortmessungen vor
+\parencite{Seibertz2016}. Die Bezeichnungen in der ersten Spalte sind die projektintern
+verwendeten Namen der Modellschichten.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l c c l >{\raggedright\arraybackslash}X c@{}}
+\tabkopf \tk{Schicht} & \tk{HGK/HYE} & \tk{\lam{} [W/(m\,K)]} & \tk{\cv{} [MJ/(m³\,K)]} & \tk{\kf{} [m/s]} & \tk{Durchlässigkeitsklasse (HYK50)} & \tk{$n$ [--]} \\
+Soil        & 0/11100  & 0,3        & 1,6 & \num{1.0e-6}            & stark variabel                         & 0,20 \\
+\rowcolor{campushell}
+Drenthe     & 4/14202  & 2,4        & 2,5 & \num{1.0e-4}            & mäßig--mittel (\num{1e-5}\dots\num{1e-3}) & 0,15 \\
+Schluff\_Deck & 5/14270 & 2,4       & 2,5 & \num{1.0e-8}            & äußerst gering--gering (<\,\num{1e-5}) & 0,05 \\
+\rowcolor{campushell}
+Quart\_AQ   & 6/14510  & 2,1\textsuperscript{1} & 2,5 & \num{3.0e-4}\textsuperscript{1} & hoch--sehr hoch (>\,\num{1e-3}) & 0,25\textsuperscript{1} \\
+Tert\_AQ1   & 10/23120 & 2,4        & 2,4 & \num{1.0e-4}            & mäßig--mittel (\num{1e-5}\dots\num{1e-3}) & 0,15 \\
+\rowcolor{campushell}
+Schluff     & 11/23210 & 1,7        & 2,4 & \num{1.0e-6}            & stark variabel                         & 0,05 \\
+BKFZ        & 12/23235 & 0,6        & 1,8 & \num{1.0e-6}            & äußerst gering--gering (<\,\num{1e-5}) & 0,05 \\
+\rowcolor{campushell}
+Tert\_AQ2   & 13/24121 & 2,0        & 2,5 & \num{5.0e-4}\textsuperscript{2} & gering--mäßig (\num{1e-6}\dots\num{1e-4}) & 0,15 \\
+Grauwacke   & 15/88330 & 2,6        & 2,2 & \num{5.0e-8}            & äußerst gering--gering (<\,\num{1e-5}) & 0,05 \\
+\bottomrule
+\end{tabularx}
+\caption{Thermische und hydraulische Kennwerte der Modellschichten am Standort.
+\textsuperscript{1}\,Standortmessung (Tabelle~\ref{tab:anl-seibertz}).
+\textsuperscript{2}\,Wert aus \textcite[Tab.~9]{Reinhardt2020}; die Durchlässigkeitsklasse
+derselben Einheit im HYK50 reicht nur bis \num{1e-4} (Abschnitt~\ref{anl:luecken}).}
+\label{tab:anl-kennwerte}
+\end{table}
+
+Für Quart\_AQ wurden statt der Tabellenwerte Standortmessungen auf dem Campus angesetzt
+\parencite{Seibertz2016}:
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{35mm} >{\raggedright\arraybackslash}p{27mm}@{}}
+\tabkopf \tk{Größe} & \tk{Seibertz et al.\ (2016)} & \tk{Ansatz in Tab.~\ref{tab:anl-kennwerte}} & \tk{LfULG 15/2020} \\
+\lam & \SIrange{2,0}{2,2}{W/(m.K)}, KD2-Pro an Direct-Push-Linerproben aus \SIrange{10}{13,2}{m} & \SI{2,1}{W/(m.K)} & Tab.~10: 2,4 \\
+\rowcolor{campushell}
+\kf & Transmissivität \SI{3,3e-3}{m^2/s} aus fünf DP-Slug-Tests über \SIrange{10,11}{14,28}{m}, entsprechend $K_\text{eff} = \SI{7,9e-4}{m/s}$ & \SI{3,0e-4}{m/s} (abgeleitet) & Tab.~9: \num{1.0e-4} \\
+Porosität & 0,25, gesättigter volumetrischer Wassergehalt & 0,25 (Gesamtporosität, nicht nutzbare Porosität) & Tab.~9: 0,15 (nutzbare Porosität) \\
+\bottomrule
+\end{tabularx}
+\caption{Standortmessungen für Quart\_AQ im Vergleich zu den Tabellenwerten.}
+\label{tab:anl-seibertz}
+\end{table}
+
+Der \kf-Schichtwert ist transmissivitätserhaltend über \SI{14,62}{m} abgeleitet, mit dem
+Tab.-9-Wert für die \SI{10,45}{m} außerhalb des Testintervalls:
+\begin{equation*}
+  k_f = \frac{\num{3.3e-3} + 10{,}45 \cdot \num{1.0e-4}}{14{,}62}\,\si{m/s}
+      \approx \SI{3,0e-4}{m/s} .
+\end{equation*}
+
+\emph{Unabhängige Stütze (eigene Auswertung):} Die Pumpversuche bei Paunsdorf (1917--24,
+GK25 Blatt Leipzig) ergeben aus der spezifischen Ergiebigkeit (\SIrange{2,00}{4,83}{L/s} je
+Meter Absenkung) nach Logan $T \approx \SIrange{2,4e-3}{5,9e-3}{m^2/s}$, über \SI{14,62}{m}
+also $k_f \approx \SIrange{1,7e-4}{4,0e-4}{m/s}$. Das ist eine Größenordnung; Brunnenverluste
+machen es zu einer unteren Schranke.
+
+Am Standort liegt der Grundwasserspiegel innerhalb der Tieferen Mittelterrasse, bei
+\SI{12,03}{m} im November 1997 und rund \SI{11,3}{m} in den Jahren 2017 und 2023
+(Abschnitt~\ref{anl:gw-campus}). Auch für die darüber liegenden Schichten (Drenthe,
+Grundmoräne S1) sind die Werte aus Tab.~10 angesetzt.
+
+\paragraph{Abgeleitete Kennzahlen (eigene Auswertung)}
+\begin{itemize}
+  \item Über \SI{90}{m} Sondenlänge beträgt die volumetrische Wärmekapazität im Mittel
+        \SI{2,31}{MJ/(m^3.K)}.
+  \item Im Intervall \SIrange{62}{99}{m} trägt das Braunkohlenflöz (\lam~0,6) rund
+        \SI{62}{\percent} des thermischen Widerstands (17,5 von \SI{28,2}{m^2.K/W}); der Widerstand
+        des Gesamtintervalls entspricht einer effektiven Wärmeleitfähigkeit von
+        $\lambda_\text{eff} \approx \SI{1,31}{W/(m.K)}$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Modellschichten des Modellgebiets Leipzig}\label{anl:modellschichten}
+
+Vollständige Schichtenfolge nach \textcite[Tab.~9 und 10]{Reinhardt2020}. Am Standort
+ausgebildete Schichten sind fett gesetzt.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{40mm} >{\raggedright\arraybackslash}X c c l c@{}}
+\tabkopf \tk{HGK} & \tk{Schicht} & \tk{Lithologie} & \tk{\lam{} [W/(m\,K)]} & \tk{\cv{} [MJ/(m³\,K)]} & \tk{\kf{} [m/s]} & \tk{$n_\text{nutzb}$ [--]} \\
+\textbf{0} & \textbf{Anthropogene Bildungen} & Aufschüttung & \textbf{0,3} & \textbf{1,6} & \textbf{\num{1.0e-6}} & \textbf{0,20} \\
+\rowcolor{campushell}
+1 & Nach- bis Vorschüttbildungen & Sand, Kies & 0,4 & 1,4 & \num{5.0e-3} & 0,22 \\
+2 & Grundmoräne S2 (Breitenfelder Vorstoß) & Geschiebemergel und -lehm & 0,5 & 1,5 & \num{1.0e-6} & 0,05 \\
+\rowcolor{campushell}
+3 & Grundmoräne S2 (Bruckdorfer Vorstoß) & Geschiebemergel und -lehm & 1,45 & 1,5 & \num{1.0e-8} & 0,05 \\
+\textbf{4} & \textbf{Drenthe-Stadium} & Sand, Kies & \textbf{2,4} & \textbf{2,5} & \textbf{\num{1.0e-4}} & \textbf{0,15} \\
+\rowcolor{campushell}
+\textbf{5} & \textbf{Grundmoräne S1} & Geschiebemergel und -lehm & \textbf{2,4} & \textbf{2,5} & \textbf{\num{1.0e-8}} & \textbf{0,05} \\
+\textbf{6} & \textbf{Tiefere Mittelterrasse} & Sand, Kies & \textbf{2,4} & \textbf{2,5} & \textbf{\num{1.0e-4}} & \textbf{0,15} \\
+\rowcolor{campushell}
+7 & Nachschüttsedimente undiff., E2 & Sand, Kies, Schluff, Ton & 2,0 & 2,45 & \num{1.0e-4} & 0,15 \\
+8 & Bitterfelder Decktonkomplex & Ton, Schluff, Sand, Kies, Braunkohle & 1,7 & 2,4 & \num{1.0e-6} & 0,05 \\
+\rowcolor{campushell}
+9 & Flözkomplex Bitterfeld & Sand, Kies, Schluff, Ton, Braunkohle & 2,0 & 2,45 & \num{1.0e-5} & 0,10 \\
+\textbf{10} & \textbf{Cottbus-Formation} & Sand, wenig Braunkohle & \textbf{2,4} & \textbf{2,4} & \textbf{\num{1.0e-4}} & \textbf{0,15} \\
+\rowcolor{campushell}
+\textbf{11} & \textbf{Rupelschluff, Muschelschluff, Septarienton} & Schluff, Ton, Sand & \textbf{1,7} & \textbf{2,4} & \textbf{\num{1.0e-6}} & \textbf{0,05} \\
+\textbf{12} & \textbf{Flöz 4 (Gröbers)} & Braunkohle & \textbf{0,6} & \textbf{1,8} & \textbf{\num{1.0e-6}} & \textbf{0,05} \\
+\rowcolor{campushell}
+\textbf{13} & \textbf{Liegendes Flözkomplex 4} & Sand, Schluff & \textbf{2,0} & \textbf{2,5} & \textbf{\num{5.0e-4}} & \textbf{0,15} \\
+14 & Klastische Folgen (Molasse) & Konglomerat, Sandstein, Schieferton & 2,3 & 2,2 & \num{5.0e-4} & 0,05 \\
+\rowcolor{campushell}
+\textbf{15} & \textbf{Grauwacke} & Grauwacke, untergeordnet Pelitlagen & \textbf{2,6} & \textbf{2,2} & \textbf{\num{5.0e-8}} & \textbf{0,05} \\
+\bottomrule
+\end{tabularx}
+\caption{Modellschichten des Modellgebiets Leipzig nach \textcite{Reinhardt2020}.}
+\label{tab:anl-modellschichten}
+\end{table}
+
+% =====================================================================
+\section{Regionales Vergleichsprofil: Region Y (Raum Leipzig)}\label{anl:regiony}
+
+\textcite{Richter2015} geben ein generalisiertes Musterprofil des Großraums Leipzig mit
+eigenem Kennwertsatz an (Tabelle~\ref{tab:anl-regiony}); die Werte sind nicht mit denen aus
+\textcite{Reinhardt2020} identisch. Der Bericht weist darauf hin, dass an realen
+Einzelstandorten Abweichungen der Schichtmächtigkeiten und Eigenschaften zu erwarten sind.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X r c c l c c@{}}
+\tabkopf \tk{Teufe [m]} & \tk{Gestein} & \tk{$\rho$ [kg/m³]} & \tk{$n$ [--]} & \tk{$n_\text{nutzb}$ [--]} & \tk{\kf{} [m/s]} & \tk{\lam{} tr/ges} & \tk{\cv{} tr/ges} \\
+0--1   & Boden, sandig   & 2100 & 0,40 & 0,20 & \num{2.0e-4} & 0,3 / 1,2 & 1,6 / 2,0 \\
+\rowcolor{campushell}
+1--6   & Kies            & 2000 & 0,30 & 0,22 & \num{1.0e-3} & 0,4 / 1,8 & 1,4 / 2,5 \\
+6--10  & Geschiebemergel & 2300 & 0,30 & 0,05 & \num{1.0e-6} & 0,5 / 2,1 & 1,5 / 2,5 \\
+\rowcolor{campushell}
+10--17 & Sand            & 2100 & 0,25 & 0,15 & \num{2.0e-4} & 0,4 / 2,4 & 1,6 / 2,2 \\
+17--25 & Kies            & 2000 & 0,16\textsuperscript{a} & 0,22 & \num{1.0e-3} & 0,4 / 1,8 & 1,4 / 2,5 \\
+\rowcolor{campushell}
+25--30 & Ton             & 2200 & 0,30 & 0,05 & \num{1.0e-9} & 0,5 / 1,7 & 1,5 / 2,6 \\
+30--35 & Braunkohle      & 1200 & 0,30 & 0,05 & \num{5.0e-6} & 0,3 / 0,6 & 1,8 / 2,0 \\
+\rowcolor{campushell}
+35--45 & Sand            & 2100 & 0,25 & 0,15 & \num{4.0e-4} & 0,4 / 2,4 & 1,6 / 2,2 \\
+45--50 & Braunkohle      & 1200 & 0,30 & 0,05 & \num{5.0e-6} & 0,3 / 0,6 & 1,8 / 2,0 \\
+\rowcolor{campushell}
+50--80 & Schluff         & 2100 & 0,30 & 0,05 & \num{5.0e-7} & 0,5 / 1,7 & 1,5 / 2,1 \\
+> 80   & Grauwacke       & 2500 & 0,25 & 0,05 & \num{1.0e-8} & 2,6\textsuperscript{b} & 1,6\textsuperscript{b} \\
+\bottomrule
+\end{tabularx}
+\caption{Musterprofil der Region Y nach \textcite[Tab.~4]{Richter2015}; \lam{} in W/(m\,K) und
+\cv{} in MJ/(m³\,K), jeweils trocken/gesättigt.
+\textsuperscript{a}\,Die Quelle gibt hier eine Gesamtporosität unter der nutzbaren Porosität an;
+die gleichartige Kieslage darüber hat 0,30.
+\textsuperscript{b}\,Für die Grauwacke nennt der Bericht nur je einen Wert.}
+\label{tab:anl-regiony}
+\end{table}
+
+Randbedingungen des Modellbetriebs Region Y: Lockergesteinsbasis \SI{80}{m} u.\,GOK;
+Grundwasserflurabstand \SI{12}{m}; oberer Grundwasserleiter \SIrange{10}{25}{m}
+(ungespannt), unterer Grundwasserleiter \SIrange{35}{45}{m} (gespannt); generelle
+Fließrichtung Süd nach Nord; Grundwassergefälle 1\promille{} (pauschalisierte Annahme);
+signifikante Grundwasserbewegung nur im Lockergestein.
+
+Am Standort sind Lockergesteinsbasis (\SI{76,53}{m}) und Gesamtmächtigkeit der Braunkohle
+(\SI{10,48}{m}) ähnlich; die Braunkohle liegt jedoch deutlich tiefer
+(\SIrange{62,25}{72,73}{m} gegenüber \SIrange{30}{50}{m}).
+
+% =====================================================================
+\section{Untergrundtemperaturen}\label{anl:temperaturen}
+
+\subsection{Temperaturlogs im Stadtgebiet}
+
+\textcite[Anlage~3]{Reinhardt2020} enthält zwei Temperaturlogs aus derselben Kampagne,
+gemessen in errichteten, aber nicht angeschlossenen Erdwärmesonden
+(Tabelle~\ref{tab:anl-logs}).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{40mm} X X@{}}
+\tabkopf \tk{} & \tk{Seehausener Allee} & \tk{Amselweg} \\
+Entfernung zum Standort & \SI{1,8}{km} & \SI{1,7}{km} \\
+\rowcolor{campushell}
+Endteufe & \SI{99}{m} & \SI{69}{m} \\
+Messdatum & 13.11.2018 & 29.10.2018 \\
+\rowcolor{campushell}
+Mittelwert (Tab.~6) & \SI{11,7}{\celsius} & \SI{11,9}{\celsius} \\
+Mittelwert, eigene Digitalisierung & \SI{11,78}{\celsius} (0 bis \SI{-99}{m}) & \SI{11,95}{\celsius} (0 bis \SI{-69}{m}) \\
+\rowcolor{campushell}
+Digitalisierte Punkte & 55 & 51 \\
+Oberflächennahes Maximum & \SI{13,39}{\celsius} bei \SI{5,2}{m} & \SI{15,42}{\celsius} bei \SI{3,2}{m} \\
+\rowcolor{campushell}
+Gradient (Tab.~7) & \SI{1,35}{K} je \SI{100}{m} über \SIrange{62}{99}{m} (\SI{0,5}{K} auf \SI{37}{m}) & von LfULG nicht abgeleitet \\
+Gradient, eigene Digitalisierung & \SI{1,36}{K} je \SI{100}{m} (Endwertdifferenz 62/99\,m) & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Temperaturlogs Seehausener Allee und Amselweg \parencite[Anlage~3, Tab.~6 und 7]{Reinhardt2020}.}
+\label{tab:anl-logs}
+\end{table}
+
+Die digitalisierten Mittelwerte weichen um \SI{0,08}{K} bzw.\ \SI{0,05}{K} von den publizierten
+Werten ab (Ablesegenauigkeit etwa $\pm$\SI{0,1}{K}). Der Amselweg ist über das gemeinsame
+Intervall \SIrange{1}{69}{m} im Mittel \SI{0,29}{K} wärmer als die Seehausener Allee
+(\SIrange{1}{20}{m}: $+$\SI{0,54}{K}, darunter rund $+$\SI{0,2}{K}).
+
+\subsection{Zonengliederung Seehausener Allee}
+
+Gliederung nach \textcite[Abschn.~5.1]{Reinhardt2020}; Temperaturwerte aus der eigenen
+Digitalisierung.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\tabkopf \tk{Tiefe} & \tk{Befund} \\
+\SIrange{0}{10}{m} & jahreszeitlicher Einfluss, Maximum \SI{13,39}{\celsius} bei \SI{5,2}{m} \\
+\rowcolor{campushell}
+\SIrange{10}{20}{m} & Übergangszone, im Mittel fallend (ca.\ \SI{0,2}{K} Streuung); bei \SI{20}{m} \SI{11,58}{\celsius} \\
+\SIrange{20}{52}{m} & nahezu konstant \SIrange{11,1}{11,3}{\celsius}, Minimum \SI{11,08}{\celsius} bei \SI{44}{m}; nach LfULG Grundwassereinfluss \\
+\rowcolor{campushell}
+\SIrange{52}{60}{m} & Anstieg auf \SI{12,08}{\celsius}, korreliert mit bindigen Schichten \\
+ab ca.\ \SI{62}{m} bis \SI{99}{m} & geothermischer Gradient, \SI{0,5}{K} auf \SI{37}{m} \\
+\bottomrule
+\end{tabularx}
+\caption{Temperaturzonen im Log Seehausener Allee.}
+\label{tab:anl-zonen}
+\end{table}
+
+Das zugehörige Bohrprofil zeigt saaleglaziale Ablagerungen über der Spremberg-Formation, den
+Flözkomplex Bitterfeld bei \SIrange{61}{68}{m}, Cottbus-Sand bei \SIrange{70}{95}{m} und
+verwitterte Grauwacke ab \SI{95}{m}. Die Reihenfolge der Einheiten entspricht der regionalen
+Abfolge. Gegenüber dem Standort ist dort der Flözkomplex Bitterfeld ausgebildet;
+Rupelschluff, Flöz~4 und Rupelbasissand fehlen, und Cottbus-Formation und Grauwacke liegen
+tiefer.
+
+\subsection{Landesvergleich}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{0.75\linewidth}{@{}X r r@{}}
+\tabkopf \tk{Standort} & \tk{Sondenlänge} & \tk{Gradient [K/100\,m]} \\
+Leipzig, Seehausener Allee & \SI{99}{m} & 1,35 \\
+\rowcolor{campushell}
+Chemnitz, Max-Müller-Str. & \SI{60}{m} & 1,2 \\
+Grüna, Chemnitzer Str. & \SI{68}{m} & 1,82 \\
+\rowcolor{campushell}
+Dresden, Am Pfarrlehn (Granodiorit) & \SI{99}{m} & 2,94 \\
+Dresden, Söbrigener Str. & \SI{120}{m} & 3,33 \\
+\rowcolor{campushell}
+Leipzig, Amselweg & \SI{69}{m} & nicht ableitbar \\
+\bottomrule
+\end{tabularx}
+\caption{Geothermische Gradienten in Sachsen \parencite[Tab.~7]{Reinhardt2020}.}
+\label{tab:anl-gradienten}
+\end{table}
+
+\subsection{Generalisierte Temperaturkurve für den Raum Leipzig}
+
+\textcite[Tab.~8]{Reinhardt2020} führen eine generalisierte Temperaturkurve für Leipzig
+(\SI{11,3}{\celsius} bei \SI{0,1}{m}, \SI{16,9}{\celsius} bei \SI{350}{m}) und verwenden in
+Kap.~6 den bis \SI{500}{m} verlängerten Wert von \SI{19,3}{\celsius} als untere
+Randbedingung. Die Kurve entspricht in Steigung und Lage der Temperaturkurve der Region~Y
+nach \textcite{Richter2015},
+\begin{equation*}
+  z\,[\si{m}] = 62{,}5 \cdot T\,[\si{\celsius}] - 706{,}25
+  \qquad (\text{entspricht } \SI{1,6}{K} \text{ je } \SI{100}{m}) .
+\end{equation*}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}l *{6}{c}@{}}
+\tabkopf \tk{Tiefe} & \tk{0\,m} & \tk{25\,m} & \tk{50\,m} & \tk{200\,m} & \tk{450\,m} & \tk{500\,m} \\
+$T$ nach der Geraden [°C] & 11,3 & 11,7 & 12,1 & 14,5 & 18,5 & 19,3 \\
+\bottomrule
+\end{tabular}
+\caption{Temperatur nach der generalisierten Kurve Region Y.}
+\label{tab:anl-tkurve}
+\end{table}
+
+Grundlage der Kurve sind je Standorttyp etwa fünf hochauflösende Temperaturprofile in
+Erdwärmesonden bis ca.\ \SI{130}{m} Tiefe, gemessen von der HGC Hydro-Geo-Consult GmbH im
+Rahmen von Thermal-Response-Tests, gemittelt und linear ausgeglichen
+\parencite[Kap.~3.1.2]{Richter2015}. Der Bereich \SIrange{0}{25}{m} ist dort konstant auf den
+Wert in \SI{25}{m} Tiefe gesetzt (nach der Geraden \SI{11,7}{\celsius}); die
+\SI{11,3}{\celsius} bei \SI{0}{m} sind der Achsenabschnitt. Für \SI{200}{m} werden
+\SI{14,6}{\celsius}, für \SI{450}{m} \SI{18,5}{\celsius} genannt. Bei \SI{50}{m} liefert die
+Gerade \SI{12,1}{\celsius}, das Log der Seehausener Allee misst dort rund \SI{11,1}{\celsius}.
+
+\subsection{Historischer Wert}
+
+Die GK25 Blatt Leipzig \parencite{GK25-Leipzig} nennt für das Grundwasser der Muldeschotter
+\SIrange{9}{9,5}{\celsius} (Versuchsbrunnen Sommerfeld). Der Wert ist rund 100~Jahre alt und
+liegt vor der städtischen Erwärmung; er ist eine untere Schranke für die heutige
+Grundwassertemperatur in der Tieferen Mittelterrasse.
+
+% =====================================================================
+\section{Grundwasser}\label{anl:grundwasser}
+
+\subsection{Regionale Strömung nach LfULG-Grundwasserdynamik}\label{anl:gw-regional}
+
+\emph{Eigene Auswertung} der Stützstellen-Punktdaten der Stichtagsmessungen 2016, 2021 und 2022
+\parencite{LfULG-GWDynamik} (Grundwasserstände in m~NHN, EPSG:25833). Je Jahrgang liegen
+189~Punkte vor, davon 187 in allen drei Jahrgängen. Angepasst ist eine lineare Trendfläche
+(Ausgleichsebene $h = a x + b y + c$ nach der Methode der kleinsten Quadrate) über diese
+187~Messstellen, soweit sie innerhalb eines Suchradius um das Feld liegen. Der Azimut ist im
+Uhrzeigersinn ab Nord angegeben, als Richtung, in die das Wasser strömt.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}l r c c c c c@{}}
+\tabkopf \tk{Suchradius} & \tk{$n$} & \tk{$i_{2016}$ [\textperthousand]} & \tk{$i_{2021}$ [\textperthousand]} & \tk{$i_{2022}$ [\textperthousand]} & \tk{Azimut 2022} & \tk{Residuen-rms [m]} \\
+\SI{2}{km} & 11 & 2,56 & 2,46 & 2,51 & 289,7° & 0,96--0,98 \\
+\rowcolor{campushell}
+\SI{3}{km} & 24 & 2,46 & 2,44 & 2,45 & 293,8° & 0,93--0,96 \\
+\SI{5}{km} & 55 & 1,87 & 1,88 & 1,88 & 281,8° & 1,96--2,00 \\
+\bottomrule
+\end{tabular}
+\caption{Regionaler Grundwassergradient aus Trendflächen (eigene Auswertung).}
+\label{tab:anl-trend}
+\end{table}
+
+Die Anpassungen stimmen über die drei Kampagnen auf $\pm$0,05\promille{} und $\pm$1° überein.
+Der Median der zwischenjährlichen Standsänderung über die 187 gemeinsamen Messstellen beträgt
+\SI{-0,07}{m} (2016 auf 2021) und \SI{0,00}{m} (2021 auf 2022). 56 der 187 gemeinsamen
+Messstellen haben in allen drei Jahrgängen identische Stände (übernommene Stützpunkte, keine
+Wiederholungsmessungen). Ohne sie ändern sich Gradient und Azimut um höchstens 0,14\promille{}
+bzw.\ 5,6° (bei \SI{2}{km}). Leave-one-out bei \SI{3}{km} (2022, 24~Messstellen):
+2,42--2,58\promille{} und 292--296°. Der Gradient fällt monoton mit dem Suchradius; der Azimut
+liegt zwischen 282° und 294°. Bei \SI{5}{km} beträgt das Residuen-rms \SI{12}{\percent} der
+Standsspanne.
+
+\paragraph{Standortgradient und Modellansatz}
+Das Modell verwendet nicht die regionalen Ebenen, sondern standortskalig $i =
+3{,}5$\promille{} und eine Fließrichtung von 315°. Der Gradient ist skalenabhängig
+(Tabelle~\ref{tab:anl-skalen}).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{27mm} X >{\raggedright\arraybackslash}p{22mm} l@{}}
+\tabkopf \tk{Skala} & \tk{Quelle} & \tk{$i$ [\textperthousand]} & \tk{Azimut} \\
+\SI{5}{km} & Trendfläche, Stichtagsmessung 2022, 55 Stützstellen & 1,88 & 282° \\
+\rowcolor{campushell}
+\SI{3}{km} & Trendfläche, Stichtagsmessung 2022, 24 Stützstellen & 2,45 & 294° \\
+\SI{2}{km} & Trendfläche, Stichtagsmessung 2022, 11 Stützstellen & 2,51 & 290° \\
+\rowcolor{campushell}
+Standort, GK25 & Grundwassergleichen 1917--24, Abstand der Gleichen ca.\ \SI{400}{m} & $\approx$\,2,5 & W--WNW \\
+UFZ-Testfeld & \textcite{Seibertz2016}, 5 Messstellen & 3--4 & NW \\
+\rowcolor{campushell}
+Ostcampus, westlicher Teil & Grundwasserhöhenplan, Messung 2017 (Bericht 2022) & 6,3 & 320° \\
+Ostcampus, gesamter Plan & Grundwasserhöhenplan, Messung 2017 (Bericht 2022) & 5,3 & 325° \\
+\rowcolor{campushell}
+Ostcampus, östlicher Teil & Grundwasserhöhenplan, Messung 2017 (Bericht 2022) & nahezu eben (114,8--114,9\,m NHN auf ca.\ 150\,m) & -- \\
+ca.\ \SI{45}{m} & Stichtagsmessung 17.08.2023, GWM 1--12/23 & 5,04 & 333° \\
+\rowcolor{campushell}
+ca.\ \SI{145}{m} & Stichtagsmessung 17.08.2023, alle 16 Messstellen & 2,58 & 341° \\
+ca.\ 140\,×\,40\,m & Stichtagsmessung 17.08.2023, südliche Reihe GWM 18--21 UP & 0,64 & 332° \\
+\rowcolor{campushell}
+ca.\ \SI{54}{m} & Stichtagsmessung 26.04.2024 (\enquote{vor Betrieb}), 15 Messstellen \SI{460}{m} östlich, \SI{15}{m} tief & 5,05 & 324° \\
+\midrule
+\textbf{Modell} & & \textbf{3,5} & \textbf{315°} \\
+\bottomrule
+\end{tabularx}
+\caption{Grundwassergradient in Abhängigkeit von der betrachteten Skala.}
+\label{tab:anl-skalen}
+\end{table}
+
+Die regionalen Ebenen messen eine andere Skala und widersprechen dem Standortwert nicht; für
+den Standort maßgeblich ist der standortnahe Gradient. 3,5\promille{} liegt über den regionalen
+Ebenen (1,9--2,5\promille) und innerhalb der Spanne am Campus, die selbst stark schwankt: steil im
+westlichen Teil des Plans von 2017 (6,3\promille) und an der Messstellengruppe GWM 1--12/23
+(5,04\promille), flach im östlichen Teil des Plans und an der südlichen Reihe GWM 18--21 UP
+(0,64\promille); über alle 16 Messstellen von 2023 ergeben sich 2,58\promille. Ob der Anstieg mit
+kleinerer Skala eine echte Versteilung oder ein Effekt kleiner Messstellengruppen ist, lässt sich
+mit diesen Daten nicht entscheiden. Die Grundwassergleichen der GK25 (1917--24) zeigen am
+Standort ebenfalls rund 2,5\promille{} nach W--WNW (zur Parthe), \SIrange{0,5}{1}{km} westlich zur
+Schönefelder Senke aber 5--9\promille{} und östlich von Paunsdorf rund 4\promille; der Gradient war
+also schon damals auf kurze Distanz veränderlich.
+
+\subsection{Reichweite des Messnetzes}\label{anl:messnetz}
+
+Die Stichtagsmessung erfasst den oberen Hauptgrundwasserleiter, am Standort Quart\_AQ
+(HYE~14510) und, nach HYK50 über die unmittelbare Verbindung, Tert\_AQ1 (HYE~23120; am Feld
+nicht belegt, Abschnitt~\ref{anl:bohrungen}).
+
+\emph{Eigene Auswertung} der LfULG-Grundwassermessstellen \parencite{LfULG-GWMessstellen}:
+125~Messstellen im Umkreis von ca.\ \SI{25}{km}, davon 92 mit angegebenem Filterintervall.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}l r@{}}
+\tabkopf \tk{Filterunterkante u.\ GOK} & \tk{Messstellen} \\
+< \SI{25}{m} & 76 \\
+\rowcolor{campushell}
+\SIrange{25}{50}{m} & 14 \\
+\SIrange{50}{75}{m} & 2 \\
+\rowcolor{campushell}
+> \SI{75}{m} & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Tiefenlage der Filter im Landesmessnetz (Umkreis ca.\ \SI{25}{km}).}
+\label{tab:anl-filter}
+\end{table}
+
+Die tiefste Filterunterkante liegt bei \SI{63,9}{m} u.\,GOK (Leipzig-Wiederitzsch,
+\SI{6,0}{km}; \SI{56,7}{m}~NHN), die tiefste Ausbausohle bei \SI{66,4}{m} u.\,GOK an derselben
+Messstelle. Die Einheit HYE~24121 (Tert\_AQ2) liegt am Standort bei
+\SIrange{72,73}{76,53}{m} u.\,GOK (\SIrange{52,27}{48,47}{m}~NHN) und wird vom Messnetz damit
+nicht erfasst. Die tiefste in den Filtern benannte Einheit ist die Cottbus-Formation
+(Filterunterkante höchstens \SI{40,0}{m}); für die drei tiefsten Filterstrecken (63,9, 52,0
+und \SI{48,0}{m}) ist keine Einheit angegeben.
+
+Die nächstgelegene Messstelle des Landesmessnetzes ist NA3/94 (MKZ~46401518) in
+Leipzig-Sellerhausen-Stünz, \SI{507}{m} vom Standort entfernt. Sie ist
+\SIrange{8,9}{20,7}{m} in der Saale-1-Einheit verfiltert und
+bestätigt die Lage des oberen Grundwasserleiters (HYK50 am Standort:
+\SIrange{8,53}{23,15}{m}). Näher am Feld liegen die Campusbohrungen B~7/6/1997 (\SI{29}{m}) und
+GWM~16/02-\allowbreak UP (\SI{0,37}{km}, Filter \SIrange{23}{26}{m}, also an der Grenze Kies/Tertiär) sowie
+die Messstellen am Ostcampus (Abschnitt~\ref{anl:gw-campus}).
+
+\subsection{Grundwasserstände am Campus}\label{anl:gw-campus}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{17mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{15mm} >{\raggedright\arraybackslash}p{19mm} >{\raggedright\arraybackslash}p{38mm}@{}}
+\tabkopf \tk{Datum} & \tk{Ort} & \tk{Flurabst.\ [m]} & \tk{Höhe} & \tk{Bemerkung} \\
+1917--24 & GK25, Grundwassergleichen & -- & $\approx$\,112,5\,m NN ($\pm$0,5) & Muldeschotter größtenteils voll erfüllt, z.\,T. gespannt \\
+\rowcolor{campushell}
+12.11.1997 & B 7/6/1997, \SI{29}{m} N der Feldmitte & 12,03 & 112,87\,m HN & Ruhewasserstand; Wasser angetroffen bei 9,22\,m an der Basis des Geschiebemergels \\
+16.--18.10.2002 & GWM 16/02-UP, \SI{0,37}{km} & 9,55 & $\approx$\,115,3\,m NN & nach dem Hochwasser vom August 2002; Spiegel an der Kiesoberkante, schwach gespannt \\
+\rowcolor{campushell}
+2017 & Grundwasserhöhenplan Ostcampus (Bericht 2022), \SI{79}{m} über die letzte Gleiche hinaus auf das Feld extrapoliert & $\approx$\,11,3 & $\approx$\,113,6\,m NHN & Gleichen 113,1--114,9\,m NHN, Fließrichtung NW \\
+17.08.2023 & 16 Messstellen ca.\ \SI{450}{m} östlich, Filter etwa \SIrange{10}{16}{m} & 10,1--10,9 & 114,49--114,93\,m NHN & bestätigt den Plan von 2017 an allen 11 gemeinsamen Messstellen auf \SI{0,1}{m} \\
+\bottomrule
+\end{tabularx}
+\caption{Grundwasserstände am Campus.}
+\label{tab:anl-gwstaende}
+\end{table}
+
+HN und NHN unterscheiden sich hier um etwa einen Dezimeter; der Unterschied ist nicht
+angebracht. Unter den Messungen am Campus ist \SI{12,03}{m} (1997) die älteste und der tiefste
+Stand; die Grundwassergleichen von 1917--24 liegen mit $\approx$\,\SI{112,5}{m}~NN ähnlich tief.
+Fünf flache Messstellen (\SIrange{6}{8}{m}) zeigen 2023 schwebendes Grundwasser im
+Geschiebemergel bei \SIrange{5}{6}{m} u.\,GOK (\SIrange{119,6}{120,5}{m}~NHN).
+
+% =====================================================================
+\section{Datenlücken}\label{anl:luecken}
+
+\begin{offenepunkte}[Datenlücken und Unsicherheiten]
+\begin{itemize}
+  \item \textbf{Widersprüchliche Durchlässigkeiten.} HYE~24121 (Tert\_AQ2): \SI{5,0e-4}{m/s} nach
+    \textcite[Tab.~9]{Reinhardt2020} gegenüber der HYK50-Klasse \num{1e-6}\dots\num{1e-4}.
+    HYE~14510 (Quart\_AQ): \num{1.0e-4} nach Tab.~9 gegenüber der Klasse $>$\,\num{1e-3}; der
+    Standortwert \SI{3,0e-4}{m/s} \parencite{Seibertz2016} wird durch die Pumpversuche bei
+    Paunsdorf (\SIrange{1,7e-4}{4,0e-4}{m/s}) gestützt (Abschnitt~\ref{anl:kennwerte}).
+  \item \textbf{Tert\_AQ2 hydraulisch unerkundet.} Es gibt weder Pump- oder Slug-Tests noch
+    einen Grundwasserstand in dieser Tiefe im öffentlichen Messnetz
+    (Abschnitt~\ref{anl:messnetz}).
+  \item \textbf{Equilibrierung des Temperaturlogs.} Zur thermischen Equilibrierung der Bohrung
+    Seehausener Allee macht \textcite[Anlage~3]{Reinhardt2020} keine Angaben (Verrohrung,
+    Verfüllung, Ringraum, Zeit seit der Bohrung).
+  \item \textbf{Flöz 4 am Feld.} Mächtigkeit etwa \SIrange{8}{16}{m}, Oberkante $\pm$\SI{10}{m}
+    innerhalb von \SI{2}{km} (Abschnitt~\ref{anl:bohrungen}).
+  \item \textbf{Ausbildung unter dem Flöz.} Dünner oder mächtiger Sand (HYE~24121), unverwitterte
+    (Meta-)Grauwacke oder Kaolin ab \SI{76,53}{m}; \lam{} ab \SI{76,53}{m} zwischen 2,6 und
+    \SI{1,5}{W/(m.K)} (Abschnitt~\ref{anl:bohrungen}).
+  \item \textbf{Spremberg-Ton.} Mächtigkeit unter der Mittelterrasse am Feld und damit die
+    hydraulische Verbindung von Quart\_AQ und Tert\_AQ1.
+\end{itemize}
+\end{offenepunkte}
+
+% =====================================================================
+\section{Quellen}\label{anl:quellen}
+
+Die veröffentlichten Quellen dieser Anlage sind im Literaturverzeichnis aufgeführt
+\parencite{HYK50,Reinhardt2020,Richter2015,LfULG-GWDynamik,LfULG-GWMessstellen,LfULG-Bohrungen,GK25-Leipzig,Seibertz2016,VDI4640-1}.
+Zusätzlich wurden folgende unveröffentlichte Campus-Messungen verwendet:
+
+\begin{itemize}
+  \item Stichtagsmessung Ostcampus vom 17.08.2023 (\texttt{230817\_Auswertung\_STM.XLSX}),
+  \item Stichtagsmessung vom 26.04.2024 (\enquote{vor Betrieb}), 15~Messstellen \SI{460}{m}
+        östlich des Feldes,
+  \item Grundwasserhöhenplan Ostcampus, Messung 2017, enthalten in einem Bericht von 2022.
+\end{itemize}

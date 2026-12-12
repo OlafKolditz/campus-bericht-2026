@@ -40,6 +40,8 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.55\baselineskip plus 2pt}
 \linespread{1.06}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
 
 % ---------------------------------------------------------------------
 %  Überschriften (KOMA-Script)
@@ -172,6 +174,7 @@
 \RequirePackage[backend=biber,style=authoryear,maxcitenames=2,
                 giveninits=true,uniquename=false,dashed=false]{biblatex}
 \setlength{\bibitemsep}{0.4\baselineskip}
+\appto{\bibsetup}{\raggedright}
 
 % ---------------------------------------------------------------------
 %  Hyperlinks (zuletzt laden)

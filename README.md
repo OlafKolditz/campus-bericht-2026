@@ -27,7 +27,8 @@ sourcesanspro, sourcecodepro, fontawesome5, tcolorbox, pgfgantt, siunitx, biblat
 | `kapitel/06-forschungsprogramm.tex` | Forschungsprogramm | alle |
 | `kapitel/07-infrastruktur-kosten.tex` | Infrastruktur- und Kostenplanung | AR, RT, OK |
 | `kapitel/08-ausblick.tex` | Ausblick 2027 | alle |
-| `kapitel/anhang.tex` | Abkürzungen | – |
+| `kapitel/anhang.tex` | Anlage A: Abkürzungen | – |
+| `kapitel/anlage-b-datenbasis.tex` | Anlage B: Geologische und hydrogeologische Datenbasis | – |
 | `abbildungen/` | Grafiken (PDF/PNG), Einbinden mit `\includegraphics{name}` | – |
 | `literatur.bib` | Literatur (BibLaTeX), zitieren mit `\parencite{key}` | – |
 
