@@ -1,5 +1,6 @@
 % =====================================================================
 %  Kapitel 4: Standortmodell und Planungsmodell Geothermie
+%  Grundlage: Präsentation „standortmodell.pptx“ (12.12.2026) und Anlage B
 % =====================================================================
 \chapter[Standortmodell und Planungsmodell]{Standortmodell und Modell zur Planung der oberflächennahen Geothermieanlage}
 \label{kap:standortmodell}
@@ -7,41 +8,243 @@
 
 \begin{kernaussagen}
 \begin{itemize}
-  \item \todo{Kernaussage 1}
-  \item \todo{Kernaussage 2}
+  \item Ein hydrogeologisches Strukturmodell auf Basis des HYK50 beschreibt den Untergrund des
+        Wissenschaftsparks bis zur Grauwacke in rund \SI{80}{m} Tiefe.
+  \item Auf dem Areal westlich des Hauptgebäudes lassen sich nach Abzug aller Abstandsflächen
+        83~Erdwärmesonden auf einer nutzbaren Fläche von \SI{2153}{m^2} anordnen.
+  \item Die Simulation über 50~Jahre zeigt: In den Grundwasserleitern wird die Kälte mit der
+        Strömung nach Nordwesten abtransportiert, darunter breitet sie sich nur langsam aus.
+  \item Die Grundwasserströmung am Standort ist bisher nicht gemessen; sie ist die wichtigste
+        offene Eingangsgröße des Modells.
 \end{itemize}
 \end{kernaussagen}
 
-\section{Geologisches und hydrogeologisches Standortmodell}
-Die verfügbaren geologischen, thermischen und hydrogeologischen Daten für den Standort sind in
-Anlage~\ref{anl:datenbasis} zusammengestellt.
-\todo{Schichtenaufbau, Grundwasserverhältnisse, Datengrundlage (Bohrungen, Karten).}
+% =====================================================================
+\section{Hydrogeologisches Standortmodell}\label{sec:strukturmodell}
 
-\section{Thermische Untergrundparameter}
-\todo{Wärmeleitfähigkeit, Wärmekapazität, ungestörte Untergrundtemperatur; Herkunft der Werte.}
+\subsection{Hydrogeologisches Strukturmodell}
+
+Für den Wissenschaftspark und seine Umgebung wurde ein dreidimensionales hydrogeologisches
+Strukturmodell aufgebaut (Abbildung~\ref{abb:strukturmodell}). Es umfasst einen Ausschnitt von
+rund \SI{1,5}{km} (Ost--West) mal \SI{1}{km} (Nord--Süd); der Campus liegt in der Mitte des
+Modellgebiets. Vertikal reicht das Modell von der Geländeoberfläche bei rund \SI{125}{m}~NHN
+bis in die prätertiäre Grauwacke bei etwa \SI{45}{m}~NHN. Grundlage der Schichtflächen ist das
+hydrogeologische 3D-Landesmodell HYK50 \parencite{HYK50}; zur regionalen Geologie des Tertiärs
+siehe \textcite{Standke2010}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{kap4-strukturmodell}
+\caption{Hydrogeologisches Strukturmodell des Wissenschaftsparks und seiner Umgebung
+(5-fach überhöht, UTM~33N). Der Campus liegt in der Mitte des Modellgebiets. Blau:
+Grundwasserleiter (AQ1--AQ4), gelb: Grundmoränen und Rupelschluff, braun: Braunkohleflöze,
+grau: prätertiäres Grundgebirge (Grauwacke).}
+\label{abb:strukturmodell}
+\end{figure}
+
+Das Modell unterscheidet elf hydrostratigraphische Einheiten. Von oben nach unten sind dies
+Oberboden bzw.\ Auffüllung, Grundmoräne S2, ein oberflächennaher Grundwasserleiter (AQ1),
+Grundmoräne S1, die Tiefere Mittelterrasse (AQ2), das Bitterfelder Flöz, die Cottbus-Formation
+(AQ3), der Rupelschluff, Flöz~4 und das Liegende von Flöz~4 (AQ4) über der Grauwacke. Grundmoräne S2 und Bitterfelder Flöz sind im Modellgebiet nicht durchgehend
+ausgebildet; am Standort des Sondenfeldes fehlen beide (Anlage~\ref{anl:datenbasis},
+Abschnitt~\ref{anl:schichten}). Dort grenzen Tiefere Mittelterrasse und Cottbus-Formation im
+HYK50 unmittelbar aneinander. Ob diese hydraulische Verbindung am Feld tatsächlich besteht, ist
+durch Bohrungen nicht belegt (Abschnitt~\ref{anl:bohrungen}).
+
+\todo{Software, Diskretisierung und Verwendung des Strukturmodells (z.\,B. als Geometrie für
+das numerische Modell und den Digitalen Zwilling) ergänzen.}
+
+\subsection{Thermische und hydraulische Untergrundparameter}\label{sec:parameter}
+
+Die thermischen und hydraulischen Kennwerte der Modellschichten sind in
+Tabelle~\ref{tab:parameter} zusammengefasst. Wärmeleitfähigkeit $\lambda$ und volumetrische
+Wärmekapazität $c_v$ stammen aus \textcite[Tab.~10]{Reinhardt2020}, die Durchlässigkeit $k_f$
+aus Tab.~9 desselben Hefts. Für die Tiefere Mittelterrasse (Quart\_AQ) sind stattdessen
+Standortmessungen auf dem Campus angesetzt \parencite{Seibertz2016}. Herleitung, Spannweiten
+und Unsicherheiten der Werte sind in Anlage~\ref{anl:datenbasis} dokumentiert.
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}X S[table-format=2.1] S[table-format=1.2] S[table-format=1.1]@{}}
-\tabkopf \tk{Schicht} & {\tk{Mächtigkeit / \si{m}}} & {\tk{$\lambda$ / \si{W/(m.K)}}} & {\tk{$\rho c$ / \si{MJ/(m^3.K)}}} \\
-\todo{Quartär} & 10.0 & 1.80 & 2.2 \\
-\rowcolor{campushell}\todo{Tertiär} & 40.0 & 2.10 & 2.4 \\
-\todo{Grundgebirge} & 50.0 & 2.80 & 2.3 \\
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l l c c l@{}}
+\tabkopf \tk{Einheit (Modellschicht)} & \tk{Tiefe u.\ GOK [m]} & \tk{Funktion} & \tk{$\lambda$ [W/(m\,K)]} & \tk{$c_v$ [MJ/(m³\,K)]} & \tk{$k_f$ [m/s]} \\
+Auffüllung (Soil)                  & 0,00--2,04   & ungesättigt     & 0,3 & 1,6 & \num{1.0e-6} \\
+\rowcolor{campushell}
+Sand, Drenthe (Drenthe)            & 2,04--4,24   & ungesättigt     & 2,4 & 2,5 & \num{1.0e-4} \\
+Geschiebemergel (Schluff\_Deck)    & 4,24--8,53   & Geringleiter    & 2,4 & 2,5 & \num{1.0e-8} \\
+\rowcolor{campushell}
+Kies, Tiefere Mittelterrasse (Quart\_AQ) & 8,53--23,15 & Grundwasserleiter & 2,1 & 2,5 & \num{3.0e-4} \\
+Kies/Sand, Cottbus-Fm.\ (Tert\_AQ1) & 23,15--48,68 & Grundwasserleiter & 2,4 & 2,4 & \num{1.0e-4} \\
+\rowcolor{campushell}
+Rupelschluff (Schluff)             & 48,68--62,25 & Geringleiter    & 1,7 & 2,4 & \num{1.0e-6} \\
+Braunkohle, Flöz 4 (BKFZ)          & 62,25--72,73 & Geringleiter    & 0,6 & 1,8 & \num{1.0e-6} \\
+\rowcolor{campushell}
+Rupelbasissand (Tert\_AQ2)         & 72,73--76,53 & Grundwasserleiter & 2,0 & 2,5 & \num{5.0e-4}\textsuperscript{*} \\
+Grauwacke (Grauwacke)              & ab 76,53     & Grundgebirge    & 2,6 & 2,2 & \num{5.0e-8} \\
 \bottomrule
 \end{tabularx}
-\caption{Thermische Parameter je Schicht (Beispielwerte, bitte ersetzen).}
+\caption{Thermische und hydraulische Kennwerte am Standort (Auszug aus
+Tabellen~\ref{tab:anl-hyk50} und~\ref{tab:anl-kennwerte}). \textsuperscript{*}\,Im
+Planungsmodell ist für den Rupelbasissand die HYK50-Klasse \SI{1e-5}{m/s} angesetzt
+(Abschnitt~\ref{sec:bohrprofil}).}
 \label{tab:parameter}
 \end{table}
 
-\section{Planungsmodell der Geothermieanlage}
-\todo{Wärme-/Kältebedarf der Gebäude, Varianten (Erdwärmesondenfeld, Brunnenanlage),
-Modellansatz und Software, Auslegungsgrößen.} Grundlage der Auslegung ist die VDI-Richtlinie 4640 \parencite{VDI4640-1}.
+Zwei Kennzahlen prägen die thermische Auslegung: Über \SI{90}{m} Sondenlänge beträgt die
+volumetrische Wärmekapazität im Mittel \SI{2,31}{MJ/(m^3.K)}. Das Braunkohlenflöz
+($\lambda = \SI{0,6}{W/(m.K)}$) trägt im Intervall \SIrange{62}{99}{m} rund \SI{62}{\percent}
+des thermischen Widerstands; die effektive Wärmeleitfähigkeit dieses Intervalls liegt
+deshalb nur bei rund \SI{1,31}{W/(m.K)}. Zum Verhalten von Erdwärmesonden in solchen
+heterogenen, braunkohlereichen Sedimenten siehe \textcite{Hastreiter2026}.
 
-Die Entzugsleistung eines Sondenfeldes ergibt sich vereinfacht aus
-\begin{equation}
-  \dot Q = \dot m \, c_p \, \left(T_\text{aus} - T_\text{ein}\right) .
-  \label{eq:leistung}
-\end{equation}
+Für die ungestörte Untergrundtemperatur liegen am Standort noch keine Messungen vor. Das
+nächstgelegene Temperaturlog (Seehausener Allee, \SI{1,8}{km} entfernt) zeigt im Mittel über
+\SI{99}{m} rund \SI{11,8}{\celsius}, im grundwasserbeeinflussten Bereich zwischen \SI{20}{m}
+und \SI{52}{m} nahezu konstant \SIrange{11,1}{11,3}{\celsius} und darunter einen
+geothermischen Gradienten von etwa \SI{1,35}{K} je \SI{100}{m}
+(Abschnitt~\ref{anl:temperaturen}). Mit einem Thermal-Response-Test am Standort ließen sich
+Wärmeleitfähigkeit und Untergrundtemperatur direkt bestimmen
+\parencite{Wilke2020,Jaeschke2026}.
 
-\section{Erste Ergebnisse und Szenarien}
-\todo{Szenarien, Langzeitsimulationen, Sensitivitäten.}
+% =====================================================================
+\section{Planungsmodell der Geothermieanlage}\label{sec:planungsmodell}
+
+Grundlage der Auslegung ist die VDI-Richtlinie 4640 \parencite{VDI4640-1}. Das Planungsmodell
+verbindet die Flächenplanung des Sondenfeldes mit einer numerischen Simulation der
+Wärmeausbreitung im durchströmten Untergrund über eine Betriebszeit von 50~Jahren.
+\todo{Simulationssoftware, Modellgebiet, Randbedingungen und Wärmebedarf der angeschlossenen
+Gebäude ergänzen.}
+
+\subsection{Planungsareal und Sondenanordnung}
+
+Das Erdwärmesondenfeld ist auf einer Freifläche westlich des Hauptgebäudes zwischen
+Torgauer Straße und Permoserstraße geplant (Abbildung~\ref{abb:sondenfeld}, links; das
+Hauptgebäude liegt am rechten Bildrand). Das Grundstück umfasst \SI{6809}{m^2}. Für die
+Anordnung der Sonden sind folgende Mindestabstände eingehalten: \SI{4}{m} zur
+Grundstücksgrenze, \SI{2}{m} zu Gebäuden sowie jeweils \SI{1,5}{m} zu Leitungen und zu
+Bäumen bzw.\ Vegetationsflächen. Rot markiert sind Leitungsbereiche; sie dürfen überbaut, aber
+nicht mit Sonden belegt werden. Nach Abzug aller Abstandsflächen verbleibt eine nutzbare Fläche
+von \SI{2153}{m^2} in drei Teilflächen, auf der 83~Erdwärmesonden (blaue Punkte) angeordnet
+sind. Den größten Flächenverlust verursacht der Baumbestand (\SI{3239}{m^2}), gefolgt von
+Flächen, auf die mehrere Abstandsregeln zugleich wirken (\SI{1063}{m^2}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{kap4-sondenfeld-areal}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{kap4-bohrprofil}
+\end{minipage}
+\caption{Links: Planungsareal westlich des Hauptgebäudes mit den Positionen der 83 geplanten
+Erdwärmesonden (blau), den Leitungsbereichen (rot) und den übrigen Abstandsflächen; nutzbare
+Fläche \SI{2153}{m^2} von \SI{6809}{m^2} (Luftbild: \textcopyright~Google). Rechts: Typisches
+Bohrprofil am Campus mit Wärmeleitfähigkeit $\lambda$ und Abstandsgeschwindigkeit $v_a$ des
+Grundwassers in den Grundwasserleitern.}
+\label{abb:sondenfeld}
+\end{figure}
+
+\subsection{Schichtprofil und Grundwasserströmung im Modell}\label{sec:bohrprofil}
+
+Das rechte Bild in Abbildung~\ref{abb:sondenfeld} zeigt das typische Bohrprofil, das dem
+Modell zugrunde liegt. Der Grundwasserspiegel liegt bei rund \SI{12}{m} u.\,GOK innerhalb der
+Kiese der Tiefe\-ren Mittelterrasse. Durchströmt werden drei Grundwasserleiter: die Tiefere
+Mittelterrasse, die Cottbus-Formation und der Rupelbasissand. Die Abstandsgeschwindigkeit
+ergibt sich aus $v_a = k_f \cdot i / n_e$ mit dem standortskaligen Gefälle $i = 3{,}5$\,\textperthousand{}
+(Fließrichtung 315°, Abschnitt~\ref{anl:gw-regional}) und den effektiven Porositäten
+$n_e = 0{,}25$, $0{,}15$ und $0{,}15$:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}l c c r@{}}
+\tabkopf \tk{Grundwasserleiter} & \tk{$k_f$ [m/s]} & \tk{$n_e$ [--]} & \tk{$v_a$ [m/a]} \\
+Kies, Tiefere Mittelterrasse & \num{3.0e-4} & 0,25 & 133 \\
+\rowcolor{campushell}
+Kies/Sand, Cottbus-Formation & \num{1.0e-4} & 0,15 & 74 \\
+Rupelbasissand & \num{1.0e-5} & 0,15 & 7,4 \\
+\bottomrule
+\end{tabular}
+\caption{Abstandsgeschwindigkeiten des Grundwassers im Planungsmodell.}
+\label{tab:abstandsgeschwindigkeit}
+\end{table}
+
+Für den Rupelbasissand ist die HYK50-Klasse \SI{1e-5}{m/s} angesetzt. Mit dem Tabellenwert von
+\textcite[Tab.~9]{Reinhardt2020} (\SI{5e-4}{m/s}) ergäbe sich eine fünfzigmal höhere
+Abstandsgeschwindigkeit von rund \SI{370}{m/a}. Dieser Unterschied ist eine der in
+Abschnitt~\ref{anl:luecken} genannten Datenlücken.
+
+\subsection{Wärmeausbreitung im Untergrund}\label{sec:waermeausbreitung}
+
+Abbildung~\ref{abb:waermeausbreitung} zeigt das Ergebnis der numerischen Simulation in der
+Draufsicht nach 50~Betriebsjahren. Dargestellt ist die Abkühlung $\Delta T$ gegenüber dem
+Ausgangszustand in \SI{30}{m} Tiefe, also in der Cottbus-Formation (Tert\_AQ1). Die Ergebnisse
+sind linear auf die Jahreslast skaliert (Faktor 0,8488).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{kap4-waermeausbreitung-horizontal}
+\caption{Kältefahne in \SI{30}{m} Tiefe (Tert\_AQ1) nach 50~Betriebsjahren bei einer
+Grundwasserströmung nach Nordwesten (Azimut 315°). Linien: Abkühlung $\Delta T$ von
+\SI{-0,5}{K} bis \SI{-4}{K}. Punkte: niedrigste 30-Tage-Mittel der Vorlauftemperatur
+(Sondeneintritt) je Sonde im Jahr~50 (Kartengrundlage: \textcopyright~OpenStreetMap-Mitwirkende).}
+\label{abb:waermeausbreitung}
+\end{figure}
+
+Die Kältefahne folgt der Grundwasserströmung nach Nordwesten. Die \SI{-4}{K}-Linie umschließt
+den abstromseitigen Teil des Feldes und reicht über die Torgauer Straße hinaus; die äußeren
+Isolinien werden am Rand des Modellgebiets abgeschnitten. Auf der Anstromseite im Südosten
+bleibt die Abkühlung eng auf das Feld begrenzt. Entsprechend unterschiedlich verhalten sich
+die einzelnen Sonden: Die Randsonden im Süden und Südosten erreichen im ungünstigsten
+Monat des 50.~Betriebsjahres noch Vorlauftemperaturen von rund \SIrange{3}{4}{\celsius},
+während die Sonden im Inneren und am abstromseitigen Rand des Feldes auf etwa
+\SIrange{-0,5}{1}{\celsius} abkühlen.
+
+\subsection{Temperaturverteilung im Abstrom}\label{sec:kaeltefahne}
+
+Den Vertikalschnitt entlang der Strömungsrichtung durch die Feldmitte zeigt
+Abbildung~\ref{abb:kaeltefahne}. Simuliert sind Sonden mit \SI{75}{m} Länge und einer
+Jahresentzugsenergie von \SI{600}{MWh/a} über 50~Jahre.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{kap4-kaeltefahne-vertikal}
+\caption{Kältefahne längs der Grundwasserströmung durch die Feldmitte nach 50~Betriebsjahren
+(Sonden \SI{75}{m}, \SI{600}{MWh/a}; rote Linien: Erdwärmesonden; 2-fach überhöht). Farbskala:
+Abkühlung $\Delta T$ gegenüber dem Ausgangszustand; schwarze Linie: \SI{-1}{K}.}
+\label{abb:kaeltefahne}
+\end{figure}
+
+Das Bild zeigt deutlich die Rolle der Grundwasserleiter:
+\begin{itemize}
+  \item In der Tieferen Mittelterrasse und der Cottbus-Formation wird die Kälte mit dem
+        Grundwasser abtransportiert. Die Fahne mit einer Abkühlung von \SIrange{2}{4}{K}
+        reicht mehr als \SI{250}{m} weit in den Abstrom bis an den Modellrand.
+  \item Im Feld selbst entsteht zwischen etwa \SI{25}{m} und \SI{75}{m} Tiefe ein Kältekern mit
+        einer Abkühlung von \SIrange{6}{8}{K}.
+  \item Unterhalb der Grundwasserleiter, in Rupelschluff, Braunkohle und Grauwacke, breitet
+        sich die Kälte nur langsam durch Wärmeleitung aus. Die \SI{-1}{K}-Linie reicht hier bis
+        in rund \SI{125}{m} Tiefe.
+\end{itemize}
+
+% =====================================================================
+\section{Bewertung und nächste Schritte}\label{sec:bewertung}
+
+Die Grundwasserströmung bestimmt maßgeblich, wie weit sich die Kältefahne ausbreitet und wie
+stark sich die Sonden gegenseitig beeinflussen. Am Standort ist die Strömung bisher nicht
+gemessen; Gefälle und Fließrichtung im Modell stammen aus Messungen in der Umgebung des
+Campus (Abschnitt~\ref{anl:gw-regional}). Wichtige nächste Schritte sind daher:
+
+\begin{offenepunkte}
+\begin{itemize}
+  \item Messung von Grundwasserstand, -gefälle und Fließrichtung direkt am Sondenfeld
+        (Kapitel~\ref{kap:geophysik}).
+  \item Klärung der Durchlässigkeit des Rupelbasissandes und der hydraulischen Verbindung
+        zwischen Tieferer Mittelterrasse und Cottbus-Formation (Abschnitt~\ref{anl:luecken}).
+  \item Thermal-Response-Test zur Bestimmung der effektiven Wärmeleitfähigkeit und der
+        ungestörten Untergrundtemperatur.
+  \item Abstimmung der Feldauslegung (83 Sonden à \SI{75}{m}) mit der Roadmap
+        (Abschnitt~\ref{sec:roadmap-phasen}: 30 bis 40 Sonden bis \SI{100}{m}).
+        \todo{Varianten und Sensitivitäten ergänzen}
+\end{itemize}
+\end{offenepunkte}
