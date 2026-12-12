@@ -1,19 +1,127 @@
 % =====================================================================
 %  Kapitel 1: Roadmap
+%  Grundlage: Entwurf „Geothermie-Roadmap-Wissenschaftspark-Leipzig.docx“
 % =====================================================================
 \chapter{Roadmap}\label{kap:roadmap}
 \kapitelteam{\kz{OK}, \kz{RT}}{\kz{HW}}
 
 \begin{kernaussagen}
 \begin{itemize}
-  \item \todo{Kernaussage 1}
-  \item \todo{Kernaussage 2}
+  \item Geothermische Energiesysteme spielen eine zentrale Rolle für die
+        CO\textsubscript{2}-freie Wärme- und Kälteversorgung des Wissenschaftsparks.
+  \item Die Geothermie-Roadmap wird in vier aufeinander aufbauenden Phasen entwickelt:
+        KONATES, BGR-I, Forschungsbohrung UFZ-1 und tiefe Erdwärmesonden (UFZ-2x).
+  \item In Phase~1 (2026--2029) entstehen ein Erdwärmesondenfeld mit bis zu
+        \SI{100}{m} Teufe und das einheitliche Campus-GIS als Grundlage des Digitalen Zwillings.
 \end{itemize}
 \end{kernaussagen}
 
-\section{Ziele und Rahmen des Vorhabens}
-\todo{Ausgangslage am Campus, Motivation für oberflächennahe Geothermie, übergeordnete Ziele.}
+% ---------------------------------------------------------------------
+\section{Ziele und Rahmen des Vorhabens}\label{sec:roadmap-ziele}
 
+Im Rahmen des SolutionLabs URBAN-LE sollen im Wissenschaftspark Leipzig
+\enquote{blau-grün-rote} Infrastrukturen geplant und umgesetzt werden, um den Campus
+bis \todo{Jahr prüfen: 204x} CO\textsubscript{2}-frei umzugestalten. Für die Wärme- und
+Kälteversorgung spielen geothermische Energiesysteme dabei eine zentrale Rolle.
+Den Startschuss für geothermische Energiesysteme im Wissenschaftspark gab das vom
+BMFTR geförderte Verbundvorhaben KONATES.
+
+Die Geothermie-Roadmap für den Wissenschaftspark wird schrittweise in Phasen entwickelt
+(Abbildung~\ref{abb:roadmap-phasen}). So lassen sich Fehleinschätzungen und
+Fehlinvestitionen vermeiden, und die Energiestrategie kann nach jeder Phase auf Basis
+der gewonnenen Erkenntnisse angepasst werden.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  phase/.style={draw=none,fill=#1,text=white,rounded corners=1.5mm,
+                minimum height=10mm,text width=31mm,align=center,inner sep=2mm},
+  info/.style={text width=31mm,align=left,font=\sffamily\footnotesize,
+               text=campusblau,anchor=north},
+  >={Stealth[length=3mm]}]
+  \node[phase=campusgrau]                    (p0) {\textbf{Phase 0}\\KONATES};
+  \node[phase=campuspetrol, right=3mm of p0] (p1) {\textbf{Phase 1}\\BGR-I};
+  \node[phase=campusblau,   right=3mm of p1] (p2) {\textbf{Phase 2}\\Forschungsbohrung UFZ-1};
+  \node[phase=campuswarm,   right=3mm of p2] (p3) {\textbf{Phase 3}\\Tiefe EWS (UFZ-2x)};
+  \foreach \a/\b in {p0/p1,p1/p2,p2/p3}
+    \draw[->,campusgrau,thick] (\a.east) -- (\b.west);
+  \node[info] at ([yshift=-3mm]p0.south) {\textbf{2022--2026}\\[1pt]
+    Aquifer-Wärme\-speicherung und Grundwasser\-sanierung; hydrogeologisches Detailmodell};
+  \node[info] at ([yshift=-3mm]p1.south) {\textbf{2026--2029}\\[1pt]
+    EWS-Feld bis \SI{100}{m} (30--40 Sonden); Einspeisung ins Wärmenetz; Campus-GIS};
+  \node[info] at ([yshift=-3mm]p2.south) {\textbf{\todo{Zeitraum}}\\[1pt]
+    Bohrung bis ins Festgestein; Eignung für tiefe EWS (ca.~\SI{500}{m})};
+  \node[info] at ([yshift=-3mm]p3.south) {\textbf{\todo{Zeitraum}}\\[1pt]
+    Mehrere tiefe EWS von einem Bohrplatz; gesamte Wärme\-versorgung geothermisch};
+\end{tikzpicture}
+\caption{Phasen der Geothermie-Roadmap für den Wissenschaftspark Leipzig.}
+\label{abb:roadmap-phasen}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Phasen der Geothermie-Roadmap}\label{sec:roadmap-phasen}
+
+\subsection{Phase 0: KONATES (2022--2026)}
+
+Das BMFTR-Verbundvorhaben KONATES spielte eine wichtige Vorreiterrolle für das
+Geothermie-Konzept im Wissenschaftspark. Ziel des Projekts war die Verbindung von
+Aquifer-Wärmespeicherung und Schadstoffentfernung aus dem Grundwasser sowie die
+Entwicklung geeigneter Technologien hierfür \parencite{Weiss2026}. Im Verlauf des
+Projekts wurden wichtige Daten zum geologischen Untergrund erhoben und ein geothermisches
+Prozessverständnis für die Planung größerer Projekte entwickelt. Ein wichtiger Baustein
+für das Geothermie-Konzept ist das in KONATES entstandene hydrogeologische Detailmodell
+\parencite{Doernbrack2025,Doernbrack2026}, das in Kapitel~\ref{kap:standortmodell}
+weiterentwickelt wird.
+
+\subsection{Phase 1: BGR-I (2026--2029)}
+
+Im Rahmen der Infrastrukturförderung BGR-I ist die Installation eines
+Erdwärmesondenfelds westlich des Hauptgebäudes geplant (Abbildung~\ref{abb:roadmap-3d}).
+Vorgesehen sind 30 bis 40 Erdwärmesonden mit einer Teufe von bis zu \SI{100}{m}; in
+dieser Tiefe wird Festgestein (Grauwacke) erwartet. Die Wärme aus dem
+Erdwärmesondenfeld soll in das bestehende Wärmenetz des Wissenschaftsparks eingespeist
+werden. Damit wird ein erster Teil der Wärmeversorgung aus erneuerbaren Energiequellen
+gedeckt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{roadmap-3d-standortmodell}
+\caption{Geologisches 3D-Modell des Wissenschaftsparks (5-fach überhöht, UTM~33N) mit den
+Standorten von KONATES, dem geplanten Erdwärmesondenfeld BGR-I (bis \SI{100}{m}) und der
+Forschungsbohrung UFZ-1 (ca.~\SI{500}{m}) mit abgelenkten tiefen Erdwärmesonden.}
+\label{abb:roadmap-3d}
+\end{figure}
+
+Mit der Entwicklung eines Digitalen Zwillings (Kapitel~\ref{kap:zwilling}) entsteht
+zugleich eine wichtige Planungsinfrastruktur für den gesamten Wissenschaftspark. In
+Phase~1 wird dafür zunächst ein einheitliches GIS-Projekt für den Wissenschaftspark
+erarbeitet (Kapitel~\ref{kap:gis}), in dem alle vorhandenen Informationen zusammengeführt
+und systematisch weitergepflegt werden. Für dieses Campus-GIS werden entsprechende
+Personalmittel benötigt.
+
+\subsection{Phase 2: Forschungsbohrung UFZ-1}
+
+Für die längerfristige energetische Umgestaltung des Wissenschaftsparks kommen weitere
+Geothermieprojekte infrage. Zunächst soll über das Geothermie-Förderprogramm des
+Bundesministeriums für Wirtschaft und Energie (BMWE) eine Forschungsbohrung (UFZ-1)
+beantragt werden. Mit dieser Bohrung soll der geologische Untergrund bis ins Festgestein
+hinein auf seine Eignung für tiefe Erdwärmesonden (ca.~\SI{500}{m}) untersucht werden.
+
+\subsection{Phase 3: Tiefe Erdwärmesonden (UFZ-2x)}
+
+Fällt die Bewertung in Phase~2 positiv aus, wird die gesamte Wärmeversorgung des
+Wissenschaftsparks auf Geothermie ausgelegt. Dabei können von einem Bohrplatz aus mehrere
+tiefe Erdwärmesonden abgeteuft werden (Abbildung~\ref{abb:roadmap-3d}), sodass der
+Energiebedarf gedeckt werden kann. Die bisherige Wärmeversorgung aus fossilen Brennstoffen
+ließe sich so langfristig auf erneuerbare Ressourcen umstellen.
+
+Darüber hinaus entsteht mit der Forschungsbohrung eine Forschungsinfrastruktur für die
+Langzeitbeobachtung geothermischer Prozesse in urbanen Systemen. Die Messprogramme können
+weitgehend automatisiert und in den Digitalen Zwilling des Wissenschaftsparks integriert
+werden (Kapitel~\ref{kap:forschung}).
+
+% ---------------------------------------------------------------------
 \section{Arbeitspakete und Zeitplan}
 \todo{Beschreibung der Arbeitspakete. Der Zeitplan unten ist ein Platzhalter.}
 
