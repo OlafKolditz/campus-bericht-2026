@@ -1,0 +1,45 @@
+% =====================================================================
+%  Kapitel 4: Standortmodell und Planungsmodell Geothermie
+% =====================================================================
+\chapter[Standortmodell und Planungsmodell]{Standortmodell und Modell zur Planung der oberflächennahen Geothermieanlage}
+\label{kap:standortmodell}
+\kapitelteam{\kz{MD}, \kz{MJ}}{}
+
+\begin{kernaussagen}
+\begin{itemize}
+  \item \todo{Kernaussage 1}
+  \item \todo{Kernaussage 2}
+\end{itemize}
+\end{kernaussagen}
+
+\section{Geologisches und hydrogeologisches Standortmodell}
+\todo{Schichtenaufbau, Grundwasserverhältnisse, Datengrundlage (Bohrungen, Karten).}
+
+\section{Thermische Untergrundparameter}
+\todo{Wärmeleitfähigkeit, Wärmekapazität, ungestörte Untergrundtemperatur; Herkunft der Werte.}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}X S[table-format=2.1] S[table-format=1.2] S[table-format=1.1]@{}}
+\tabkopf \tk{Schicht} & {\tk{Mächtigkeit / \si{m}}} & {\tk{$\lambda$ / \si{W/(m.K)}}} & {\tk{$\rho c$ / \si{MJ/(m^3.K)}}} \\
+\todo{Quartär} & 10.0 & 1.80 & 2.2 \\
+\rowcolor{campushell}\todo{Tertiär} & 40.0 & 2.10 & 2.4 \\
+\todo{Grundgebirge} & 50.0 & 2.80 & 2.3 \\
+\bottomrule
+\end{tabularx}
+\caption{Thermische Parameter je Schicht (Beispielwerte, bitte ersetzen).}
+\label{tab:parameter}
+\end{table}
+
+\section{Planungsmodell der Geothermieanlage}
+\todo{Wärme-/Kältebedarf der Gebäude, Varianten (Erdwärmesondenfeld, Brunnenanlage),
+Modellansatz und Software, Auslegungsgrößen.} Grundlage der Auslegung ist die VDI-Richtlinie 4640 \parencite{VDI4640-1}.
+
+Die Entzugsleistung eines Sondenfeldes ergibt sich vereinfacht aus
+\begin{equation}
+  \dot Q = \dot m \, c_p \, \left(T_\text{aus} - T_\text{ein}\right) .
+  \label{eq:leistung}
+\end{equation}
+
+\section{Erste Ergebnisse und Szenarien}
+\todo{Szenarien, Langzeitsimulationen, Sensitivitäten.}

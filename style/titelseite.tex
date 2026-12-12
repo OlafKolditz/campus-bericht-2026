@@ -1,0 +1,58 @@
+% =====================================================================
+%  Titelseite  –  Campus, Untergrund und Erdwärmesonden als Grafik
+%  Texte werden in main.tex über \berichttitel usw. gesetzt.
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % --- Hintergrund oben: Titelfeld ---------------------------------
+  \fill[campusblau] (current page.north west) rectangle
+       ([yshift=-150mm]current page.north east);
+  % --- Geländeoberkante -------------------------------------------
+  \coordinate (GL) at ([yshift=-150mm]current page.north west);
+  \coordinate (GR) at ([yshift=-150mm]current page.north east);
+  % --- Gebäude-Silhouette (Campus) --------------------------------
+  \begin{scope}[shift={(GL)},fill=campuspetrol]
+    \fill (18mm,0) rectangle ++(22mm,16mm);
+    \fill (42mm,0) rectangle ++(14mm,26mm);
+    \fill (58mm,0) rectangle ++(30mm,12mm);
+    \fill (92mm,0) rectangle ++(12mm,34mm);
+    \fill (106mm,0) rectangle ++(26mm,20mm);
+    \fill (136mm,0) rectangle ++(18mm,14mm);
+    \fill (158mm,0) rectangle ++(24mm,24mm);
+    \fill (186mm,0) rectangle ++(10mm,10mm);
+  \end{scope}
+  % --- Untergrund: Schichten --------------------------------------
+  \fill[campushell] (GL) rectangle ([yshift=-38mm]GR);
+  \fill[campushell!70!campuspetrol!40] ([yshift=-38mm]GL) rectangle ([yshift=-72mm]GR);
+  \fill[campushell!45!campuspetrol!55] ([yshift=-72mm]GL) rectangle ([yshift=-110mm]GR);
+  \fill[campuspetrol!60!campusblau] ([yshift=-110mm]GL) rectangle (current page.south east);
+  % Grundwasser-Andeutung
+  \foreach \y in {-50,-56}{%
+    \draw[white,opacity=.55,line width=.6pt]
+      ([yshift=\y mm]GL) \foreach \x in {0,12,...,210}{ -- ++(6mm,1.2mm) -- ++(6mm,-1.2mm)};}
+  % --- Erdwärmesonden (U-Rohre) -----------------------------------
+  \foreach \x in {30,62,94,126,158,190}{%
+    \draw[campuswarm,line width=1.4pt,rounded corners=2mm]
+      ([xshift=\x mm]GL) -- ++(0,-98mm) -- ++(3mm,0) -- ++(0,98mm);
+    \fill[campuswarm] ([xshift=\x mm,yshift=1mm]GL) rectangle ++(3mm,2mm);
+  }
+  % Wärmestrom-Pfeile
+  \foreach \x in {46,110,174}{%
+    \draw[-{Stealth[length=3mm]},campuswarm!80!white,line width=1pt,opacity=.8]
+      ([xshift=\x mm,yshift=-104mm]GL) -- ++(0,22mm);}
+  % --- Texte im Titelfeld -----------------------------------------
+  \node[anchor=north west,text width=160mm,align=left,inner sep=0pt]
+    at ([xshift=25mm,yshift=-30mm]current page.north west) {%
+      {\sffamily\bfseries\large\color{campuswarm}\MakeUppercase{\berichtreihe}}\\[6mm]
+      {\sffamily\bfseries\fontsize{34}{40}\selectfont\color{white}\berichttitel}\\[6mm]
+      {\sffamily\Large\color{white!85!campuspetrol}\berichtuntertitel}\\[14mm]
+      {\color{campuswarm}\rule{40mm}{2pt}}\\[6mm]
+      {\sffamily\large\color{white}\berichtstand}
+    };
+  % --- Fußfeld ----------------------------------------------------
+  \node[anchor=south west,text width=160mm,align=left,inner sep=0pt]
+    at ([xshift=25mm,yshift=18mm]current page.south west) {%
+      {\sffamily\small\color{white}\berichtinstitution}};
+\end{tikzpicture}
+\end{titlepage}

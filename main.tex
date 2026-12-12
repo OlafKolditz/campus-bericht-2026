@@ -1,0 +1,70 @@
+% =====================================================================
+%  Jahresbericht 2026
+%  Campus „Wissenschaftspark Leipzig“ – Planung einer oberflächennahen
+%  Geothermieanlage und Aufbau eines Digitalen Zwillings
+%
+%  Kompilieren: pdfLaTeX + Biber   (latexmk -pdf main.tex)
+%  Overleaf:    Compiler „pdfLaTeX“, Hauptdokument main.tex
+% =====================================================================
+\documentclass[
+  paper=a4,
+  fontsize=11pt,
+  twoside=semi,          % einseitiger Satz, aber Seitenränder wie zweiseitig
+  open=any,              % Kapitel beginnen auf der nächsten Seite
+  headings=standardclasses,
+  chapterprefix=false,
+  parskip=false,         % Absatzabstand wird im Layout gesetzt
+  toc=bibliography,
+  numbers=noenddot,
+]{scrreprt}
+
+% --------------------------- Metadaten ---------------------------------
+\newcommand{\berichtreihe}{Jahresbericht 2026}
+\newcommand{\berichttitel}{Campus\\Wissenschaftspark Leipzig}
+\newcommand{\berichtuntertitel}{Planung einer oberflächennahen Geothermieanlage\\
+  und Aufbau eines Digitalen Zwillings}
+\newcommand{\berichtstand}{Arbeitsstand: \today}
+\newcommand{\berichtinstitution}{Projektteam Campus Wissenschaftspark Leipzig}
+\newcommand{\berichtkurztitel}{Jahresbericht 2026 \textperiodcentered{} Campus Wissenschaftspark Leipzig}
+\newcommand{\berichtfusszeile}{Entwurf – nur für den internen Gebrauch}
+
+\KOMAoptions{open=any}   % nach headings=… erneut setzen (keine Leerseiten)
+\usepackage{style/campusbericht}
+\addbibresource{literatur.bib}
+
+\hypersetup{
+  pdftitle={Jahresbericht 2026 – Campus Wissenschaftspark Leipzig},
+  pdfsubject={Oberflächennahe Geothermie, Digitaler Zwilling},
+  pdfkeywords={Geothermie, Digitaler Zwilling, GIS, Wissenschaftspark Leipzig},
+}
+
+% =====================================================================
+\begin{document}
+
+\input{style/titelseite}
+
+% --------------------------- Vorspann ----------------------------------
+\pagenumbering{roman}
+\input{kapitel/00-vorspann}
+\tableofcontents
+
+% --------------------------- Hauptteil ---------------------------------
+\clearpage
+\pagenumbering{arabic}
+
+\input{kapitel/01-roadmap}
+\input{kapitel/02-gis}
+\input{kapitel/03-digitaler-zwilling}
+\input{kapitel/04-standortmodell}
+\input{kapitel/05-geophysik}
+\input{kapitel/06-forschungsprogramm}
+\input{kapitel/07-infrastruktur-kosten}
+\input{kapitel/08-ausblick}
+
+% --------------------------- Anhang ------------------------------------
+\printbibliography[heading=bibintoc,title={Literatur}]
+
+\appendix
+\input{kapitel/anhang}
+
+\end{document}

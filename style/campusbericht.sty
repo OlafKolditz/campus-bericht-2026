@@ -1,0 +1,183 @@
+% =====================================================================
+%  campusbericht.sty  –  Layout für den Jahresbericht
+%  Campus „Wissenschaftspark Leipzig“ – Oberflächennahe Geothermie
+%  Kompilieren mit pdfLaTeX + Biber (Overleaf: Standardeinstellung)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/campusbericht}[2026/12/12 Layout Jahresbericht Campus]
+
+% ---------------------------------------------------------------------
+%  Sprache, Kodierung, Schriften
+% ---------------------------------------------------------------------
+\RequirePackage{scrhack}
+\RequirePackage{etoolbox}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[ngerman]{babel}
+\RequirePackage[autostyle,german=quotes]{csquotes}
+\RequirePackage[osf]{libertinus}                 % Fließtext: Libertinus Serif
+\RequirePackage[semibold,scale=0.92]{sourcesanspro}% Überschriften: Source Sans
+\RequirePackage[scale=0.85]{sourcecodepro}       % Code / Daten
+\RequirePackage[final]{microtype}
+\RequirePackage{fontawesome5}                    % Symbole (Kästen, Personen)
+
+% ---------------------------------------------------------------------
+%  Farben  –  „Wasser“ (Tiefblau/Petrol) und „Wärme“ (Orange)
+% ---------------------------------------------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{campusblau}{HTML}{0B3C5D}   % Primärfarbe
+\definecolor{campuspetrol}{HTML}{1F7A8C} % Sekundärfarbe
+\definecolor{campushell}{HTML}{E8F1F4}   % Flächen
+\definecolor{campuswarm}{HTML}{E07A1F}   % Akzent (Geothermie / Wärme)
+\definecolor{campuswarmhell}{HTML}{FCEFE3}
+\definecolor{campusgruen}{HTML}{3E8E5E}  % Status: erledigt
+\definecolor{campusgrau}{HTML}{5A6470}   % Sekundärtext
+
+% ---------------------------------------------------------------------
+%  Seitenlayout (A4)
+% ---------------------------------------------------------------------
+\RequirePackage[a4paper,inner=28mm,outer=24mm,top=30mm,bottom=32mm,
+                headsep=10mm,footskip=14mm,marginparwidth=18mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55\baselineskip plus 2pt}
+\linespread{1.06}
+
+% ---------------------------------------------------------------------
+%  Überschriften (KOMA-Script)
+% ---------------------------------------------------------------------
+\addtokomafont{disposition}{\sffamily\color{campusblau}}
+\setkomafont{chapter}{\sffamily\bfseries\Huge\color{campusblau}}
+\setkomafont{section}{\sffamily\bfseries\Large\color{campusblau}}
+\setkomafont{subsection}{\sffamily\bfseries\large\color{campuspetrol}}
+\setkomafont{subsubsection}{\sffamily\bfseries\normalsize\color{campuspetrol}}
+\setkomafont{paragraph}{\sffamily\bfseries\color{campusblau}}
+\setkomafont{descriptionlabel}{\sffamily\bfseries\color{campusblau}}
+\setkomafont{caption}{\small\sffamily}
+\setkomafont{captionlabel}{\small\sffamily\bfseries\color{campuspetrol}}
+
+% Kapitelkopf: große Kapitelnummer in Akzentfarbe links, Titel rechts,
+% darunter eine orange Linie über die volle Satzbreite
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=1.0\baselineskip,
+                         innerskip=0pt,prefixfont=\sffamily]{chapter}
+\renewcommand*{\chapterformat}{\thechapter}
+\renewcommand*{\chapterlinesformat}[3]{%
+  \ifstrempty{#2}%
+    {\parbox[b]{\linewidth}{\raggedright#3}}%
+    {\parbox[b]{24mm}{\fontsize{56}{50}\selectfont\color{campuswarm}#2}%
+     \parbox[b]{\dimexpr\linewidth-24mm\relax}{\raggedright#3}}%
+  \par\vspace{6pt}{\color{campuswarm}\rule{\linewidth}{1.2pt}}}
+\RedeclareSectionCommand[beforeskip=-1.6\baselineskip,afterskip=0.2\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.1\baselineskip,afterskip=0.1\baselineskip]{subsection}
+\RedeclareSectionCommand[beforeskip=-0.8\baselineskip,afterskip=0.1\baselineskip]{subsubsection}
+\renewcommand*{\sectionformat}{\textcolor{campuswarm}{\thesection}\enskip}
+\renewcommand*{\subsectionformat}{\textcolor{campuswarm}{\thesubsection}\enskip}
+
+% ---------------------------------------------------------------------
+%  Kopf- und Fußzeilen
+% ---------------------------------------------------------------------
+\RequirePackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\footnotesize\sffamily\color{campusgrau}}
+\setkomafont{pagenumber}{\small\sffamily\bfseries\color{campusblau}}
+\ihead{\leftmark}
+\ohead{\berichtkurztitel}
+\ofoot*{\pagemark}
+\ifoot*{\berichtfusszeile}
+\renewcommand*{\chaptermarkformat}{\thechapter\enskip}
+\renewcommand*{\sectionmarkformat}{}
+\addtokomafont{headsepline}{\color{campushell}}
+
+% ---------------------------------------------------------------------
+%  Inhaltsverzeichnis
+% ---------------------------------------------------------------------
+\setkomafont{chapterentry}{\sffamily\bfseries\color{campusblau}}
+\RedeclareSectionCommand[tocbeforeskip=0.9em plus 1pt]{chapter}
+\setcounter{tocdepth}{\subsectiontocdepth}
+
+% ---------------------------------------------------------------------
+%  Allgemeine Pakete
+% ---------------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{abbildungen/}}
+\RequirePackage{booktabs,tabularx,multirow,array}
+\RequirePackage[shortlabels]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize,1]{label=\textcolor{campuswarm}{\small\raisebox{0.15ex}{$\blacktriangleright$}}}
+\setlist[itemize,2]{label=\textcolor{campuspetrol}{\textbullet}}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[locale=DE,per-mode=symbol]{siunitx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,backgrounds,fit}
+\RequirePackage{pgfgantt}
+\RequirePackage[font=small,labelsep=period,justification=raggedright,
+                singlelinecheck=false]{caption}
+\RequirePackage{float}
+
+% Tabellen: helle Zebrastreifen, farbiger Tabellenkopf
+\newcommand{\tabkopf}{\rowcolor{campusblau}}
+\newcommand{\tk}[1]{\textcolor{white}{\sffamily\bfseries\small #1}}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------------------------------------------------------------------
+%  Kästen (tcolorbox)
+% ---------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\tcbset{
+  campusbasis/.style={enhanced,breakable,arc=1.5mm,boxrule=0pt,
+    left=4mm,right=4mm,top=3mm,bottom=3mm,
+    fonttitle=\sffamily\bfseries,coltitle=white,
+    before skip=\medskipamount,after skip=\medskipamount}
+}
+% Kernaussagen am Kapitelanfang
+\newtcolorbox{kernaussagen}[1][Kernaussagen]{campusbasis,
+  colback=campushell,colframe=campusblau,
+  title={\faIcon{key}\enskip #1},
+  borderline west={1.2mm}{0pt}{campusblau}}
+% Meilenstein / Status
+\newtcolorbox{meilenstein}[1][Meilenstein]{campusbasis,
+  colback=white,colframe=campusgruen,boxrule=0.6pt,
+  title={\faIcon{flag-checkered}\enskip #1}}
+% Forschungsidee
+\newtcolorbox{forschungsidee}[1]{campusbasis,
+  colback=campuswarmhell,colframe=campuswarm,
+  title={\faIcon{lightbulb}\enskip Forschungsidee: #1}}
+% Offene Punkte / Entscheidungsbedarf
+\newtcolorbox{offenepunkte}[1][Offene Punkte und Entscheidungsbedarf]{campusbasis,
+  colback=white,colframe=campuswarm,boxrule=0.6pt,
+  title={\faIcon{exclamation-triangle}\enskip #1}}
+
+% ---------------------------------------------------------------------
+%  Verantwortlichkeiten pro Kapitel
+%  \kapitelteam{verantwortlich}{beratend}   (beratend darf leer sein)
+% ---------------------------------------------------------------------
+\newcommand{\kapitelteam}[2]{%
+  \par\vspace*{-0.6\baselineskip}%
+  {\sffamily\small\color{campusgrau}%
+   \faIcon{user-edit}\enskip\textbf{Verantwortlich:}~#1%
+   \ifstrempty{#2}{}{\hspace{1.5em}\faIcon{comments}\enskip\textbf{Beratend:}~#2}%
+  \par}\vspace{0.8\baselineskip}}
+% Kürzel einheitlich setzen, z.\,B. \kz{OK}
+\newcommand{\kz}[1]{\textsc{\MakeLowercase{#1}}}
+
+% Status-Markierungen für Tabellen
+\newcommand{\erledigt}{\textcolor{campusgruen}{\faIcon{check-circle}}}
+\newcommand{\laufend}{\textcolor{campuswarm}{\faIcon{spinner}}}
+\newcommand{\geplant}{\textcolor{campusgrau}{\faIcon[regular]{circle}}}
+
+% Platzhalter für noch fehlende Texte (in der Endfassung leer lassen)
+\newcommand{\todo}[1]{\leavevmode{\sffamily\small\color{campuswarm}[\,\faIcon{pen}~#1\,]}}
+
+% ---------------------------------------------------------------------
+%  Literatur (biblatex + Biber)
+% ---------------------------------------------------------------------
+\RequirePackage[backend=biber,style=authoryear,maxcitenames=2,
+                giveninits=true,uniquename=false,dashed=false]{biblatex}
+\setlength{\bibitemsep}{0.4\baselineskip}
+
+% ---------------------------------------------------------------------
+%  Hyperlinks (zuletzt laden)
+% ---------------------------------------------------------------------
+\RequirePackage[hidelinks,pdfusetitle,bookmarksnumbered]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+
+\endinput

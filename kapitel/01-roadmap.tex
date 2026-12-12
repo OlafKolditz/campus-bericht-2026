@@ -1,0 +1,71 @@
+% =====================================================================
+%  Kapitel 1: Roadmap
+% =====================================================================
+\chapter{Roadmap}\label{kap:roadmap}
+\kapitelteam{\kz{OK}, \kz{RT}}{\kz{HW}}
+
+\begin{kernaussagen}
+\begin{itemize}
+  \item \todo{Kernaussage 1}
+  \item \todo{Kernaussage 2}
+\end{itemize}
+\end{kernaussagen}
+
+\section{Ziele und Rahmen des Vorhabens}
+\todo{Ausgangslage am Campus, Motivation für oberflächennahe Geothermie, übergeordnete Ziele.}
+
+\section{Arbeitspakete und Zeitplan}
+\todo{Beschreibung der Arbeitspakete. Der Zeitplan unten ist ein Platzhalter.}
+
+\begin{figure}[H]
+\centering\small\sffamily
+% Zeitachse in Monaten: 1 = Jan 2026, 13 = Jan 2027, 25 = Jan 2028
+\begin{ganttchart}[
+    hgrid={draw=campushell}, vgrid={draw=campushell},
+    x unit=3.3mm, y unit chart=6mm,
+    title/.append style={fill=campusblau,draw=white},
+    title label font=\color{white}\bfseries\footnotesize,
+    bar/.append style={fill=campuspetrol,draw=none},
+    bar height=0.55, bar label font=\footnotesize,
+    group/.append style={fill=campusblau,draw=none},
+    group label font=\bfseries\footnotesize,
+    group right shift=0, group top shift=0.35, group height=0.3,
+    group peaks height=0.15, group peaks width=0.3,
+    milestone/.append style={fill=campuswarm,draw=none},
+    milestone label font=\footnotesize\bfseries\color{campuswarm},
+    today=12, today offset=1, today label=heute,
+    today label font=\footnotesize\color{campuswarm},
+    today rule/.style={draw=campuswarm,thick,dashed},
+  ]{1}{36}
+  \gantttitle{2026}{12} \gantttitle{2027}{12} \gantttitle{2028}{12} \\
+  \ganttgroup{Grundlagen}{1}{12} \\
+  \ganttbar{Roadmap}{1}{6} \\
+  \ganttbar{GIS-Projekt}{2}{12} \\
+  \ganttbar{Digitaler Zwilling}{4}{24} \\
+  \ganttgroup{Planung}{6}{30} \\
+  \ganttbar{Standortmodell}{6}{21} \\
+  \ganttbar{Geophys.\ Erkundung}{9}{24} \\
+  \ganttbar{Infrastruktur/Kosten}{13}{30} \\
+  \ganttmilestone{Machbarkeit}{24}
+\end{ganttchart}
+\caption{Zeitplan des Vorhabens (Platzhalter, bitte anpassen).}
+\label{abb:zeitplan}
+\end{figure}
+
+\section{Meilensteine 2026}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}c X l l@{}}
+\tabkopf \tk{Status} & \tk{Meilenstein} & \tk{Termin} & \tk{Verantw.} \\
+\erledigt & \todo{Meilenstein A} & 03/2026 & \kz{OK} \\
+\rowcolor{campushell}\laufend & \todo{Meilenstein B} & 09/2026 & \kz{RT} \\
+\geplant & \todo{Meilenstein C} & 12/2026 & \kz{DA} \\
+\bottomrule
+\end{tabularx}
+\caption{Meilensteine 2026. \erledigt~erreicht, \laufend~in Arbeit, \geplant~geplant.}
+\label{tab:meilensteine}
+\end{table}
+
+\section{Governance und Zusammenarbeit}
+\todo{Gremien, Abstimmungsrunden, Datenaustausch (GitHub/Overleaf), Beteiligte Partner.}

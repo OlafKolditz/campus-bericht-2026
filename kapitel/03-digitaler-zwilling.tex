@@ -1,0 +1,46 @@
+% =====================================================================
+%  Kapitel 3: Digitaler Zwilling
+% =====================================================================
+\chapter{Digitaler Zwilling}\label{kap:zwilling}
+\kapitelteam{\kz{AC}}{\kz{KR}}
+
+\begin{kernaussagen}
+\begin{itemize}
+  \item \todo{Kernaussage 1}
+  \item \todo{Kernaussage 2}
+\end{itemize}
+\end{kernaussagen}
+
+\section{Konzept und Anforderungen}
+\todo{Zweck des Digitalen Zwillings, Nutzergruppen, Anwendungsfälle.}
+
+\section{Architektur}
+\todo{Datenschichten, Schnittstellen, Plattform. Die Grafik ist ein Vorschlag.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  schicht/.style={draw=none,fill=#1,text=white,minimum width=118mm,
+                  minimum height=9mm,rounded corners=1.5mm},
+  quelle/.style={draw=campuspetrol,fill=campushell,rounded corners=1.5mm,
+                 minimum width=26mm,minimum height=8mm,text=campusblau},
+  >={Stealth[length=2.5mm]}]
+  \node[schicht=campuswarm]   (app) {Anwendungen: Planung, Monitoring, Visualisierung};
+  \node[schicht=campuspetrol, below=3mm of app] (mod) {Modelle: Standortmodell, Wärmetransport, Netze};
+  \node[schicht=campusblau,   below=3mm of mod] (dat) {Datenhaltung: GIS, Zeitreihen, 3D-Untergrund};
+  \node[quelle, below=8mm of dat.south west, anchor=north west] (q1) {Gebäude};
+  \node[quelle, right=4mm of q1] (q2) {Infrastruktur};
+  \node[quelle, right=4mm of q2] (q3) {Geologie};
+  \node[quelle, right=4mm of q3] (q4) {Messdaten};
+  \foreach \q in {q1,q2,q3,q4} \draw[->,campuspetrol,thick] (\q.north) -- (\q.north |- dat.south);
+\end{tikzpicture}
+\caption{Schichtenmodell des Digitalen Zwillings (Vorschlag).}
+\label{abb:zwilling-architektur}
+\end{figure}
+
+\section{Datenintegration}
+\todo{Welche Daten sind integriert (Gebäudebestand, Wasser- und Energieinfrastruktur …), welche folgen?}
+
+\section{Stand der Umsetzung 2026}
+\todo{Ergebnisse, Prototypen, Screenshots.}
