@@ -14,6 +14,68 @@
 \section{Datengrundlagen}
 \todo{Verwendete Geodaten (Kataster, Luftbilder, Leitungspläne, geologische Karten), Quellen, Koordinatensystem.}
 
+
+% ---- Ordnerstruktur und Ordnersymbole -------------------------------------------------
+\newcommand{\ordnersymbol}[1]{%
+  \tikz[baseline=-0.15ex]{%
+    \fill[#1] (0,0) rectangle (0.95em,0.62em);
+    \fill[#1] (0,0.62em) -- (0,0.74em) -- (0.38em,0.74em) -- (0.46em,0.62em) -- cycle;}}
+\newcommand{\ordnerzeile}[4]{% Einrückung, Symbolfarbe, Schrift, Name
+  \hspace*{#1}\ordnersymbol{#2}\hspace{0.5em}{#3#4}\\}
+\newcommand{\ordnerA}[1]{\ordnerzeile{0em}{campusblau}{\sffamily\small\bfseries\color{campusblau}}{#1}}
+\newcommand{\ordnerB}[1]{\ordnerzeile{1.6em}{campusblau!55}{\sffamily\small}{#1}}
+\newcommand{\ordnerC}[1]{\ordnerzeile{3.2em}{campusgrau!45}{\sffamily\footnotesize\color{campusgrau}}{#1}}
+\newcommand{\ordnerD}[1]{\ordnerzeile{4.8em}{campusgrau!30}{\sffamily\footnotesize\color{campusgrau}}{#1}}
+\newcommand{\ordner}[1]{\mbox{\ordnersymbol{campusblau!70}\,\textrm{\detokenize{#1}}}}
+
+%------------------------------------------------------------------------------------------
+
+Im Rahmen des GIS-Projekts werden Informationen zu Gebäuden, Geländemodell, Leitungsnetzen, Geologie, Grundwasser und Umweltbelastungen strukturiert erfasst, aufbereitet und räumlich verknüpft. Damit entsteht die räumliche Datengrundlage für den digitalen Zwilling des Campus, der diese Informationen in einer interaktiven Visualisierung sowohl für Fachleute als auch für die breite Öffentlichkeit zugänglich macht (vgl. Kapitel~\ref{kap:zwilling}). Im Folgenden werden zunächst Ablage, Herkunft und räumlicher Bezug der Daten beschrieben.
+
+Alle Originaldaten liegen im Ordner \ordner{02_Rohdaten}, dessen Unterordner sich an den verschiedenen Themenbereichen orientieren (vgl. Abb.~\ref{abb:Gliederung_Rohdaten}). Zum jetzigen Zeitpunkt (Stand: 15.12.2026) stammen die Daten größtenteils aus bereits vorhandenen Beständen der UFZ-Clouds BGR@UFZ, Urban Leipzig Solution Lab 2025 und campus. Ergänzt werden sie durch offene digitale Geodaten des Bundesamts für Kartographie und Geodäsie (BKG), des Geoportals Sachsen und der Stadt Leipzig. In den jeweiligen Ordnern befindet sich zudem ein Dokument mit dem Namen \enquote{Source}, das die Links zu den entsprechenden Websites enthält. Einen Überblick über die Datensätze gibt \todo{Tabelle~\ref{}}. Da die Daten unterschiedlichen Nutzungsbedingungen unterliegen, sind Quelle, Stand und Lizenz der einzelnen Layer zusätzlich in \todo{Anhang~\ref{...}} aufgeführt.
+
+Grundsätzlich werden in einem GIS zwei Datenmodelle unterschieden. Vektordaten beschreiben räumliche Objekte über Koordinaten als Punkte, Linien oder Flächen, denen Sachinformationen (Attribute) zugeordnet werden können. Beispiele im Projekt sind Gebäudegrundrisse, Leitungsverläufe oder Grundwassermessstellen. Rasterdaten bilden einen Raumausschnitt dagegen als regelmäßiges Gitter aus Zellen ab, die jeweils einen Wert enthalten, etwa eine Geländehöhe oder einen Farbwert. Hierzu zählen im Projekt das Geländemodell, das Oberflächenmodell und das Orthofoto.
+
+Die bearbeiteten Daten liegen im Ordner \ordner{03\_Daten\_aufbereitet}, der dieselbe Ordnerstruktur nach Themenbereichen abbildet. Sowohl Vektor- als auch Rasterdaten werden im Format GeoPackage (.gpkg) gespeichert, einem offenen und weit verbreiteten Standardformat für Geodaten. Ein großer Vorteil ist, dass sich die in QGIS erstellten Layerstile direkt in der Datei mitspeichern lassen. So stehen allen Personen, die das Projekt in QGIS öffnen, dieselben Darstellungen zur Verfügung, und die Visualisierung der Daten bleibt einheitlich. Bei Bedarf können die Vektordaten zudem in das Shapefile-Format (.shp) exportiert werden, etwa für die Nutzung in anderen Anwendungen.
+
+Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833) vor, das auch für die amtlichen Geodaten in Sachsen verwendet wird. Räumlich gliedert sich das GIS-Projekt in zwei Ebenen. Der Bereich \enquote{WIPA\_Datenausschnitt} deckt den Wissenschaftspark (WIPA) und seine Umgebung ab. Als Vorlage diente das \enquote{FIS\_Exportgebiet\_2025\_02\_11}, das als Exportgebiet für die Informationen zum hydrogeologischen Strukturmodell ausgegeben wurde \todo{Quelle LUIS}. Innerhalb dieses Ausschnitts grenzt der Bereich \enquote{WIPA\_Campus} das Gelände des Wissenschaftsparks mit allen zugehörigen Gebäuden ab \todo{vgl. Abb.~\ref{...}}.
+
+% ---- Box mit Ordnern als Abbildung eingebettet im Text ---------------------------------
+
+\newtcolorbox{ordnerbox}[1][]{enhanced, hbox, center,
+  colback=white, colframe=campusblau, boxrule=0.6pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries, title={#1},
+  before upper={\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}l@{}}},
+  after upper={\end{tabular}}}
+
+\newtcolorbox{ordnerbox}[1][]{enhanced, breakable,
+  colback=white, colframe=campusblau, boxrule=0.6pt, arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries, title={#1},
+  before upper={\setlength{\parskip}{2.5pt}}}
+
+\begin{figure}[H]
+\centering
+\begin{ordnerbox}
+\ordnerA{02\_Rohdaten}
+  \ordnerB{01\_Geobasisdaten}
+  \ordnerB{02\_Lageplaene\_WIPA}
+  \ordnerB{03\_Gebaeude\_CAFM}
+  \ordnerB{04\_Geologie\_Bohrungen}
+  \ordnerB{05\_Grundwasser}
+  \ordnerB{06\_Umwelt\_Kontamination}
+  \ordnerB{07\_Entwaesserung}
+  \ordnerB{08\_Wetterdaten}
+  \ordnerB{09\_Energie}
+  \ordnerB{10\_Drohnenaufnahmen}
+\end{ordnerbox}
+\caption{Gliederung der Rohdaten nach Themenbereichen.}
+\label{abb:Gliederung_Rohdaten}
+\end{figure}
+
+%----------------------------------------------------------------------------
+
 \begin{table}[H]
 \centering\small
 \begin{tabularx}{\linewidth}{@{}l X l l@{}}
@@ -26,6 +88,8 @@
 \caption{Übersicht der Datensätze im GIS-Projekt.}
 \label{tab:gis-daten}
 \end{table}
+
+
 
 \section{Aufbau des GIS-Projekts}
 \todo{Struktur, Software (z.\,B. QGIS), Ablage, Datenhaltung, Zugriff.}

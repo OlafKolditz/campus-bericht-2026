@@ -14,9 +14,11 @@
 \section{Konzept und Anforderungen}
 \todo{Zweck des Digitalen Zwillings, Nutzergruppen, Anwendungsfälle.}
 
+Der Digitale Zwilling dient dazu, das UFZ Campus zu visualisieren und verschiedene Datenformen zu integrieren, wodurch ein einheitlicher Überblick sowohl für Fachleute als auch für die breite Öffentlichkeit geschaffen wird.
 \section{Architektur}
 \todo{Datenschichten, Schnittstellen, Plattform. Die Grafik ist ein Vorschlag.}
 
+Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerhalb der Engine wurden zusätzliche Werkzeuge entwickelt, um die Daten zu importieren und zu integrieren. OpenGeoSys Simulationen wurden über Paraview importiert, wobei sie als 3D-Mesh-Daten exportiert wurden, um in der Unreal Engine verwendet werden zu können. Blender kam bei der Texturierung und Anpassung von Gebäudemodellen sowie bei der Platzierung der Bohrlochdarstellungen zum Einsatz.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
@@ -42,5 +44,6 @@
 \section{Datenintegration}
 \todo{Welche Daten sind integriert (Gebäudebestand, Wasser- und Energieinfrastruktur …), welche folgen?}
 
+Die Gebäude werden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtmodell Leipzig) sowie – für das neuere Gebäude 8 – von Grundrissen modelliert. Eine Zusammenstellung von Drohnenaufnahmen war fur die Texturierung von Boden und Däche auf dem Campusgelände verwendet.  Satellitenbilder waren außerhalb des Campusgeländes benutzt. Für die Heatmap-Ansicht waren auch Drohnenaufnahmen benuzt. Fotos der Gebäude wurden manuell aufgenommen, um die Seitentexturen für die Campus Gebäude zu erstellen. 
 \section{Stand der Umsetzung 2026}
 \todo{Ergebnisse, Prototypen, Screenshots.}
