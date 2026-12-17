@@ -11,10 +11,11 @@
 \end{itemize}
 \end{kernaussagen}
 
-\section{Konzept und Anforderungen}
-\todo{Zweck des Digitalen Zwillings, Nutzergruppen, Anwendungsfälle.}
+%OK\section{Konzept und Anforderungen}
+%OK\todo{Zweck des Digitalen Zwillings, Nutzergruppen, Anwendungsfälle.}
 
-Der Digitale Zwilling dient dazu, das UFZ Campus zu visualisieren und verschiedene Datenformen zu integrieren, wodurch ein einheitlicher Überblick sowohl für Fachleute als auch für die breite Öffentlichkeit geschaffen wird.
+\bigskip
+Der Digitale Zwilling dient dazu, den UFZ Campus zu visualisieren und verschiedene Datenformen zu integrieren, wodurch ein einheitlicher Überblick sowohl für Fachleute als auch für die breite Öffentlichkeit geschaffen wird.
 \section{Architektur}
 \todo{Datenschichten, Schnittstellen, Plattform. Die Grafik ist ein Vorschlag.}
 
@@ -48,10 +49,10 @@ Die Gebäude wurden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtm
 
 Dateien mit Plänen der Leitungen wurden in Shape-Dateien umgewandelt und anschließend als flach liegende, farbige 3D-Rohre in die Visualisation importiert. 
 
-\begin{figure}[H]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-Leitungen2}
-\caption{Leitungen ansicht}
+\caption{Infrastruktur - Leitungsnetze}
 \label{abb:leitungen-ansicht}
 \end{figure}
 
@@ -59,10 +60,10 @@ Datentabellen sind für Gebäude Heizung/Wasser/Strom Nutzung importiert und int
 
 Die KONATES Simulation wurde frame-für-frame über Paraview importiert und wird als eine 3D-Animation abgespielt. 
 
-\begin{figure}[H]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-Konates_Visualisation}
-\caption{KONATES Simulation Ansicht}
+\caption{KONATES: Impressionen vom Bohrprojekt und dem Messcontainer sowie die Visualisierung der Simulation der Pumpversuche}
 \label{abb:konates-simulation-ansicht}
 \end{figure}
 
@@ -71,48 +72,49 @@ Die KONATES Simulation wurde frame-für-frame über Paraview importiert und wird
 
 Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschiedenen Ansichten, in denen integrierte Daten auf präsentationsartige Weise dargestellt werden. Der Nutzer kann sich im 3D-Raum bewegen und zudem in einen Rundgang-Modus wechseln, in dem er sich auf den Wegen zwischen den Gebäuden bewegen kann.
 
-
-
-\begin{figure}[H]
+\begin{figure}[b!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-TourView}
-\caption{Rundgang ansicht}
+\caption{Virtueller Rundgang über den Campus}
 \label{abb:walkingtour-ansicht}
 \end{figure}
 
-Die Visualisierung präsentiert zudem mehr interaktive Elemente: wenn man den Cursor über die Gebäude bewegt, ein Tooltip mit Informationen über die Heizung/Wasser/Strom Nutzung des Gebaudes über den letzten verfügbaren Jahr is gezeight. Ein Klick auf das Gebäude zeigt eine Tabelle mit diesen Werten für jeden verfügbaren Jahr an. 
+Die Visualisierung präsentiert zudem mehr interaktive Elemente: wenn man den Cursor über die Gebäude bewegt, ein Tooltip mit Informationen über die Heizung/Wasser/Strom Nutzung des Gebäudes über den letzten verfügbaren Jahr ist gezeigt. Ein Klick auf das Gebäude zeigt eine Tabelle mit diesen Werten für jeden verfügbaren Jahr an. 
 
-\begin{figure}[H]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-GebaudeInfos}
-\caption{Gebäude Informationen}
+\caption{Gebäude: Informationen zum Energie- und Wasserverbrauch sowie Wärmebedarf}
 \label{abb:gebaude-informationen-ansicht}
 \end{figure}
+
+%OK
+\begin{figure}[b!]
+\centering
+\includegraphics[width=\linewidth]{Kap3-BaumeInfos}
+\caption{Baumbestand: Integration des Baumkatasters in den Digitalen Zwilling des Campus}
+\label{abb:baume-informationen-ansicht}
+\end{figure}
+
 Wenn man den Cursor über die Bäume bewegt, ist ein Tooltip mit einigen Daten zum Baum (botanischer und gebräuchlicher Name, Höhe und Vitalität) auch gezeigt. Alle Dateien in dem verfügbaren Baum-Kataster waren importiert und könnten möglicherweise angezeigt werden. Grundlegende Übersichtsinformationen könnten im Tooltip angezeigt werden, während nach einem Klick auf den Baum ein detaillierteres Fenster gezeigt werden könnte. Zur Visualisierung der Bäume wurde eine begrenzte Anzahl frei verfügbarer 3D-Baummodelle verwendet. Sofern verfügbar, könnten für jede Baumart individuelle Baummodelle verwendet werden. Ein modus mit vereinfachten oder symbolischen baum Modellen kann implementiert werden, um die Sichtbarkeit in einigen Ansichten zu verbessern. Bei Bedarf könnten auch Daten zu spezifischen Eigenschaften von Baumarten integriert werden.
 
 Es ist geplant, die PV anlagen auf ähnliche Weise zu integrieren. Derzeit sind sie lediglich Bestandteil der Gebäudetexturen; sie könnten jedoch als 3D-Objekte in die Szene integriert werden, wobei Daten beim Anklicken oder beim Überfahren mit dem Cursor angezeigt würden.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{Kap3-BaumeInfos}
-\caption{Bäume Informationen}
-\label{abb:baume-informationen-ansicht}
-\end{figure}
-
 Die Zusammenstellung von Drohnenaufnahmen wurde für die Boden- und Dachtexturen benutzt. Die Foto und Heatmap-Bilder wurden von oben auf die Modelle projiziert, und es lässt sich leicht ein Übergang zwischen verschiedenen Texturen realisieren – insbesondere dann, wenn diese in Form und Größe hinreichend ähnlich sind oder entsprechend angepasst wurden. Das bedeutet, dass alle Daten, die als Draufsicht des Campus – oder eines Teils davon – dargestellt werden können, problemlos integriert werden lassen, indem sie auf die gleiche Weise projiziert werden.
 
-\begin{figure}[H]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-Heatmap}
-\caption{Heatmap Ansicht}
+\caption{Heatmap: Wärmeabstrahlung der Gebäude (Hinweise auf die Wärmeisolation)}
 \label{abb:heatmap-ansicht}
 \end{figure}
 
+%OK
+%\begin{figure}[H]
+%\centering
+%\includegraphics[width=\linewidth]{Kap3-Erdwaermesonden}
+%\caption{Erdwärmesonden Entwurf und Untergrundschichten Ansicht}
+%\label{abb:erdwärmesonden-ansicht}
+%\end{figure}
 
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{Kap3-Erdwaermesonden}
-\caption{Erdwärmesonden Entwurf und Untergrundschichten Ansicht}
-\label{abb:erdwärmesonden-ansicht}
-\end{figure}
+\section{Planung 2027}

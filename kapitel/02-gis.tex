@@ -6,8 +6,10 @@
 
 \begin{kernaussagen}
 \begin{itemize}
-  \item \todo{Kernaussage 1}
-  \item \todo{Kernaussage 2}
+  \item Gemeinsame, einheitliche Datengrundlage in QGIS, Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833), in fester Ordnerstruktur und dem Datenformat: GeoPackage (.gpkg) 
+  \item Großteil der Daten stammen aus den UFZ-eigenen Beständen und offenen Geodaten von Deutschland (BKG), Sachsen (GeoSN) und der Stadt Leipzig (\todo{Name Amt} 
+  \item Lage der Leitungsdaten und Gebäudeumrissdaten vom Standortmanager nicht deckungsgleich zu den offenen Geodaten (Koordinatentransformation)
+  \item Datenlücken in 3D-Gebäudedaten und Leitungsdaten für den Neubau Gebäude 7.3
 \end{itemize}
 \end{kernaussagen}
 
@@ -94,10 +96,10 @@ Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / 
 \section{Aufbau des GIS-Projekts} \label{kap:gis-aufbau}
 \todo{Struktur, Software (z.\,B. QGIS), Ablage, Datenhaltung, Zugriff.}
 
-Der Aufbau des GIS-Projekts wird durch die folgenden Layer charakterisiert (vgl. Abb.~\ref{abb:GIS_Layer}). Die Beschreibung orientiert sich am strukturellen und vertikalen Aufbau des GIS-Projekts. Die Darstellung erfolgt in einer Abfolge von oben nach unten, beginnend mit den 3D-Gebäudemodellen als oberster Darstellungsebene. Daran schließen sich die weiteren thematischen Ebenen an, die über die Geländeoberfläche und die verschiedenen Gebäude-, Infrastruktur- und Fachdaten bis hin zu den hydrogeologischen und geologischen Informationen des Untergrunds reichen.
+Der Aufbau des GIS-Projekts wird durch die folgenden Layer charakterisiert (vgl. Abb.~\ref{abb:Kap2_GIS_Ebenen}). Die Beschreibung orientiert sich am strukturellen und vertikalen Aufbau des GIS-Projekts. Die Darstellung erfolgt in einer Abfolge von oben nach unten, beginnend mit den 3D-Gebäudemodellen als oberster Darstellungsebene. Daran schließen sich die weiteren thematischen Ebenen an, die über die Geländeoberfläche und die verschiedenen Gebäude-, Infrastruktur- und Fachdaten bis hin zu den hydrogeologischen und geologischen Informationen des Untergrunds reichen.
 
 \paragraph{3D-Gebäude}  
-Die Daten für die 3D-Gebäude stammen aus dem digitalen 3D-Stadtmodell der Stadt Leipzig. Es wird in drei Detaillierungsstufen bereitgestellt, den sogenannten Levels of Detail (LoD), die angeben, wie genau die Modelle der Wirklichkeit nachempfunden sind \todo{Leipzig-3DStadtmodell}. Im LoD1 werden die Gebäude als vereinfachtes Blockmodell (\enquote{Klötzchenmodell}) dargestellt, während im hier verwendeten LoD2 zusätzlich die Dachformen modelliert sind. Als dritte Stufe steht vor allem für die Innenstadt das sogenannte Architekturmodell zur Verfügung. Es bildet vielfältige Dachformen und Dachaufbauten deutlich detaillierter ab und enthält zudem fotorealistische Oberflächenstrukturen (Texturen) der straßenseitigen Fassaden \todo{Leipzig-3DStadtmodell}. Die Modelldaten werden in den Formaten CityGML, DXF und Shapefile angeboten. Da sich Shapefiles einfach und schnell in QGIS einbinden lassen, werden derzeit diese verwendet \textit{Datenstand: 22.08.2024} .
+Die Daten für die 3D-Gebäude stammen aus dem digitalen 3D-Stadtmodell der Stadt Leipzig. Es wird in drei Detaillierungsstufen bereitgestellt, den sogenannten Levels of Detail (LoD), die angeben, wie genau die Modelle der Wirklichkeit nachempfunden sind \todo{Leipzig-3DStadtmodell}. Im LoD1 werden die Gebäude als vereinfachtes Blockmodell (\enquote{Klötzchenmodell}) dargestellt, während im hier verwendeten LoD2 zusätzlich die Dachformen modelliert sind. Als dritte Stufe steht vor allem für die Innenstadt das sogenannte Architekturmodell zur Verfügung. Es bildet vielfältige Dachformen und Dachaufbauten deutlich detaillierter ab und enthält zudem fotorealistische Oberflächenstrukturen (Texturen) der straßenseitigen Fassaden \todo{Leipzig-3DStadtmodell}. Die Modelldaten werden in den Formaten CityGML, DXF und Shapefile angeboten. Da sich Shapefiles einfach und schnell in QGIS einbinden lassen, werden derzeit diese verwendet \textit{Datenstand: 22.08.2024}.
 
 \paragraph{Digitales Oberflächenmodell (DOM) und Digitales Geländemodell (DGM)}
 Ein digitales Höhenmodell beschreibt die Erdoberfläche eines Gebietes anhand dreidimensionaler Koordinaten und stellt die Höhenverhältnisse dar, in Sachsen basiert es auf einer klassifizierten Laserscan-Punktwolke \todo{GeoSN-Hoehen-3D-Stadtmodelle, GeoSN-HoeheninfosSachsen}. Das Digitale Oberflächenmodell (DOM) bildet die Erdoberfläche einschließlich der darauf befindlichen Objekte, wie Gebäude und Vegetation, ab. Im Gegensatz dazu beschreibt das Digitale Geländemodell (DGM) die Geländeoberfläche unter Ausschluss oberirdischer Objekte und Vegetationsbestände und gibt somit die tatsächliche Geländeform wieder. Beide Höhenmodelle liegen als Rasterdaten im GeoTIFF-Format vor und wurden über das Geoportal Sachsen bezogen. Sie umfassen jeweils vier Rasterkacheln, die gemeinsam den gesamten \enquote{WIPA\_Datenausschnitt} abdecken. Für die weitere Verwendung im GIS-Projekt wurden die Daten auf diesen Untersuchungsbereich zugeschnitten. Die räumliche Auflösung beträgt jeweils 1 $\times$ 1 m (Rasterzellengröße), die Höhengenauigkeit der zugrunde liegenden Laserscan-Daten: $\pm$ 0,15 m. \textit{Datenstand: 27.04.2024}   
@@ -123,20 +125,19 @@ Auf dem Gelände des Wissenschaftsparks befinden sich zahlreiche Grundwassermess
 Alle Messstellen sind eingemessen und anhand ihrer Koordinaten als Punktlayer in das GIS-Projekt eingebunden. Die Lage ist, wie im gesamten Projekt, in ETRS89 / UTM Zone~33N (EPSG:25833) angegeben. Beim Höhenbezug ist dagegen zu unterscheiden: Ältere Messstellen wurden im Höhensystem DHHN92 eingemessen, neuere im DHHN2016 (DHHN - Deutsches Haupthöhennetz).
 
 \paragraph{Hydrogeologie}
-Hydrogeologisch sind am Standort zwei Grundwasserleiter (GWL) von Bedeutung \todo{Quelle}. Der durchgängig ausgebildete GWL~1.5 besteht aus rund 5\,m mächtigen Kiesen und Sanden der Hauptterrasse der Mulde (Frühsaale), die in etwa 10 bis 15\,m Tiefe unter Geländeoberkante liegen und von tertiären Schluffen und Feinsanden unterlagert werden. Darüber folgt ein bis zu 10\,m mächtiger Geschiebemergel, in dem eingeschaltete Schmelzwassersande den nur lokal vorhandenen GWL~1.4 bilden. Eine ausführliche Beschreibung des Standortmodells findet sich in \todo{Kapitel~\ref{kap:standortmodell}}.
+Hydrogeologisch sind am Standort zwei Grundwasserleiter (GWL) von Bedeutung \todo{Quelle}. Der durchgängig ausgebildete GWL~1.5 besteht aus rund 5\,m mächtigen Kiesen und Sanden der Hauptterrasse der Mulde (Frühsaale), die in etwa 10 bis 15\,m Tiefe unter Geländeoberkante liegen und von tertiären Schluffen und Feinsanden unterlagert werden. Darüber folgt ein bis zu 10\,m mächtiger Geschiebemergel, in dem eingeschaltete Schmelzwassersande den nur lokal vorhandenen GWL~1.4 bilden. Eine ausführliche Beschreibung des Standortmodells findet sich in {Kapitel~\ref{kap:standortmodell}}.
 Für den Standort liegen Stichtagsmessungen der Grundwasserstände sowie Informationen zur Ausbreitung der LCKW-Schadstofffahne vor. Diese Daten werden derzeit zusammengestellt und sind noch nicht vollständig in das GIS-Projekt eingebunden. Auf ihrer Grundlage lassen sich künftig die Grundwasserfließrichtungen sowie die Ausbreitung der Schadstoffe über mehrere Jahre hinweg visualisieren.
 
 \paragraph{Geologie}
-Die geologischen Daten stammen aus dem Hydrogeologischen 3D-Landesmodell des Sächsischen Landesamts für Umwelt, Landwirtschaft und Geologie (LfULG) \todo{LfULG: https://luis.sachsen.de/geologie/hydrogeologisches-3d-landesmodell.html}. Für das Projekt wurde ein Ausschnitt für das \enquote{FIS\_Exportgebiet\_2025\_02\_11} bereitgestellt und in das QGIS-Projekt eingebunden. Die Einbindung ist noch nicht abgeschlossen, da das hierfür benötigte Plugin \texttt{Qgis2threejs} derzeit nicht funktioniert. Eine ausführliche Beschreibung der Geologie folgt in \todo{Kapitel~\ref{kap:standortmodell}}.
+Die geologischen Daten stammen aus dem Hydrogeologischen 3D-Landesmodell des Sächsischen Landesamts für Umwelt, Landwirtschaft und Geologie (LfULG)\footnote{LfULG: \url{https://luis.sachsen.de/geologie/hydrogeologisches-3d-landesmodell.html}}. Für das Projekt wurde ein Ausschnitt für das \enquote{FIS\_Exportgebiet\_2025\_02\_11} bereitgestellt und in das QGIS-Projekt eingebunden. Die Einbindung ist noch nicht abgeschlossen, da das hierfür benötigte Plugin \texttt{Qgis2threejs} derzeit nicht funktioniert. Eine ausführliche Beschreibung der Geologie folgt in {Kapitel~\ref{kap:standortmodell}.
 
 
 
 \begin{figure}[H]
 \centering
-\fbox{\parbox[c][55mm][c]{0.9\linewidth}{\centering\sffamily\color{campusgrau}
-  Platzhalter: Übersichtskarte des Campus\\(Datei in \texttt{abbildungen/} ablegen)}}
-\caption{Übersichtskarte des Campus Wissenschaftspark Leipzig.}
-\label{abb:campuskarte}
+\includegraphics[width=\linewidth]{abbildungen/Kap2-GIS_Ebenen.png}
+\caption{Schematischer Aufbau des GIS-Projekts.}
+\label{abb:Kap2_GIS_Ebenen}
 \end{figure}
 
 \section{Ergebnisse 2026}
