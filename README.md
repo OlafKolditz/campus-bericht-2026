@@ -62,3 +62,34 @@ Beispiel:
 1. Lokale Änderungen committen und nach GitHub pushen.
 2. In Overleaf: *Menü → GitHub → Pull GitHub changes into Overleaf*.
 3. Korrekturen in Overleaf: *Menü → GitHub → Push Overleaf changes to GitHub*, danach lokal `git pull`.
+
+## To-do-Liste: Vor der Endfassung
+
+Stand: 17.12.2026. Erledigte Punkte bitte abhaken (`[x]`).
+
+**Inhalt**
+- [ ] Alle `\todo{…}`-Platzhalter füllen oder entfernen (Stand: 92 Stück; Suche nach `\todo{`)
+- [ ] Fehlende Querverweise in Kapitel 2 ergänzen: `\ref{abb:GIS_Layer}`, `\ref{}`, `\ref{...}` (erscheinen als „??“)
+- [ ] Kapitel 6, Abschnitt „Mikrobiologie“: Text ergänzen (Platzhalter nach Klammerfehler)
+- [ ] Projektteam (Vorspann): Namen zu den Kürzeln eintragen
+- [ ] Kapitel 1: Zieljahr „204x“ prüfen; Zeiträume für Phase 2 und 3 ergänzen
+- [ ] Kapitel 1: Zeitplan (Gantt) und Meilensteine 2026 mit echten Daten füllen
+- [ ] Feldauslegung abstimmen: 83 Sonden à 75 m (Kap. 4) vs. 30–40 Sonden bis 100 m (Kap. 1)
+- [ ] Anhang A: Langformen von KONATES und BGR-I ergänzen
+
+**Literatur (`literatur.bib`)**
+- [ ] Weiß et al. 2026, Dörnbrack et al. 2025 und 2026: Titel und Erscheinungsort ergänzen
+- [ ] Hastreiter et al. 2026: Band und Seiten; Jäschke et al. 2026: Autoren und Status
+- [ ] LfULG-Webquellen: Abrufdaten ergänzen (sonst „o. D.[a–d]“)
+- [ ] Ggf. Geoenergiekonzept EasyQuart aufnehmen
+
+**Abbildungen und Rechte**
+- [ ] Nutzungsrechte prüfen: Google-Luftbild (Abb. 4.2), OpenStreetMap-Hinweis (Abb. 4.3), Screenshots Kapitel 3
+- [ ] Abbildungen komprimieren, vor allem `Kap3-*.png` → JPEG (PDF derzeit ca. 35 MB)
+
+**Layout und Technik**
+- [ ] Ziffern: Mediävalziffern beibehalten oder Option `osf` in `style/campusbericht.sty` entfernen
+- [ ] Label ohne Umlaut: `abb:erdwärmesonden-ansicht` → `abb:erdwaermesonden-ansicht` (Kap. 3)
+- [ ] Fußzeile „Entwurf – nur für den internen Gebrauch“ in `main.tex` (`\berichtfusszeile`) anpassen
+- [ ] Arbeitsstand auf der Titelseite (`\berichtstand`) auf festes Datum setzen
+- [ ] Abschließend kompilieren: keine Fehler, keine „??“, keine Overfull-Warnungen
