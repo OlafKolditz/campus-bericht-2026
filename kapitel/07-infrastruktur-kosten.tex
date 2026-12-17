@@ -17,26 +17,135 @@
 \section{Infrastrukturplanung}
 \todo{Varianten, Flächenbedarf, Anbindung an Gebäude und Netze, Genehmigungen.}
 
-\section{Kostenplanung}
-\todo{Investitions- und Betriebskosten, Finanzierung. Die Werte sind Platzhalter.}
+\section{Kostenplanung}\label{sec:kostenplanung}
+
+Grundlage ist die Kostenschätzung für das Erdwärmesondenfeld westlich von Gebäude~1.0 als
+bepreistes Leistungsverzeichnis (BGR@UFZ, Stand 09.12.2026, Entwurf zur Abstimmung). Sie ist nach
+DIN~276:2018-12 gegliedert und rechnet mit den wahrscheinlichsten Einheitspreisen aus der
+Kostenrecherche (Angaben von Bohrunternehmen, Referenzprojekte, Baupreisindizes), Preisstand
+2026, netto, ohne Preisfortschreibung. Die Schätzung umfasst 24~Erdwärmesonden à \SI{75}{m}
+(\SI{1800}{m} Bohrlänge) einschließlich Anbindung der separat finanzierten Probebohrung BGR-I-1,
+Sammelleitung zur Heizzentrale, Genehmigung, Überwachung und Monitoring
+(Tabelle~\ref{tab:kosten}).
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\linewidth}{@{}X r r r@{}}
-\tabkopf \tk{Position} & \tk{2026} & \tk{2027} & \tk{2028} \\
-\todo{Erkundung} & \num{0} & \num{0} & \num{0} \\
-\rowcolor{campushell}\todo{Planung} & \num{0} & \num{0} & \num{0} \\
-\todo{Bau} & \num{0} & \num{0} & \num{0} \\
+\begin{tabularx}{\linewidth}{@{}l X r r@{}}
+\tabkopf \tk{Nr.} & \tk{Kostenposition} & \tk{netto [€]} & \tk{€/Bohrmeter} \\
+01 & Baustelle, Vorarbeiten, Oberflächen & \num{68400} & \num{38} \\
+\rowcolor{campushell}
+02 & Bohrung und Erdwärmesonden & \num{258600} & \num{144} \\
+03 & Anbindung und Verteilung & \num{155100} & \num{86} \\
+\rowcolor{campushell}
+04 & Genehmigung, Gutachten, Überwachung, Monitoring & \num{87000} & \num{48} \\
 \midrule
-\textbf{Summe (\si{\text{T€}})} & \textbf{\num{0}} & \textbf{\num{0}} & \textbf{\num{0}} \\
+   & Summe der Positionen & \num{569100} & \num{316} \\
+\rowcolor{campushell}
+   & Planungszuschlag (KG~740, \SI{18}{\percent} auf KG 300--500) & \num{86886} & \num{48} \\
+   & Risikobedingte Kosten (DIN~276, 4.2.14; \SI{10}{\percent}) & \num{65599} & \num{36} \\
+\midrule
+   & \textbf{Summe netto} & \textbf{\num{721585}} & \textbf{\num{401}} \\
+   & Umsatzsteuer (\SI{19}{\percent}) & \num{137101} & \num{76} \\
+   & \textbf{Summe brutto} & \textbf{\num{858686}} & \textbf{\num{477}} \\
+\midrule
+   & Budget Geothermie (netto, inkl.\ Planung, ohne Wärmepumpen) & \num{729000} & \num{405} \\
+\rowcolor{campushell}
+   & \textbf{Reserve gegenüber Budget (netto)} & \textbf{\num{7415}} & \textbf{\num{4}} \\
 \bottomrule
 \end{tabularx}
-\caption{Kostenplanung in Tausend Euro (Platzhalter).}
+\caption{Kostenschätzung Erdwärmesondenfeld Gebäude~1.0 (24 Sonden à \SI{75}{m}, netto,
+Preisstand 2026). Nachrichtlich, nicht im Budget Geothermie: Rekultivierung der Gartenfläche
+(\num{25000}~€, Maßnahme~1b) und Probebohrung BGR-I-1 mit Thermal-Response-Test
+(\num{18530}~€, separat finanziert).}
 \label{tab:kosten}
 \end{table}
 
+Die Bohrarbeiten im engeren Sinn (Bohren, Doppel-U-Sonde, thermisch verbesserte Verpressung,
+Entsorgung) kosten 117~€ je Bohrmeter. Nach Kostengruppen entfallen \num{482700}~€ auf die
+Außenanlagen (KG~500, darin \num{383700}~€ technische Anlagen), \num{158886}~€ auf die
+Baunebenkosten (KG~700) und \num{14400}~€ auf vorbereitende Maßnahmen (KG~200, Kampfmittelsondierung).
+Knapp ein Drittel der Positionssumme (\SI{29}{\percent}) ist unabhängig von der Sondenzahl (Baustelleneinrichtung,
+Sammelleitung, Gutachten); die spezifischen Kosten sinken deshalb mit wachsender Feldgröße.
+
+Die zehn größten Einzelpositionen machen knapp \SI{90}{\percent} der Positionssumme aus
+(Tabelle~\ref{tab:kosten-positionen}).
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r r r r@{}}
+\tabkopf \tk{Pos.} & \tk{Leistung} & \tk{Menge} & \tk{EP [€]} & \tk{Spanne EP [€]} & \tk{GP netto [€]} \\
+02.01 & Bohren Lockergestein, Doppel-U-Sonde PE100-RC DA32, Verpressung & \SI{1800}{m} & \num{85} & 40--110 & \num{153000} \\
+\rowcolor{campushell}
+03.01 & Anbindeleitungen Sondenkopf → Verteilerschacht inkl.\ Graben & \SI{520}{m} & \num{130} & 80--250 & \num{67600} \\
+03.03 & Sammelleitung Sondenfeld → Heizzentrale, Doppelrohr DN 90--160 & \SI{110}{m} & \num{550} & 350--850 & \num{60500} \\
+\rowcolor{campushell}
+02.06 & Sperr-/Standrohr, Stockwerkstrennung\textsuperscript{E} & 24 Stk & \num{2000} & \num{1000}--\num{5000} & \num{48000} \\
+02.05 & Mehrpreis Entsorgung als gefährlicher Abfall (LHKW-Altlast)\textsuperscript{E} & \SI{1800}{m} & \num{17} & 0--45 & \num{30600} \\
+\rowcolor{campushell}
+01.01 & Baustelleneinrichtung und Räumung & psch & \num{30000} & \num{15000}--\num{60000} & \num{30000} \\
+04.01 & Wasserrechtliche Erlaubnis, hydrogeologisches und Altlasten-Gutachten & psch & \num{30000} & \num{15000}--\num{60000} & \num{30000} \\
+\rowcolor{campushell}
+04.02 & Grundwasser-/LHKW-Überwachung während und nach der Bohrung & psch & \num{30000} & \num{15000}--\num{60000} & \num{30000} \\
+03.02 & Verteilerschacht PE DN 1000 mit Soleverteiler und Armaturen & 3 Stk & \num{9000} & \num{5000}--\num{15000} & \num{27000} \\
+\rowcolor{campushell}
+01.03 & Bohrplatz: Lastverteilung, Baumschutz, Wiederherstellung & 24 Stk & \num{1000} & 400--\num{2500} & \num{24000} \\
+\bottomrule
+\end{tabularx}
+\caption{Die zehn größten Positionen des Leistungsverzeichnisses (netto).
+\textsuperscript{E}\,Eventualposition, vorsorglich angesetzt (Auflage der Wasserbehörde bzw.\
+belastetes Bohrgut).}
+\label{tab:kosten-positionen}
+\end{table}
+
+\paragraph{Unsicherheiten}
+Die recherchierten Preisspannen sind breit. Eine Unsicherheitsrechnung über diese Spannen
+(Stand 08.12.2026, 20~Sonden à \SI{75}{m}) ergab im Median rund \SI{9}{\percent} höhere Kosten als
+der Ansatz mit den wahrscheinlichsten Einzelwerten, weil viele Positionen eher teurer als billiger
+werden. Die Reserve gegenüber dem Budget von rund \num{7400}~€ (\SI{1}{\percent}) deckt dies nicht
+ab; die risikobedingten Kosten von \SI{10}{\percent} sind daher als Mindestansatz zu verstehen.
+Nicht enthalten sind Wärmepumpen, Pufferspeicher, Hydraulik in der Heizzentrale und der
+Heizkörpertausch; sie werden mit der Gebäudetechnik (TGA) geplant und finanziert.
+
+\paragraph{Sondenzahl, Kosten und Bedarfsdeckung}
+Mit dem Budget von \num{729000}~€ netto lassen sich höchstens 24~Sonden à \SI{75}{m} finanzieren.
+Tabelle~\ref{tab:kosten-varianten} stellt Kosten und Deckung für verschiedene Feldgrößen
+gegenüber. Die Deckung bezieht sich auf den Wärmebedarf von Gebäude~1.0 von
+\SI{563}{MWh/a} (\SI{536}{MWh/a} plus \SI{5}{\percent} Zuschlag) und auf den Entzug, den das
+Feld nach der Simulation im 50.~Betriebsjahr dauerhaft liefert (mittlerer Fall P50, ohne
+Regeneration, Jahresarbeitszahl 4,3).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}r r r r r c@{}}
+\tabkopf \tk{Sonden} & \tk{Bohrmeter} & \tk{Summe netto [€]} & \tk{€/Bohrmeter} & \tk{Deckung P50} & \tk{im Budget} \\
+\num{10} & \num{750}  & \num{420058}  & \num{560} & \SI{19}{\percent} & \erledigt \\
+\rowcolor{campushell}
+\num{20} & \num{1500} & \num{630428}  & \num{420} & \SI{32}{\percent} & \erledigt \\
+\textbf{\num{24}} & \textbf{\num{1800}} & \textbf{\num{721585}} & \textbf{\num{401}} & \textbf{\SI{38}{\percent}} & \erledigt \\
+\rowcolor{campushell}
+\num{30} & \num{2250} & \num{840797}  & \num{374} & \SI{45}{\percent} & -- \\
+\num{40} & \num{3000} & \num{1051167} & \num{350} & \SI{58}{\percent} & -- \\
+\bottomrule
+\end{tabular}
+\caption{Kosten und Bedarfsdeckung je Sondenzahl (Sonden à \SI{75}{m}, netto inkl.\ Planung und
+Risiko). Deckung: Anteil der Wärmepumpe am Wärmebedarf von Gebäude~1.0; den Rest liefert die
+Fernwärme.}
+\label{tab:kosten-varianten}
+\end{table}
+
+Beim Ansatz mit 24~Sonden liefert das Feld im mittleren Fall rund \SI{163}{MWh/a} Entzug; die
+Wärmepumpe (ca.\ \SI{55}{kW}) deckt damit gut ein Drittel des Wärmebedarfs von Gebäude~1.0.
+
 \begin{offenepunkte}
 \begin{itemize}
+  \item Netto- oder Bruttobezug des Budgets klären; brutto (\num{858686}~€) wäre das Budget um
+        rund \num{130000}~€ überschritten.
+  \item Feldauslegung abstimmen: Kostenschätzung 24~Sonden à \SI{75}{m}, Planungsmodell
+        (Kapitel~\ref{kap:standortmodell}) 83~Sonden, Roadmap (Kapitel~\ref{kap:roadmap}) 30 bis
+        40~Sonden bis \SI{100}{m}.
+  \item Zuordnung von Sammelleitung und Hauseinführung zwischen Geothermie und TGA klären.
+  \item Eventualpositionen (Sperrrohre, gefährlicher Abfall) mit der Wasserbehörde und den
+        Altlastenbefunden abgleichen.
   \item \todo{Finanzierungszusagen, Förderanträge, Ausschreibungen}
 \end{itemize}
 \end{offenepunkte}
