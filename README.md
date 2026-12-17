@@ -82,6 +82,7 @@ Stand: 17.12.2026. Erledigte Punkte bitte abhaken (`[x]`).
 - [ ] Hastreiter et al. 2026: Band und Seiten; Jäschke et al. 2026: Autoren und Status
 - [ ] LfULG-Webquellen: Abrufdaten ergänzen (sonst „o. D.[a–d]“)
 - [ ] Ggf. Geoenergiekonzept EasyQuart aufnehmen
+- [ ] Studie der Tilia GmbH (Kap. 7.2): Titel, Jahr und Auftraggeber in `literatur.bib` ergänzen
 
 **Abbildungen und Rechte**
 - [ ] Nutzungsrechte prüfen: Google-Luftbild (Abb. 4.2), OpenStreetMap-Hinweis (Abb. 4.3), Screenshots Kapitel 3

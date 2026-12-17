@@ -11,11 +11,56 @@
 \end{itemize}
 \end{kernaussagen}
 
-\section{Bestehende Infrastruktur}
-\todo{Wärme- und Kälteversorgung, Wasser, Strom; Schnittstellen zur Geothermieanlage.}
+\section{Bestehende Infrastruktur}\label{sec:bestand}
 
-\section{Infrastrukturplanung}
-\todo{Varianten, Flächenbedarf, Anbindung an Gebäude und Netze, Genehmigungen.}
+Der Bestand an Gebäuden und Leitungen des Wissenschaftsparks ist im Campus-GIS
+(Kapitel~\ref{kap:gis}) zusammengeführt und im Digitalen Zwilling (Kapitel~\ref{kap:zwilling})
+dreidimensional dargestellt. Beide bilden die Grundlage für die Infrastrukturplanung der
+Geothermieanlage.
+
+\paragraph{Gebäude und Leitungen}
+Die Gebäudeumrisse stammen aus der Digitalen Stadtgrundkarte Leipzig und aus den CAD-Daten des
+Standortmanagements; die 3D-Gebäude aus dem Stadtmodell Leipzig (LoD2). Die CAD-Daten enthalten
+außerdem die Leitungsnetze des Campus, darunter Elektro-, Regen- und Abwasserleitungen
+(für Regen- und Abwasser mit Höhenangaben und Rohrdurchmessern), sowie Fundamente, Bäume,
+Straßen, Parkplätze und Beleuchtung (Abschnitt~\ref{kap:gis-aufbau}). Sie haben den Stand 2017
+und einen Referenzmaßstab von 1\,:\,5\,000. Die Leitungen liegen bisher nur in ihrer Lage an der
+Oberfläche vor; ein Layer mit ihrer Tiefenlage im Untergrund ist geplant. Im Digitalen Zwilling
+sind die Leitungen als farbige 3D-Rohre dargestellt (Abbildung~\ref{abb:leitungen-ansicht}).
+\todo{Lage von Fernwärme-, Wärme- und Trinkwasserleitungen ergänzen; in den bisher
+eingebundenen CAD-Daten sind sie nicht genannt.}
+
+\paragraph{Energie- und Wasserverbrauch}
+Für die Gebäude des Campus sind die jährlichen Verbräuche für Heizung, Wasser und Strom in den
+Digitalen Zwilling eingebunden und dort je Gebäude abrufbar
+(Abbildung~\ref{abb:gebaude-informationen-ansicht}). Gebäude~1.0, das künftig aus dem
+Erdwärmesondenfeld versorgt werden soll, wird heute mit Fernwärme beheizt; sein Nutzwärmebedarf
+beträgt rund \SI{536}{MWh/a} bei einer Heizlast von etwa \SI{391}{kW}
+(Abschnitt~\ref{sec:kostenplanung}). Photovoltaikanlagen sind im Digitalen Zwilling bisher nur
+als Teil der Dachtexturen enthalten.
+
+\paragraph{Grundwassermessstellen}
+Auf dem Gelände befinden sich zahlreiche Grundwassermessstellen unterschiedlichen Alters. 2023
+kamen acht Messstellen aus der Detailuntersuchung der LCKW-Belastung hinzu; vier weitere wurden
+gezielt für KONATES errichtet, auf dem KONATES-Testfeld zudem 15~Messstellen und drei Brunnen.
+Alle sind eingemessen und
+im GIS als Punktlayer erfasst (Abschnitt~\ref{kap:gis-aufbau}). Sie stehen für die Überwachung
+des Grundwassers während und nach den Bohrarbeiten zur Verfügung.
+
+\paragraph{Bedeutung für die Geothermieanlage}
+Bestehende Leitungen und der Baumbestand schränken die Fläche für das Sondenfeld westlich von
+Gebäude~1.0 deutlich ein: Von \SI{6809}{m^2} bleiben nach Abzug der Abstandsflächen
+\SI{2153}{m^2} nutzbar (Abschnitt~\ref{sec:planungsmodell}, Abbildung~\ref{abb:sondenfeld}).
+Das Baumkataster ist im Digitalen Zwilling mit Art, Höhe und Vitalität jedes Baumes hinterlegt
+(Abbildung~\ref{abb:baume-informationen-ansicht}). Für Bohrarbeiten und Trassen der
+Sammelleitung müssen die Leitungen vor Ort geortet werden, da die CAD-Daten aus dem Jahr 2017
+stammen und die Tiefenlage nicht für alle Leitungen enthalten.
+
+\section{Infrastrukturplanung}\label{sec:infrastrukturplanung}
+
+Die Planung der Infrastruktur für die Geothermieanlage, insbesondere die Einbindung des
+Erdwärmesondenfeldes in die Wärmeversorgung des Campus, ist in einer Studie der Tilia GmbH
+ausgearbeitet \parencite{Tilia}. Auf eine ausführliche Darstellung wird hier verzichtet.
 
 \section{Kostenplanung}\label{sec:kostenplanung}
 
