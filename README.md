@@ -89,7 +89,7 @@ Stand: 17.12.2026. Erledigte Punkte bitte abhaken (`[x]`).
 - [ ] Abbildungen komprimieren, vor allem `Kap3-*.png` → JPEG (PDF derzeit ca. 35 MB)
 
 **Layout und Technik**
-- [ ] Ziffern: Mediävalziffern beibehalten oder Option `osf` in `style/campusbericht.sty` entfernen
+- [x] Ziffern auf einheitliche Höhe gesetzt (Option `lining` statt `osf` in `style/campusbericht.sty`, 18.12.2026)
 - [ ] Label ohne Umlaut: `abb:erdwärmesonden-ansicht` → `abb:erdwaermesonden-ansicht` (Kap. 3)
 - [ ] Fußzeile „Entwurf – nur für den internen Gebrauch“ in `main.tex` (`\berichtfusszeile`) anpassen
 - [ ] Arbeitsstand auf der Titelseite (`\berichtstand`) auf festes Datum setzen

@@ -1,19 +1,115 @@
 % =====================================================================
 %  Vorspann: Zusammenfassung und Projektteam
 % =====================================================================
-\addchap{Zusammenfassung}
+\addchap{Zusammenfassung}\label{kap:zusammenfassung}
 
-\begin{kernaussagen}[Das Jahr 2026 auf einen Blick]
-\begin{itemize}
-  \item \todo{Wichtigstes Ergebnis 1, z.\,B. Roadmap verabschiedet}
-  \item \todo{Wichtigstes Ergebnis 2, z.\,B. GIS-Projekt mit Gebäudebestand aufgebaut}
-  \item \todo{Wichtigstes Ergebnis 3, z.\,B. erstes Standortmodell erstellt}
-  \item \todo{Wichtigstes Ergebnis 4, z.\,B. Erkundungskonzept abgestimmt}
-\end{itemize}
-\end{kernaussagen}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\scriptsize,
+  >={Stealth[length=2mm]},
+  kachel/.style={draw=#1,line width=0.6pt,fill=white,rounded corners=1.2mm,
+                 text width=45mm,inner sep=1.6mm,align=left,anchor=north west,
+                 minimum height=21mm},
+  nr/.style={circle,fill=campuswarm,text=white,font=\sffamily\bfseries\scriptsize,
+             inner sep=0pt,minimum size=4.6mm},
+  phase/.style={fill=#1,text=white,rounded corners=1mm,minimum height=7mm,
+                text width=33mm,align=center,inner sep=1mm,font=\sffamily\tiny},
+  pfeil/.style={->,campusgrau,thick}]
+  % ---------------- Kopf: Roadmap --------------------------------------
+  \node[anchor=west,font=\sffamily\bfseries\footnotesize,text=campusblau] at (0,98)
+       {Geothermie-Roadmap};
+  \node[nr] at (35,98) {1};
+  \node[phase=campusgrau,anchor=west]    (p0) at (0,90)   {\textbf{Phase 0} KONATES\\2022--2026};
+  \node[phase=campuspetrol,right=2.5mm of p0] (p1) {\textbf{Phase 1} BGR-I\\2026--2029};
+  \node[phase=campusblau,right=2.5mm of p1]   (p2) {\textbf{Phase 2} Forschungsbohrung UFZ-1};
+  \node[phase=campuswarm,right=2.5mm of p2]   (p3) {\textbf{Phase 3} tiefe EWS UFZ-2x};
+  \foreach \a/\b in {p0/p1,p1/p2,p2/p3} \draw[->,campusgrau,thick] (\a) -- (\b);
+  % ---------------- Spaltenüberschriften -------------------------------
+  \foreach \x/\t in {0/Daten und Digitalisierung,52.5/Untergrund und Anlage,105/Umsetzung}
+    \node[anchor=west,font=\sffamily\bfseries\footnotesize,text=campusblau] at (\x,78) {\t};
+  % ---------------- Spalte 1 -------------------------------------------
+  \node[kachel=campuspetrol] (k2) at (0,74) {\textbf{GIS-Projekt}\\[0.5mm]
+     Gebäude, Leitungen, Geländemodell, Geologie, Grundwassermessstellen in einem
+     QGIS-Projekt (EPSG:25833)};
+  \node[kachel=campuspetrol] (k3) at (0,48) {\textbf{Digitaler Zwilling}\\[0.5mm]
+     interaktive 3D-Visualisierung (Unreal Engine) mit Verbrauchsdaten,
+     Leitungen, Baumkataster und KONATES-Simulation};
+  % ---------------- Spalte 2 -------------------------------------------
+  \node[kachel=campusblau] (k4) at (52.5,74) {\textbf{Standort- und Planungsmodell}\\[0.5mm]
+     3D-Strukturmodell mit 11 Einheiten; Simulation über 50 Jahre: Kältefahne
+     mit dem Grundwasser nach NW};
+  \node[kachel=campusblau] (k5) at (52.5,48) {\textbf{Geophysikalische Erkundung}\\[0.5mm]
+     Forschungsbohrungen bis ca.\ 100\,m; TRT, DTRT, eTRT; faseroptisches
+     Monitoring (DTS)};
+  % ---------------- Spalte 3 -------------------------------------------
+  \node[kachel=campuswarm] (k7) at (105,74) {\textbf{Infrastruktur und Kosten}\\[0.5mm]
+     24 Sonden à 75\,m westlich Geb.~1.0; 722\,T€ netto bei 729\,T€ Budget;
+     ca.\ 38\,\% Wärmedeckung};
+  % Mini-Querschnitt
+  \begin{scope}[shift={(105,40)}]
+    \fill[campushell] (0,0) rectangle (48.2,-7);
+    \fill[campuspetrol!75!campusblau] (0,-7) rectangle (48.2,-13);
+    \fill[campusblau] (4,0) rectangle (13,5);
+    \fill[campusgrau!70] (4,5) -- (13,5) -- (11.8,6.6) -- (5.2,6.6) -- cycle;
+    \foreach \x in {22,25,28,31,34} \draw[campuswarm,line width=0.9pt] (\x,0) -- (\x,-8);
+    \draw[campuswarm!70!black,line width=1.2pt] (42,0) -- (42,-12);
+    \foreach \y in {-2,-4.5} \draw[->,campuspetrol,thick] (15,\y) -- (20.5,\y);
+    \draw[campusgrau] (0,0) -- (48.2,0);
+    \node[text=campusblau,anchor=west,font=\sffamily\tiny] at (0.5,-3.3) {GW-Leiter};
+    \node[text=white,anchor=west,font=\sffamily\tiny] at (0.5,-10.5) {Festgestein};
+    \node[text=white,font=\sffamily\tiny] at (28,-10.5) {EWS 100\,m};
+    \node[text=white,font=\sffamily\tiny,anchor=east] at (41.4,-10.5) {400\,m};
+  \end{scope}
+  \coordinate (k7q) at (129,27);
+  % ---------------- Nummern --------------------------------------------
+  \foreach \k/\n in {k2/2,k3/3,k4/4,k5/5,k7/7}
+    \node[nr] at ([xshift=-2.6mm]\k.north east) {\n};
+  % ---------------- Pfeile ---------------------------------------------
+  \draw[pfeil] (k2) -- (k3);
+  \draw[pfeil] (k5) -- (k4);
+  \draw[pfeil] (k2) -- (k4);
+  \draw[pfeil] (k4) -- (k7);
+    % ---------------- Fuß: Forschungsprogramm und Ausblick ---------------
+  \node[fill=campuswarmhell,draw=campuswarm,rounded corners=1.2mm,anchor=north west,
+        text width=101.5mm,inner sep=1.8mm,align=left,minimum height=15mm] (k6) at (0,19)
+     {\textbf{Forschungsprogramm}\quad Reallabor für einen CO\textsubscript{2}-freien Campus\\[0.5mm]
+      Themen: Geophysik, Mikrobiologie, geothermische Prozesse (hybride flache und tiefe
+      Sonden), Data Science; Finanzierung überwiegend über Drittmittel};
+  \node[fill=campushell,draw=campusblau,rounded corners=1.2mm,anchor=north west,
+        text width=45mm,inner sep=1.8mm,align=left,minimum height=15mm] (k8) at (108.5,19)
+     {\textbf{Ausblick 2027}\\[0.5mm]
+      Forschungsbohrungen und TRT, Grundwassermessung am Feld, Feldauslegung, Anträge};
+  \node[nr] at ([xshift=-2.6mm]k6.north east) {6};
+  \node[nr] at ([xshift=-2.6mm]k8.north east) {8};
+  \draw[pfeil] (k3.south) -- (k3.south |- k6.north);
+  \draw[pfeil] (k5.south) -- (k5.south |- k6.north);
+  \draw[pfeil] (k7q) -- (k8.north -| k7q);
+\end{tikzpicture}
+\caption{Grafischer Abstrakt: Inhalte und Zusammenhänge des Jahresberichts 2026. Die Ziffern
+bezeichnen die Kapitel.}
+\label{abb:grafischer-abstrakt}
+\end{figure}
 
-\todo{Kurze Zusammenfassung (ca. eine halbe Seite): Ziel des Vorhabens, Stand Ende 2026,
-wichtigste Ergebnisse, nächste Schritte. Wird zum Schluss von allen gemeinsam geschrieben.}
+Der Wissenschaftspark Leipzig soll schrittweise zu einem CO\textsubscript{2}-freien Campus
+umgebaut werden; die Wärmeversorgung über oberflächennahe Geothermie ist dafür ein zentraler
+Baustein. Die Geothermie-Roadmap führt in vier Phasen von den Erfahrungen aus KONATES über ein
+erstes Erdwärmesondenfeld (BGR-I, 2026--2029) bis zu tiefen Erdwärmesonden im Festgestein
+(Kapitel~\ref{kap:roadmap}).
+
+Im Jahr 2026 wurden die Grundlagen dafür gelegt. Im Campus-GIS sind Gebäude, Leitungen,
+Geologie und Messstellen in einem einheitlichen Projekt zusammengeführt
+(Kapitel~\ref{kap:gis}); der Digitale Zwilling macht diese Daten in einer interaktiven
+3D-Visualisierung zugänglich (Kapitel~\ref{kap:zwilling}). Ein hydrogeologisches
+Strukturmodell und erste Simulationen zeigen, dass die Grundwasserströmung die Ausbreitung der
+Kältefahne maßgeblich bestimmt (Kapitel~\ref{kap:standortmodell}). Das Erkundungskonzept
+kombiniert Forschungsbohrungen mit verschiedenen Thermal-Response-Tests und faseroptischem
+Monitoring (Kapitel~\ref{kap:geophysik}). Die Kostenschätzung für 24~Sonden à \SI{75}{m}
+liegt mit rund \num{722000}~€ netto knapp im Budget (Kapitel~\ref{kap:infrastruktur}).
+
+Weil mit den BGR-Infrastrukturen zugleich eine Forschungsinfrastruktur entsteht, wird das
+Forschungsprogramm von Beginn an mitentwickelt (Kapitel~\ref{kap:forschung}). 2027 stehen die
+Forschungsbohrungen, die Messung der Grundwasserströmung am Feld, die Abstimmung der
+Feldauslegung und erste Drittmittelanträge im Vordergrund (Kapitel~\ref{kap:ausblick}).
 
 % ---------------------------------------------------------------------
 \addchap{Projektteam und Zuständigkeiten}

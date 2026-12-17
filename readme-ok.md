@@ -8,3 +8,27 @@ Bitte einen kurzen Abschnitt in Kapitel 7.1 Bestehende Infrastrukturmit Verweis 
 
 (3) 7.2. Infrastrukturplanung
 Hier nur einen Verweis auf die Studie von Tilia einfügen.
+
+(4) Forschungsprogramm
+
+Bitte erstelle anhand folgender Stichpunkte und Textblöcke eine Einleitung zum Kapitel 6 Forschungsprogramm:
+- kurzfristig (2027-2028) stehen die Planungen für die BGR-Infrastrukturen im Vordergrund
+- mittel- und langfristig es geht aber um die Entwicklung einer Forschungsinfrastruktur, so dass die Entwicklung eines Forschungsprogramm schon zu Beginn erfolgt. Die Themenfelder für die Forschung decken natur- und ingenieurwissenschaftliche Aspekte ab. Erste Forschungsideen werden in diesem ersten Jahresbericht entwickelt und kontinuierlich weiter fortgeschrieben. Da die verfügbaren Mittel in erster Linie dem Aufbau der Forschungsinfrastruktur dienen, ist es bereits frühzeitig erforderlich, Projektanträge zu konzipieren und zu stellen. Es ist abzusehen, dass der Großteil der Forschung mit den BGR-Infrastrukturen über Drittmittelanträge erfolgen muss. Ziel ist es den Wissenschaftspark Leipzig langfristig als Reallabor für die Entwicklung eines CO2-freien Campus zu etablieren.
+
+
+
+(5) Gestalte die Forschungsidee für geothermische Prozesse (Kapitel 6.3.3) nach folgenden Stichpunkten:
+
+- Fragestellung: 
+Es geht um die Optimierung des geothermischen Energiesystems für den Wissenschaftspark Leipzig. Dies soll schrittweise erfolgen, zunächst über eine konventionelle Erdwärmesondenfeld und später über tiefe Erdwärmesonden, die bis in das Festgestein hineinragen. Wie lässt sich das Energie-Gesamtsystem bestehend aus der Wärmequelle/-Speicher (hydrogeologisches Systems) und der Wärmeabnahme/-abgabe (Gebäude) einschließlich der Stromversorgung (z.B. über PV) optimal für die hybriden Erdwärmesonden (flache und tiefe Sonden) gestalten?
+- Wissenschaftlicher Ansatz:
+Durch eine Kombination von Messverfahren und System-Modellierung sollen Optionen für das Energie-Gesamtsystem erarbeitet werden. Dabei sind die unterschiedlichen Prozesse in oberflächennahen (Grundwasserströmung und damit advektive Transportprozesse) und größeren Teufen (vorwiegend Wärmeleitung im Festgestein) zu berücksichtigen. Ziel der Systemanalyse ist ein optimaler Betrieb der verschiedenen Erdwärmesonden-Systeme.
+
+(6) Forschungsideen Data Science
+- Fragestellung: 
+- Wissenschaftlicher Ansatz:
+
+(7) Zusammenfassung
+Erstelle für die Zusammenfassung zu Beginn des Berichts einen grafischen Abstrakt des Gesamtberichts mit einer kurzen Beschreibung (halbe Seite), so dass beides auf eine Seite passt.
+
+(99) KI Nutzung: Für die Gestaltung des Berichts, Layout, sprachliche Verbesserungen sowie  Literaturrecherche, wurde das KI-Modell Claude Opus 5.5
