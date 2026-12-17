@@ -15,7 +15,7 @@
   \item Die Simulation über 50~Jahre zeigt: In den Grundwasserleitern wird die Kälte mit der
         Strömung nach Nordwesten abtransportiert, darunter breitet sie sich nur langsam aus.
   \item Die Grundwasserströmung am Standort ist bisher nicht gemessen; sie ist die wichtigste
-        offene Eingangsgröße des Modells. \todo{MJ: Ich würde insbesondere auch die WLF am Standort als nicht bekannt ansehen, insbesondere ab Tiefen über 20m}
+        offene Eingangsgröße des Modells. \todo{MJ: Ich würde insbesondere auch die WLF am Standort als nicht bekannt ansehen, insbesondere ab Tiefen über 20m. Vielleicht allgemeiner, das die Geologie und Hydrogeologie einer Standorterkundung bedarf, um wichtige petrophysikalische Eigenschaften wie WLF, Durchlässigkeit etc. zu ermitteln?}
 \end{itemize}
 \end{kernaussagen}
 
@@ -58,7 +58,7 @@ das numerische Modell und den Digitalen Zwilling) ergänzen.}
 
 Die thermischen und hydraulischen Kennwerte der Modellschichten sind in
 Tabelle~\ref{tab:parameter} zusammengefasst. Wärmeleitfähigkeit $\lambda$ und volumetrische
-Wärmekapazität $c_v$ stammen aus \textcite[Tab.~10]{Reinhardt2020}, die Durchlässigkeit $k_f$
+Wärmekapazität $c_v$ stammen aus \textcite[Tab.~10]{Reinhardt2020} \todo{MJ: Prüfen, inwiefern wir auch hier auf Unsicherheiten hinweisen sollten}, die Durchlässigkeit $k_f$
 aus Tab.~9 desselben Hefts. Für die Tiefere Mittelterrasse (Quart\_AQ) sind stattdessen
 Standortmessungen auf dem Campus angesetzt \parencite{Seibertz2016}. Herleitung, Spannweiten
 und Unsicherheiten der Werte sind in Anlage~\ref{anl:datenbasis} dokumentiert.
@@ -108,7 +108,7 @@ Wärmeleitfähigkeit und Untergrundtemperatur direkt bestimmen
 % =====================================================================
 \section{Planungsmodell der Geothermieanlage}\label{sec:planungsmodell}
 
-Grundlage der Auslegung ist die VDI-Richtlinie 4640 \parencite{VDI4640-1}. Das Planungsmodell
+Grundlage der Auslegung ist die VDI-Richtlinie \textcite{VDI4640-2}. Das Planungsmodell
 verbindet die Flächenplanung des Sondenfeldes mit einer numerischen Simulation der
 Wärmeausbreitung im durchströmten Untergrund über eine Betriebszeit von 50~Jahren.
 \todo{Simulationssoftware, Modellgebiet, Randbedingungen und Wärmebedarf der angeschlossenen
@@ -172,7 +172,7 @@ Rupelbasissand & \num{1.0e-5} & 0,15 & 7,4 \\
 Für den Rupelbasissand ist die HYK50-Klasse \SI{1e-5}{m/s} angesetzt. Mit dem Tabellenwert von
 \textcite[Tab.~9]{Reinhardt2020} (\SI{5e-4}{m/s}) ergäbe sich eine fünfzigmal höhere
 Abstandsgeschwindigkeit von rund \SI{370}{m/a}. Dieser Unterschied ist eine der in
-Abschnitt~\ref{anl:luecken} genannten Datenlücken.
+Abschnitt~\ref{anl:luecken} genannten Datenlücken. \todo{RT: Wer prüft das?}
 
 \subsection{Wärmeausbreitung im Untergrund}\label{sec:waermeausbreitung}
 
@@ -187,7 +187,7 @@ sind linear auf die Jahreslast skaliert (Faktor 0,8488).
 \caption{Kältefahne in \SI{30}{m} Tiefe (Tert\_AQ1) nach 50~Betriebsjahren bei einer
 Grundwasserströmung nach Nordwesten (Azimut 315°). Linien: Abkühlung $\Delta T$ von
 \SI{-0,5}{K} bis \SI{-4}{K}. Punkte: niedrigste 30-Tage-Mittel der Vorlauftemperatur
-(Sondeneintritt) je Sonde im Jahr~50 (Kartengrundlage: \textcopyright~OpenStreetMap-Mitwirkende).}
+(Sondeneintritt) je Sonde im Jahr~50 (Kartengrundlage: \textcopyright~OpenStreetMap-Mitwirkende) \todo{MJ: Wenn Vorlauftemperatur der EWS als Farbe auf den EWS-Punkten dargestellt, dann ungünstig - real durch Parallelschaltung für alle gleich. Diese Darstellung würde nur für die Rücklauftemperatur aus den Sonden Sinn ergeben.}}
 \label{abb:waermeausbreitung}
 \end{figure}
 
@@ -204,7 +204,7 @@ während die Sonden im Inneren und am abstromseitigen Rand des Feldes auf etwa
 
 Den Vertikalschnitt entlang der Strömungsrichtung durch die Feldmitte zeigt
 Abbildung~\ref{abb:kaeltefahne}. Simuliert sind Sonden mit \SI{75}{m} Länge und einer
-Jahresentzugsenergie von \SI{600}{MWh/a} über 50~Jahre.
+Jahresentzugsenergie \todo{MJ: Wirklich Entzugsenergie oder noch verrechnet mit der JAZ?} von \SI{600}{MWh/a} über 50~Jahre.
 
 \begin{figure}[H]
 \centering
@@ -238,7 +238,7 @@ Campus (Abschnitt~\ref{anl:gw-regional}). Wichtige nächste Schritte sind daher:
 \begin{offenepunkte}
 \begin{itemize}
   \item Messung von Grundwasserstand, -gefälle und Fließrichtung direkt am Sondenfeld
-        (Kapitel~\ref{kap:geophysik}).
+        (Kapitel~\ref{kap:geophysik}). \todo{MJ: Link zur Erkundung rausarbeiten}
   \item Klärung der Durchlässigkeit des Rupelbasissandes und der hydraulischen Verbindung
         zwischen Tieferer Mittelterrasse und Cottbus-Formation (Abschnitt~\ref{anl:luecken}).
   \item Thermal-Response-Test zur Bestimmung der effektiven Wärmeleitfähigkeit und der

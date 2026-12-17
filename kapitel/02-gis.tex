@@ -38,7 +38,7 @@ Grundsätzlich werden in einem GIS zwei Datenmodelle unterschieden. Vektordaten 
 
 Die bearbeiteten Daten liegen im Ordner \ordner{03\_Daten\_aufbereitet}, der dieselbe Ordnerstruktur nach Themenbereichen abbildet. Sowohl Vektor- als auch Rasterdaten werden im Format GeoPackage (.gpkg) gespeichert, einem offenen und weit verbreiteten Standardformat für Geodaten. Ein großer Vorteil ist, dass sich die in QGIS erstellten Layerstile direkt in der Datei mitspeichern lassen. So stehen allen Personen, die das Projekt in QGIS öffnen, dieselben Darstellungen zur Verfügung, und die Visualisierung der Daten bleibt einheitlich. Bei Bedarf können die Vektordaten zudem in das Shapefile-Format (.shp) exportiert werden, etwa für die Nutzung in anderen Anwendungen.
 
-Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833) vor, das auch für die amtlichen Geodaten in Sachsen verwendet wird. Räumlich gliedert sich das GIS-Projekt in zwei Ebenen. Der Bereich \enquote{WIPA\_Datenausschnitt} deckt den Wissenschaftspark (WIPA) und seine Umgebung ab. Als Vorlage diente das \enquote{FIS\_Exportgebiet\_2025\_02\_11}, das als Exportgebiet für die Informationen zum hydrogeologischen Strukturmodell ausgegeben wurde \todo{Quelle LUIS}. Innerhalb dieses Ausschnitts grenzt der Bereich \enquote{WIPA\_Campus} das Gelände des Wissenschaftsparks mit allen zugehörigen Gebäuden ab \todo{vgl. Abb.~\ref{...}}.
+Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833) \todo{RT: Warum sind die Zahlen tiefgestellt? Zieht sich durch den gesamten Text für Koordinatensysteme und HYX50.} vor, das auch für die amtlichen Geodaten in Sachsen verwendet wird. Räumlich gliedert sich das GIS-Projekt in zwei Ebenen. Der Bereich \enquote{WIPA\_Datenausschnitt} deckt den Wissenschaftspark (WIPA) und seine Umgebung ab. Als Vorlage diente das \enquote{FIS\_Exportgebiet\_2025\_02\_11}, das als Exportgebiet für die Informationen zum hydrogeologischen Strukturmodell ausgegeben wurde \todo{Quelle LUIS}. Innerhalb dieses Ausschnitts grenzt der Bereich \enquote{WIPA\_Campus} das Gelände des Wissenschaftsparks mit allen zugehörigen Gebäuden ab \todo{vgl. Abb.~\ref{...}}.
 
 % ---- Box mit Ordnern als Abbildung eingebettet im Text ---------------------------------
 
@@ -49,7 +49,7 @@ Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / 
   before upper={\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}l@{}}},
   after upper={\end{tabular}}}
 
-\newtcolorbox{ordnerbox}[1][]{enhanced, breakable,
+\newtcolorbox{ordnerbox1}[1][]{enhanced, breakable,
   colback=white, colframe=campusblau, boxrule=0.6pt, arc=2pt,
   left=10pt, right=10pt, top=6pt, bottom=6pt,
   fonttitle=\sffamily\bfseries, title={#1},
@@ -93,6 +93,15 @@ Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / 
 
 \section{Aufbau des GIS-Projekts}
 \todo{Struktur, Software (z.\,B. QGIS), Ablage, Datenhaltung, Zugriff.}
+
+Der Aufbau des GIS-Projekts wird durch die folgenden Layer charakterisiert (vgl. Abb.~\ref{abb:GIS_Layer}). Die Beschreibung orientiert sich am strukturellen und vertikalen Aufbau des GIS-Projekts. Die Darstellung erfolgt in einer Abfolge von oben nach unten, beginnend mit den 3D-Gebäudemodellen als oberster Darstellungsebene. Daran schließen sich die weiteren thematischen Ebenen an, die über die Geländeoberfläche und die verschiedenen Gebäude-, Infrastruktur- und Fachdaten bis hin zu den hydrogeologischen und geologischen Informationen des Untergrunds reichen.
+
+\paragraph{3D-Gebäude}  
+Die Daten für die 3D-Gebäude stammen aus dem digitalen 3D-Stadtmodell der Stadt Leipzig. Es wird in drei Detaillierungsstufen bereitgestellt, den sogenannten Levels of Detail (LoD), die angeben, wie genau die Modelle der Wirklichkeit nachempfunden sind \todo{Quelle: https://www.leipzig.de/rathaus/statistik-und-daten/geodaten-und-karten/3d-stadtmodell}. Im LoD1 werden die Gebäude als vereinfachtes Blockmodell (\enquote{Klötzchenmodell}) dargestellt, während im hier verwendeten LoD2 zusätzlich die Dachformen modelliert sind. Als dritte Stufe steht vor allem für die Innenstadt das sogenannte Architekturmodell zur Verfügung. Es bildet vielfältige Dachformen und Dachaufbauten deutlich detaillierter ab und enthält zudem fotorealistische Oberflächenstrukturen (Texturen) der straßenseitigen Fassaden \todo{Quelle: https://www.leipzig.de/rathaus/statistik-und-daten/geodaten-und-karten/3d-stadtmodell}. Die Modelldaten werden in den Formaten CityGML, DXF und Shapefile angeboten. Da sich Shapefiles einfach und schnell in QGIS einbinden lassen, werden derzeit diese verwendet \todo{Stand der Daten}.
+
+\paragraph{Digitales Oberflächenmodell (DOM) und Digitales Geländemodell (DGM)}
+Das Digitale Oberflächenmodell (DOM) bildet die Erdoberfläche einschließlich der darauf befindlichen Objekte, wie Gebäude und Vegetation, ab. Im Gegensatz dazu beschreibt das Digitale Geländemodell (DGM) die Geländeoberfläche unter Ausschluss oberirdischer Objekte und Vegetationsbestände und gibt somit die tatsächliche Geländeform wieder.  Beide Höhenmodelle liegen als Rasterdaten vor und wurden über das Geoportal Sachsen bezogen. Sie umfassen jeweils vier Rasterkacheln, die gemeinsam den gesamten \enquote{WIPA\_Datenausschnitt} abdecken. Für die weitere Verwendung im GIS-Projekt wurden die Daten auf diesen Untersuchungsbereich zugeschnitten. Die räumliche Auflösung beträgt jeweils \todo{\ldots} m (Datenstand: \todo{\ldots}).
+
 
 \begin{figure}[H]
 \centering
