@@ -69,13 +69,23 @@ Bitte ergänze ein Makro für eine thightlist (geringe Abstände zwischen Anstri
 Bitte die Abbildungen in Kap. 3 im Text referenzieren.
 Bitte den Text aus Geothermie-Mikrobiologie_final.docx (in C:\User\94-CLD\campus\Bericht-2026\material) in die Forschungsideen (6.2) in den Abschnitt 6.3.2 integrieren.
 
+(11) Literatur
+Bitte erzeuge die BibTex Einträge für:
+10.6038/cjg20171216
+10.1186/s40517-019-0133-8
+10.1016/j.apenergy.2021.116590
 
 Overleaf:
-
 (1) weitere Abstimmung mit SIB
+(2) Kap. 5: Absätze zusammenführen
 
-(3) Kap. 5: Absätze zusammenführen
+(12) Mailing
+Liebe Kolleginnen und Kollegen,
+vielen Dank für die intensive und effiziente Arbeit an unserem Jahresbericht; ich denke es hat sich gelohnt, die Zeit zu investieren, damit haben wir einen guten Überblick über die beeindruckende Arbeit in diesem Jahr und einen ersten Plan für das nächste Jahr. Ich schicke den Bericht gleich noch an die Projektleitung, Roland und Lucie.
+Viele Grüße und schon mal eine schöne Weihnachtszeit, Olaf
+PS: die aktuelle Version ist auf NC und Overleaf
 
-
-
-
+Liebe Lucie, lieber Roland,
+wir hatten uns kurzfristig entschieden, einen Jahresbericht zum geothermischen Teil des BGR-I Projekts zu verfassen. Durch die vielen laufenden Aktivitäten und den Zeitdruck für das Projekt, brauchten wir eine Bestandaufnahme als Grundlage für die Planung 2027. Vielleicht auch eine Idee für das Gesamtprojekt. Wir freuen uns auf eurer Feedback. 
+Viele Grüße und schon mal eine schöne Weihnachtszeit, Olaf
+PS: die aktuelle Version in voller Auflösung ist auf NC: https://nc.ufz.de/f/203953110
