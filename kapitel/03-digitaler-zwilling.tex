@@ -20,7 +20,7 @@ Der Digitale Zwilling dient dazu, den UFZ Campus möglichst realitätsnah zu vis
 \section{Architektur}
 \todo{Datenschichten, Schnittstellen, Plattform. Die Grafik ist ein Vorschlag.}
 
-Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerhalb der Engine wurden zusätzliche Werkzeuge entwickelt, um die Daten zu importieren und zu integrieren. OpenGeoSys-Simulationen wurden in ParaView geladen und dort als 3D-Mesh-Daten exportiert, damit sie in der Unreal Engine verwendet werden konnten. Die 3D Modellierungssoftware Blender kam bei der Texturierung und Anpassung von Gebäudemodellen sowie bei der Platzierung der Bohrlochdarstellungen zum Einsatz. Die entwickelte 3D Szene kann als interaktive Anwendungs sowohl im UFZ-Vislab als auch mittels Head-mounted Displays zur Darstellung in Virtual Reality genutzt werden. Darüberhinaus kann sie auch als reguläre 3D-Anwendung auf einem gewöhnlichen PC genutzt werden.
+Den Aufbau des Digitalen Zwillings aus Datenhaltung, Modellen und Anwendungen zeigt Abbildung~\ref{abb:zwilling-architektur}. Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerhalb der Engine wurden zusätzliche Werkzeuge entwickelt, um die Daten zu importieren und zu integrieren. OpenGeoSys-Simulationen wurden in ParaView geladen und dort als 3D-Mesh-Daten exportiert, damit sie in der Unreal Engine verwendet werden konnten. Die 3D Modellierungssoftware Blender kam bei der Texturierung und Anpassung von Gebäudemodellen sowie bei der Platzierung der Bohrlochdarstellungen zum Einsatz. Die entwickelte 3D Szene kann als interaktive Anwendungs sowohl im UFZ-Vislab als auch mittels Head-mounted Displays zur Darstellung in Virtual Reality genutzt werden. Darüberhinaus kann sie auch als reguläre 3D-Anwendung auf einem gewöhnlichen PC genutzt werden.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
@@ -46,9 +46,9 @@ Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerh
 \section{Datenintegration}
 \todo{Welche Daten sind integriert (Gebäudebestand, Wasser- und Energieinfrastruktur …), welche folgen?}
 
-Die Gebäudemodellen wurden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtmodell Leipzig) sowie – für das neuere Gebäude 7.3 – von Grundrissen modelliert. Eine Kombination aus Überfliegungs- und Drohnendaten wurde für die Texturierung von Boden und Dächern auf dem Campusgelände verwendet.  Satellitenbilder waren außerhalb des Campusgeländes benutzt. Zusätzlich ist die Ansicht einer durch Drohnen aufnommenen Heatmap des Geländes verfügbar. Für die Heatmap-Ansicht waren auch Drohnenaufnahmen benutzt.Um eine realistische Darstellung der Gebäude zu gewährleisten, wurden darüber hinaus eine Vielzahl von Fotos der Gebäude von allen Seiten aufgenommen und zur Texturierung verwendet. 
+Die Gebäudemodellen wurden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtmodell Leipzig) sowie – für das neuere Gebäude 7.3 – von Grundrissen modelliert. Eine Kombination aus Überfliegungs- und Drohnendaten wurde für die Texturierung von Boden und Dächern auf dem Campusgelände verwendet.  Satellitenbilder waren außerhalb des Campusgeländes benutzt. Zusätzlich ist die Ansicht einer durch Drohnen aufnommenen Heatmap des Geländes verfügbar (Abbildung~\ref{abb:heatmap-ansicht}). Für die Heatmap-Ansicht waren auch Drohnenaufnahmen benutzt.Um eine realistische Darstellung der Gebäude zu gewährleisten, wurden darüber hinaus eine Vielzahl von Fotos der Gebäude von allen Seiten aufgenommen und zur Texturierung verwendet. 
 
-Dateien mit Plänen der Versorgungsleitungen wurden in Shape-Dateien umgewandelt und anschließend als farbige 3D-Rohre in die Visualisation importiert. 
+Dateien mit Plänen der Versorgungsleitungen wurden in Shape-Dateien umgewandelt und anschließend als farbige 3D-Rohre in die Visualisation importiert (Abbildung~\ref{abb:leitungen-ansicht}). 
 
 \begin{figure}[t!]
 \centering
@@ -59,7 +59,7 @@ Dateien mit Plänen der Versorgungsleitungen wurden in Shape-Dateien umgewandelt
 
 Tabellen mit Kennzahlen zum Energiebedarf (Wärme, Wasser, Strom) wurden für alle Gebäude des Campus hinterlegt und können interaktiv aufgerufen werden. Darüber hinaus wurde das Baumkataster des UFZ in die Anwendung integriert, was den Zugriff auf detailierte Informationen zu jedem einzelnen Baum auf dem Gelände ermöglicht. Weitere Daten im Tabellenformat (.csv) können auf ähnliche Weise integriert werden.
 
-Die Ergebnisse einer im Rahmen des KONATES-Projekts erstellten gekoppelten hydro-thermalen Simulation wurden mittels ParaView konvertiert und können innerhalb der Szene als 3D-Animation abgespielt werden.
+Die Ergebnisse einer im Rahmen des KONATES-Projekts erstellten gekoppelten hydro-thermalen Simulation wurden mittels ParaView konvertiert und können innerhalb der Szene als 3D-Animation abgespielt werden (Abbildung~\ref{abb:konates-simulation-ansicht}).
 
 \begin{figure}[b!]
 \centering
@@ -71,7 +71,7 @@ Die Ergebnisse einer im Rahmen des KONATES-Projekts erstellten gekoppelten hydro
 \section{Stand der Umsetzung 2026}
 \todo{Ergebnisse, Prototypen, Screenshots.}
 
-Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschiedenen Ansichten, in denen heterogene Daten in einem einheitlichen 3D Kontext integiert wurden. Der Nutzer kann sich im 3D-Raum bewegen und zudem in einen Rundgang-Modus wechseln, in dem er sich auf den Wegen zwischen den Gebäuden bewegen kann.
+Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschiedenen Ansichten, in denen heterogene Daten in einem einheitlichen 3D Kontext integiert wurden. Der Nutzer kann sich im 3D-Raum bewegen und zudem in einen Rundgang-Modus wechseln, in dem er sich auf den Wegen zwischen den Gebäuden bewegen kann (Abbildung~\ref{abb:walkingtour-ansicht}).
 
 \begin{figure}[t!]
 \centering
@@ -80,7 +80,7 @@ Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschied
 \label{abb:walkingtour-ansicht}
 \end{figure}
 
-Zusatzinformationen werden als interaktive Elemente in die 3D-Szene integriert: Wenn man den Curser etwa über die einzelnen Gebäude bewegt, werden die oben erwähnten Energiekennzahlen für das letzte verfügbare Jahr eingeblendet. Durch ein Klick auf das Gebäude wird eine Tabelle der Werte für alle verfügbaren Jahre geöffnet.
+Zusatzinformationen werden als interaktive Elemente in die 3D-Szene integriert: Wenn man den Curser etwa über die einzelnen Gebäude bewegt, werden die oben erwähnten Energiekennzahlen für das letzte verfügbare Jahr eingeblendet. Durch ein Klick auf das Gebäude wird eine Tabelle der Werte für alle verfügbaren Jahre geöffnet (Abbildung~\ref{abb:gebaude-informationen-ansicht}).
 
 \begin{figure}[b!]
 \centering
@@ -97,7 +97,7 @@ Zusatzinformationen werden als interaktive Elemente in die 3D-Szene integriert: 
 \label{abb:baume-informationen-ansicht}
 \end{figure}
 
-Wenn man den Cursor über die Bäume bewegt, ist ein Tooltip mit einigen Daten zum Baum (botanischer und gebräuchlicher Name, Höhe und Vitalität) auch gezeigt. Alle Dateien in dem verfügbaren Baum-Kataster waren importiert und könnten möglicherweise angezeigt werden. Grundlegende Übersichtsinformationen könnten im Tooltip angezeigt werden, während nach einem Klick auf den Baum ein detaillierteres Fenster gezeigt werden könnte. Zur Visualisierung der Bäume wurde eine begrenzte Anzahl frei verfügbarer 3D-Baummodelle verwendet. Sofern verfügbar, könnten für jede Baumart individuelle Baummodelle verwendet werden. Ein modus mit vereinfachten oder symbolischen baum Modellen kann implementiert werden, um die Sichtbarkeit in einigen Ansichten zu verbessern. Bei Bedarf könnten auch Daten zu spezifischen Eigenschaften von Baumarten integriert werden.
+Wenn man den Cursor über die Bäume bewegt, ist ein Tooltip mit einigen Daten zum Baum (botanischer und gebräuchlicher Name, Höhe und Vitalität) auch gezeigt (Abbildung~\ref{abb:baume-informationen-ansicht}). Alle Dateien in dem verfügbaren Baum-Kataster waren importiert und könnten möglicherweise angezeigt werden. Grundlegende Übersichtsinformationen könnten im Tooltip angezeigt werden, während nach einem Klick auf den Baum ein detaillierteres Fenster gezeigt werden könnte. Zur Visualisierung der Bäume wurde eine begrenzte Anzahl frei verfügbarer 3D-Baummodelle verwendet. Sofern verfügbar, könnten für jede Baumart individuelle Baummodelle verwendet werden. Ein modus mit vereinfachten oder symbolischen baum Modellen kann implementiert werden, um die Sichtbarkeit in einigen Ansichten zu verbessern. Bei Bedarf könnten auch Daten zu spezifischen Eigenschaften von Baumarten integriert werden.
 
 Es ist geplant, die PV anlagen auf ähnliche Weise zu integrieren. Derzeit sind sie lediglich Bestandteil der Gebäudetexturen; sie könnten jedoch als 3D-Objekte in die Szene integriert werden, wobei Daten beim Anklicken oder beim Überfahren mit dem Cursor angezeigt würden.
 
