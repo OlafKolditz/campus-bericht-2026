@@ -6,8 +6,9 @@
 
 \begin{kernaussagen}
 \begin{itemize}
-  \item \todo{Kernaussage 1}
-  \item \todo{Kernaussage 2}
+  \item Detailierte Darstellung von Gebäuden, Energieinfrastruktur und Biodiversitätsinformationen in Form eines Digitalen Zwillings des UFZ Campus. Dieser kombiniert neben bestehenden Infrastrukturen auch Observations- und Modellierungsdaten und ermöglicht die Darstellung verschiedener Szenarien.
+  \item Entwicklung einer virtuellen Tour über den UFZ-Campus zur Information der interessierten Öffentlichkeit.
+  \item Kombinierte Darstellung existierender und geplanter Infrastukturen sowie Aspekten des lokalen Ökosystems.
 \end{itemize}
 \end{kernaussagen}
 
@@ -15,11 +16,11 @@
 %OK\todo{Zweck des Digitalen Zwillings, Nutzergruppen, Anwendungsfälle.}
 
 \bigskip
-Der Digitale Zwilling dient dazu, den UFZ Campus zu visualisieren und verschiedene Datenformen zu integrieren, wodurch ein einheitlicher Überblick sowohl für Fachleute als auch für die breite Öffentlichkeit geschaffen wird.
+Der Digitale Zwilling dient dazu, den UFZ Campus möglichst realitätsnah zu visualisieren und verschiedene Datenformate zu integrieren, wodurch ein einheitlicher Überblick sowohl für Fachleute als auch für die breite Öffentlichkeit geschaffen wird.
 \section{Architektur}
 \todo{Datenschichten, Schnittstellen, Plattform. Die Grafik ist ein Vorschlag.}
 
-Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerhalb der Engine wurden zusätzliche Werkzeuge entwickelt, um die Daten zu importieren und zu integrieren. OpenGeoSys-Simulationen wurden in ParaView geladen und dort als 3D-Mesh-Daten exportiert, damit sie in der Unreal Engine verwendet werden konnten. Blender kam bei der Texturierung und Anpassung von Gebäudemodellen sowie bei der Platzierung der Bohrlochdarstellungen zum Einsatz.
+Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerhalb der Engine wurden zusätzliche Werkzeuge entwickelt, um die Daten zu importieren und zu integrieren. OpenGeoSys-Simulationen wurden in ParaView geladen und dort als 3D-Mesh-Daten exportiert, damit sie in der Unreal Engine verwendet werden konnten. Die 3D Modellierungssoftware Blender kam bei der Texturierung und Anpassung von Gebäudemodellen sowie bei der Platzierung der Bohrlochdarstellungen zum Einsatz. Die entwickelte 3D Szene kann als interaktive Anwendungs sowohl im UFZ-Vislab als auch mittels Head-mounted Displays zur Darstellung in Virtual Reality genutzt werden. Darüberhinaus kann sie auch als reguläre 3D-Anwendung auf einem gewöhnlichen PC genutzt werden.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
@@ -45,32 +46,32 @@ Die interaktive Visualisierung selbst wird in der Unreal Engine erstellt. Innerh
 \section{Datenintegration}
 \todo{Welche Daten sind integriert (Gebäudebestand, Wasser- und Energieinfrastruktur …), welche folgen?}
 
-Die Gebäude wurden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtmodell Leipzig) sowie – für das neuere Gebäude 8 – von Grundrissen modelliert. Eine Zusammenstellung von Drohnenaufnahmen war für die Texturierung von Boden und Dächern auf dem Campusgelände verwendet.  Satellitenbilder waren außerhalb des Campusgeländes benutzt. Für die Heatmap-Ansicht waren auch Drohnenaufnahmen benutzt. Fotos der Gebäude wurden manuell aufgenommen, um die Seitentexturen für die Campusgebäude zu erstellen. 
+Die Gebäudemodellen wurden auf der Grundlage von Städtedaten (CityGML, LoD2, 3D-Stadtmodell Leipzig) sowie – für das neuere Gebäude 7.3 – von Grundrissen modelliert. Eine Kombination aus Überfliegungs- und Drohnendaten wurde für die Texturierung von Boden und Dächern auf dem Campusgelände verwendet.  Satellitenbilder waren außerhalb des Campusgeländes benutzt. Zusätzlich ist die Ansicht einer durch Drohnen aufnommenen Heatmap des Geländes verfügbar. Für die Heatmap-Ansicht waren auch Drohnenaufnahmen benutzt.Um eine realistische Darstellung der Gebäude zu gewährleisten, wurden darüber hinaus eine Vielzahl von Fotos der Gebäude von allen Seiten aufgenommen und zur Texturierung verwendet. 
 
-Dateien mit Plänen der Leitungen wurden in Shape-Dateien umgewandelt und anschließend als flach liegende, farbige 3D-Rohre in die Visualisation importiert. 
+Dateien mit Plänen der Versorgungsleitungen wurden in Shape-Dateien umgewandelt und anschließend als farbige 3D-Rohre in die Visualisation importiert. 
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-Leitungen2}
-\caption{Infrastruktur - Leitungsnetze}
+\caption{Ansicht der Vorsorgungsleitungen im 3D Kontext}
 \label{abb:leitungen-ansicht}
 \end{figure}
 
-Datentabellen sind für Gebäude Heizung/Wasser/Strom Nutzung importiert und integriert – ebenso wie die Platzierung und Eigenschaften von Bäumen. Weitere Daten im Tabellenformat (.csv) können auf ähnliche Weise integriert werden.
+Tabellen mit Kennzahlen zum Energiebedarf (Wärme, Wasser, Strom) wurden für alle Gebäude des Campus hinterlegt und können interaktiv aufgerufen werden. Darüber hinaus wurde das Baumkataster des UFZ in die Anwendung integriert, was den Zugriff auf detailierte Informationen zu jedem einzelnen Baum auf dem Gelände ermöglicht. Weitere Daten im Tabellenformat (.csv) können auf ähnliche Weise integriert werden.
 
-Die KONATES Simulation wurde frame-für-frame über Paraview importiert und wird als eine 3D-Animation abgespielt. 
+Die Ergebnisse einer im Rahmen des KONATES-Projekts erstellten gekoppelten hydro-thermalen Simulation wurden mittels ParaView konvertiert und können innerhalb der Szene als 3D-Animation abgespielt werden.
 
 \begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{Kap3-Konates_Visualisation}
-\caption{KONATES: Impressionen vom Bohrprojekt und dem Messcontainer sowie die Visualisierung der Simulation der Pumpversuche}
+\caption{Darstellung von Grundwasserfluss und Wärmefahne aus Simulationsergebnissen des KONATES-Projekts.}
 \label{abb:konates-simulation-ansicht}
 \end{figure}
 
 \section{Stand der Umsetzung 2026}
 \todo{Ergebnisse, Prototypen, Screenshots.}
 
-Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschiedenen Ansichten, in denen integrierte Daten auf präsentationsartige Weise dargestellt werden. Der Nutzer kann sich im 3D-Raum bewegen und zudem in einen Rundgang-Modus wechseln, in dem er sich auf den Wegen zwischen den Gebäuden bewegen kann.
+Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschiedenen Ansichten, in denen heterogene Daten in einem einheitlichen 3D Kontext integiert wurden. Der Nutzer kann sich im 3D-Raum bewegen und zudem in einen Rundgang-Modus wechseln, in dem er sich auf den Wegen zwischen den Gebäuden bewegen kann.
 
 \begin{figure}[b!]
 \centering
@@ -79,7 +80,7 @@ Derzeit ermöglicht die Visualisierung dem Nutzer den Wechsel zwischen verschied
 \label{abb:walkingtour-ansicht}
 \end{figure}
 
-Die Visualisierung präsentiert zudem mehr interaktive Elemente: wenn man den Cursor über die Gebäude bewegt, ein Tooltip mit Informationen über die Heizung/Wasser/Strom Nutzung des Gebäudes über den letzten verfügbaren Jahr ist gezeigt. Ein Klick auf das Gebäude zeigt eine Tabelle mit diesen Werten für jeden verfügbaren Jahr an. 
+Zusatzinformationen werden als interaktive Elemente in die 3D-Szene integriert: Wenn man den Curser etwa über die einzelnen Gebäude bewegt, werden die oben erwähnten Energiekennzahlen für das letzte verfügbare Jahr eingeblendet. Durch ein Klick auf das Gebäude wird eine Tabelle der Werte für alle verfügbaren Jahre geöffnet.
 
 \begin{figure}[t!]
 \centering
@@ -100,7 +101,7 @@ Wenn man den Cursor über die Bäume bewegt, ist ein Tooltip mit einigen Daten z
 
 Es ist geplant, die PV anlagen auf ähnliche Weise zu integrieren. Derzeit sind sie lediglich Bestandteil der Gebäudetexturen; sie könnten jedoch als 3D-Objekte in die Szene integriert werden, wobei Daten beim Anklicken oder beim Überfahren mit dem Cursor angezeigt würden.
 
-Die Zusammenstellung von Drohnenaufnahmen wurde für die Boden- und Dachtexturen benutzt. Die Foto und Heatmap-Bilder wurden von oben auf die Modelle projiziert, und es lässt sich leicht ein Übergang zwischen verschiedenen Texturen realisieren – insbesondere dann, wenn diese in Form und Größe hinreichend ähnlich sind oder entsprechend angepasst wurden. Das bedeutet, dass alle Daten, die als Draufsicht des Campus – oder eines Teils davon – dargestellt werden können, problemlos integriert werden lassen, indem sie auf die gleiche Weise projiziert werden.
+Die Zusammenstellung von Drohnenaufnahmen wurde für die Boden- und Dachtexturen benutzt. Die Foto und Heatmap-Bilder wurden von oben auf die Modelle projiziert, und es lässt sich leicht ein Übergang zwischen verschiedenen Texturen realisieren – insbesondere dann, wenn diese in Form und Größe hinreichend ähnlich sind oder entsprechend angepasst wurden. Das bedeutet, dass alle Daten, die als Draufsicht des Campus – oder eines Teils davon – dargestellt werden, sich problemlos in das bestehende System integrieren lassen, indem sie auf die gleiche Weise projiziert werden.
 
 \begin{figure}[t!]
 \centering

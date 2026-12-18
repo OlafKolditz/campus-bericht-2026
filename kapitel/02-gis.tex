@@ -6,16 +6,14 @@
 
 \begin{kernaussagen}
 \begin{itemize}
-  \item Gemeinsame, einheitliche Datengrundlage in QGIS, Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833), in fester Ordnerstruktur und dem Datenformat: GeoPackage (.gpkg) 
-  \item Großteil der Daten stammen aus den UFZ-eigenen Beständen und offenen Geodaten von Deutschland (BKG), Sachsen (GeoSN) und der Stadt Leipzig (\todo{Name Amt} 
-  \item Lage der Leitungsdaten und Gebäudeumrissdaten vom Standortmanager nicht deckungsgleich zu den offenen Geodaten (Koordinatentransformation)
-  \item Datenlücken in 3D-Gebäudedaten und Leitungsdaten für den Neubau Gebäude 7.3
+    \item Datengrundlage: einheitlich in QGIS, im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833), im Format GeoPackage (.gpkg) und in fester Ordnerstruktur
+    \item Datenbasis: UFZ-eigene Bestände, ergänzt durch offene Geodaten (BKG, GeoSN, Stadt Leipzig)
+    \item Lagegenauigkeit: Leitungsdaten und Gebäudeumrissdaten vom Standortmanager nicht deckungsgleich zu den offenen Geodaten (Koordinatentransformation)
+    \item Datenlücken: fehlende 3D-Gebäude- und Leitungsdaten für den Neubau (Gebäude 7.3)
 \end{itemize}
 \end{kernaussagen}
 
 \section{Datengrundlagen}
-\todo{Verwendete Geodaten (Kataster, Luftbilder, Leitungspläne, geologische Karten), Quellen, Koordinatensystem.}
-
 
 % ---- Ordnerstruktur und Ordnersymbole -------------------------------------------------
 \newcommand{\ordnersymbol}[1]{%
@@ -32,15 +30,15 @@
 
 %------------------------------------------------------------------------------------------
 
-Im Rahmen des GIS-Projekts werden Informationen zu Gebäuden, Geländemodell, Leitungsnetzen, Geologie, Grundwasser und Umweltbelastungen strukturiert erfasst, aufbereitet und räumlich verknüpft. Damit entsteht die räumliche Datengrundlage für den digitalen Zwilling des Campus, der diese Informationen in einer interaktiven Visualisierung sowohl für Fachleute als auch für die breite Öffentlichkeit zugänglich macht (vgl. Kapitel~\ref{kap:zwilling}). Im Folgenden werden zunächst Ablage, Herkunft und räumlicher Bezug der Daten beschrieben.
+Im Rahmen des GIS-Projekts werden Informationen zu Gebäuden, Geländemodell, Leitungsnetzen, Geologie, Grundwasser und Umweltbelastungen strukturiert erfasst, aufbereitet und räumlich verknüpft. Damit entsteht die räumliche Datengrundlage für den digitalen Zwilling des Campus, der diese Informationen in einer interaktiven Visualisierung sowohl für Fachleute als auch für die breite Öffentlichkeit zugänglich macht (vgl. Kapitel~\ref{kap:zwilling}). Im Folgenden werden zunächst Archivierung, Herkunft und räumlicher Bezug der Daten beschrieben.
 
-Alle Originaldaten liegen im Ordner \ordner{02_Rohdaten}, dessen Unterordner sich an den verschiedenen Themenbereichen orientieren (vgl. Abb.~\ref{abb:Gliederung_Rohdaten}). Zum jetzigen Zeitpunkt (Stand: 15.12.2026) stammen die Daten größtenteils aus bereits vorhandenen Beständen der UFZ-Clouds BGR@UFZ, Urban Leipzig Solution Lab 2025 und campus. Ergänzt werden sie durch offene digitale Geodaten des Bundesamts für Kartographie und Geodäsie (BKG), des Geoportals Sachsen und der Stadt Leipzig. In den jeweiligen Ordnern befindet sich zudem ein Dokument mit dem Namen \enquote{Source}, das die Links zu den entsprechenden Websites enthält. Einen Überblick über die Datensätze gibt \todo{Tabelle~\ref{}}. Da die Daten unterschiedlichen Nutzungsbedingungen unterliegen, sind Quelle, Stand und Lizenz der einzelnen Layer zusätzlich in \todo{Anhang~\ref{...}} aufgeführt.
+Alle Originaldaten liegen im Ordner \ordner{02_Rohdaten}, dessen Unterordner sich an den verschiedenen Themenbereichen orientieren (vgl. Abb.~\ref{abb:Gliederung_Rohdaten}). Zum jetzigen Zeitpunkt (Stand: 15.12.2026) stammen die Daten größtenteils aus bereits vorhandenen Beständen der UFZ-Clouds BGR@UFZ, Urban Leipzig Solution Lab 2025 und campus. Ergänzt werden sie durch offene digitale Geodaten des Bundesamts für Kartographie und Geodäsie (BKG), des Geoportals Sachsen und der Stadt Leipzig. In den jeweiligen Ordnern befindet sich zudem ein Dokument mit dem Namen \enquote{Source}, das die Links zu den entsprechenden Websites enthält. Einen Überblick über die Datensätze gibt Tabelle~\ref{tab:gis-daten}. 
 
 Grundsätzlich werden in einem GIS zwei Datenmodelle unterschieden. Vektordaten beschreiben räumliche Objekte über Koordinaten als Punkte, Linien oder Flächen, denen Sachinformationen (Attribute) zugeordnet werden können. Beispiele im Projekt sind Gebäudegrundrisse, Leitungsverläufe oder Grundwassermessstellen. Rasterdaten bilden einen Raumausschnitt dagegen als regelmäßiges Gitter aus Zellen ab, die jeweils einen Wert enthalten, etwa eine Geländehöhe oder einen Farbwert. Hierzu zählen im Projekt das Geländemodell, das Oberflächenmodell und das Orthofoto.
 
 Die bearbeiteten Daten liegen im Ordner \ordner{03\_Daten\_aufbereitet}, der dieselbe Ordnerstruktur nach Themenbereichen abbildet. Sowohl Vektor- als auch Rasterdaten werden im Format GeoPackage (.gpkg) gespeichert, einem offenen und weit verbreiteten Standardformat für Geodaten. Ein großer Vorteil ist, dass sich die in QGIS erstellten Layerstile direkt in der Datei mitspeichern lassen. So stehen allen Personen, die das Projekt in QGIS öffnen, dieselben Darstellungen zur Verfügung, und die Visualisierung der Daten bleibt einheitlich. Bei Bedarf können die Vektordaten zudem in das Shapefile-Format (.shp) exportiert werden, etwa für die Nutzung in anderen Anwendungen.
 
-Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833) vor, das auch für die amtlichen Geodaten in Sachsen verwendet wird. Räumlich gliedert sich das GIS-Projekt in zwei Ebenen. Der Bereich \enquote{WIPA\_Datenausschnitt} deckt den Wissenschaftspark (WIPA) und seine Umgebung ab. Als Vorlage diente das \enquote{FIS\_Exportgebiet\_2025\_02\_11}, das als Exportgebiet für die Informationen zum hydrogeologischen Strukturmodell ausgegeben wurde \todo{Quelle LUIS}. Innerhalb dieses Ausschnitts grenzt der Bereich \enquote{WIPA\_Campus} das Gelände des Wissenschaftsparks mit allen zugehörigen Gebäuden ab \todo{vgl. Abb.~\ref{...}}.
+Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / UTM Zone 33N (EPSG:25833) vor, das auch für die amtlichen Geodaten in Sachsen verwendet wird. Räumlich gliedert sich das GIS-Projekt in zwei Ebenen. Der Bereich \enquote{WIPA\_Datenausschnitt} deckt den Wissenschaftspark (WIPA) und seine Umgebung ab. Als Vorlage diente das \enquote{FIS\_Exportgebiet\_2025\_02\_11}, das als Exportgebiet für die Informationen zum hydrogeologischen Strukturmodell ausgegeben wurde \parencite{HYK50}. Innerhalb dieses Ausschnitts grenzt der Bereich \enquote{WIPA\_Campus} das Gelände des Wissenschaftsparks mit allen zugehörigen Gebäuden ab.
 
 % ---- Box mit Ordnern als Abbildung eingebettet im Text ---------------------------------
 
@@ -78,73 +76,160 @@ Alle aufbereiteten Daten liegen einheitlich im Koordinatenbezugssystem ETRS89 / 
 
 %----------------------------------------------------------------------------
 
-\begin{table}[H]
-\centering\small
-\begin{tabularx}{\linewidth}{@{}l X l l@{}}
-\tabkopf \tk{Datensatz} & \tk{Inhalt} & \tk{Quelle} & \tk{Status} \\
-\todo{Gebäude} & \todo{Gebäudebestand, Nutzung, Baujahr} & \todo{Quelle} & \erledigt \\
-\rowcolor{campushell}\todo{Leitungen} & \todo{Wasser-, Wärme-, Stromnetz} & \todo{Quelle} & \laufend \\
-\todo{Geologie} & \todo{Bohrungen, Schichtenverzeichnisse} & \todo{Quelle} & \geplant \\
-\bottomrule
-\end{tabularx}
-\caption{Übersicht der Datensätze im GIS-Projekt.}
-\label{tab:gis-daten}
-\end{table}
-
-
-
 \section{Aufbau des GIS-Projekts} \label{kap:gis-aufbau}
-\todo{Struktur, Software (z.\,B. QGIS), Ablage, Datenhaltung, Zugriff.}
 
-Der Aufbau des GIS-Projekts wird durch die folgenden Layer charakterisiert (vgl. Abb.~\ref{abb:Kap2_GIS_Ebenen}). Die Beschreibung orientiert sich am strukturellen und vertikalen Aufbau des GIS-Projekts. Die Darstellung erfolgt in einer Abfolge von oben nach unten, beginnend mit den 3D-Gebäudemodellen als oberster Darstellungsebene. Daran schließen sich die weiteren thematischen Ebenen an, die über die Geländeoberfläche und die verschiedenen Gebäude-, Infrastruktur- und Fachdaten bis hin zu den hydrogeologischen und geologischen Informationen des Untergrunds reichen.
-
-\paragraph{3D-Gebäude}  
-Die Daten für die 3D-Gebäude stammen aus dem digitalen 3D-Stadtmodell der Stadt Leipzig. Es wird in drei Detaillierungsstufen bereitgestellt, den sogenannten Levels of Detail (LoD), die angeben, wie genau die Modelle der Wirklichkeit nachempfunden sind \todo{Leipzig-3DStadtmodell}. Im LoD1 werden die Gebäude als vereinfachtes Blockmodell (\enquote{Klötzchenmodell}) dargestellt, während im hier verwendeten LoD2 zusätzlich die Dachformen modelliert sind. Als dritte Stufe steht vor allem für die Innenstadt das sogenannte Architekturmodell zur Verfügung. Es bildet vielfältige Dachformen und Dachaufbauten deutlich detaillierter ab und enthält zudem fotorealistische Oberflächenstrukturen (Texturen) der straßenseitigen Fassaden \todo{Leipzig-3DStadtmodell}. Die Modelldaten werden in den Formaten CityGML, DXF und Shapefile angeboten. Da sich Shapefiles einfach und schnell in QGIS einbinden lassen, werden derzeit diese verwendet \textit{Datenstand: 22.08.2024}.
-
-\paragraph{Digitales Oberflächenmodell (DOM) und Digitales Geländemodell (DGM)}
-Ein digitales Höhenmodell beschreibt die Erdoberfläche eines Gebietes anhand dreidimensionaler Koordinaten und stellt die Höhenverhältnisse dar, in Sachsen basiert es auf einer klassifizierten Laserscan-Punktwolke \todo{GeoSN-Hoehen-3D-Stadtmodelle, GeoSN-HoeheninfosSachsen}. Das Digitale Oberflächenmodell (DOM) bildet die Erdoberfläche einschließlich der darauf befindlichen Objekte, wie Gebäude und Vegetation, ab. Im Gegensatz dazu beschreibt das Digitale Geländemodell (DGM) die Geländeoberfläche unter Ausschluss oberirdischer Objekte und Vegetationsbestände und gibt somit die tatsächliche Geländeform wieder. Beide Höhenmodelle liegen als Rasterdaten im GeoTIFF-Format vor und wurden über das Geoportal Sachsen bezogen. Sie umfassen jeweils vier Rasterkacheln, die gemeinsam den gesamten \enquote{WIPA\_Datenausschnitt} abdecken. Für die weitere Verwendung im GIS-Projekt wurden die Daten auf diesen Untersuchungsbereich zugeschnitten. Die räumliche Auflösung beträgt jeweils 1 $\times$ 1 m (Rasterzellengröße), die Höhengenauigkeit der zugrunde liegenden Laserscan-Daten: $\pm$ 0,15 m. \textit{Datenstand: 27.04.2024}   
-
-\paragraph{Gebäude}
-Die Gebäudeumrisse, auch als Gebäudeumringe bezeichnet, wurden aus zwei Datenquellen zusammengestellt. Grundlage ist zum einen die Digitale Stadtgrundkarte Leipzig (Dateiformat: GeoPackage), die das Amt für Geoinformation und Bodenordnung im Rahmen der offenen Geodaten der Stadt Leipzig bereitstellt \todo{Leipzig-DSGK}. Zum anderen wurden CAD-Daten im DWG-Format verwendet, die vom Standortmanager Herrn Modes \todo{TCM/Multi-Tec} bereitgestellt wurden.
-Als zentrale kommunale Geodatengrundlage der Stadt Leipzig bildet die Digitale Stadtgrundkarte die sichtbare Stadttopographie ab. Fortgeführt und qualitätsgesichert wird sie auf Basis von Vermessungen, Luftbildern, Straßenbefahrungen und weiteren Geodatenerhebungen, wobei sich die Vollständigkeit einzelner Objekte nach dem jeweiligen Erfassungs- und Aktualisierungsstand richtet \todo{Leipzig-DSGK}. Das Koordinatenbezugssystem ist ETRS89 / UTM Zone~33N (EPSG:25833), daher konnten die Daten ohne Koordinatentransformation übernommen werden. Anschließend wurden die Gebäude der Stadtgrundkarte auf den Datenausschnitt des Wissenschaftsparks zugeschnitten. Gebäude, die über den Datenausschnitt hinausreichen, wurden dabei nicht abgeschnitten, sondern vollständig übernommen. Im Projekt dient die Stadtgrundkarte als räumliche Referenz, da auch die 3D-Gebäude des Stadtmodells weitgehend lagegleich mit ihr vorliegen.
-Ergänzend wurden die CAD-Daten einbezogen, da sie neben den Gebäudeumrissen auch die derzeit gesamten Informationen zur Infrastruktur des Wissenschaftsparks enthalten, z.\,B. Elektro-, Regen- und Abwasserleitungen [Stand: 15.12.2026]. Durch die gemeinsame Datengrundlage sind Gebäude und Leitungen innerhalb dieses Datensatzes in ihrer Lage zueinander konsistent. Im Original liegen die DWG-Daten im Koordinatenreferenzsystem RD/83 / 3°-Gauß-Krüger-Zone 4 (EPSG:3398) vor und wurden für die Verwendung im Projekt nach ETRS89 / UTM Zone~33N (EPSG:25833) transformiert und als GeoPackage exportiert. 
-Hinsichtlich der Auflösung liegt die Stadtgrundkarte im Referenzmaßstab 1:1.000 vor, mit einer Lagegenauigkeit von ca.~±\,4\,cm und einer Höhengenauigkeit von ca.~±\,6\,cm \todo{Leipzig-DSGK}. \textit{Datenstand: 03.08.2026}
-Demgegenüber liegen die CAD-Daten in einem Referenzmaßstab von 1:5.000 vor. \textit{Datenstand: 08.03.2017}
-
-\paragraph{Infrastruktur}
-Die Infrastrukturdaten des Wissenschaftsparks liegen, wie die Gebäudeumrisse, in den CAD-Daten des Standortmanagers Herrn Modes \todo{TCM/Multi-Tec} vor und wurden auf dieselbe Weise importiert und transformiert. Sie umfassen Leitungsnetze wie Elektro-, Regen- und Abwasserleitungen sowie Fundamente, Grünbestand (Bäume), Parkplätze, Straßen, Leuchten und Poller. Für die Regen- und Abwasserleitungen sind zusätzlich Höhenangaben und Rohrdurchmesser hinterlegt. Da Gebäude und Infrastruktur auf derselben Datengrundlage beruhen, sind sie in ihrer Lage zueinander weitgehend konsistent. Da die Lage der Leitungen bezogen auf die Geländeoberfläche wesentlich ist, wird die Infrastruktur als Vektorlayer an der Oberfläche geführt und bleibt dort auch dauerhaft erhalten. Darauf aufbauend soll künftig ein zusätzlicher Layer entstehen, der die Leitungen entsprechend ihrer Tiefe im Untergrund abbildet. Ob dies im GIS oder im Digitalen Zwilling umgesetzt wird, ist noch festzulegen.
-
-\paragraph{Amtliche Grenzen}
-Zur räumlichen Einordnung enthält das Projekt die Verwaltungsgrenzen von Deutschland \todo{BKG-VG2500}, Sachsen \todo{GeoSN-ALKIS}, Leipzig und den Leipziger Stadtteilen \todo{Leipzig-Ortsteile}. Für Deutschland wird der Datensatz Verwaltungsgebiete 1:2.500.000 (VG2500) des Bundesamts für Kartographie und Geodäsie verwendet \textit{Datenstand: 31.12.2025}. Der grobe Maßstab ist ausreichend, da die Verwaltungsgrenzen im Projekt vor allem der Erstellung von Übersichts- und Lagekarten dienen. Ergänzt werden sie durch die Flurstücke und Gemarkungen aus dem Amtlichen Liegenschaftskatasterinformationssystem (ALKIS) \todo{GeoSN-ALKIS} \textit{Datenstand: Quartalsaktualisierung Q4/2026 (Abruf: 11/2026)}. 
-
-\paragraph{Orthophoto}
-Digitale Orthophotos (DOP) sind georeferenzierte Luftbilder, bei denen die durch Geländerelief, Kameraneigung und Zentralprojektion bedingten Verzerrungen rechnerisch korrigiert wurden, sodass sie maßstabsgetreu und lagerichtig wie eine Karte genutzt werden können. Die digitalen Orthophotos wurden ebenfalls über das Geoportal Sachsen bezogen \todo{Quelle Geoportal Sachsen}. Bereitgestellt werden sie als Kacheln mit einer Größe von 2\,km $\times$ 2\,km, wahlweise als 3-Kanal-Farbbilder (RGB) oder als 4-Kanal-Bilder (RGB und Infrarot) \todo{GeoSN-Orthofoto}. Für das Projekt wurden die vier RGB-Kacheln verwendet, die den \enquote{WIPA\_Datenausschnitt} vollständig abdecken, und auf diesen zugeschnitten. Die Bodenauflösung beträgt 0,2~m. Das Orthophoto dient \todo{der Orientierung und dem Abgleich der Vektordaten, etwa der Gebäudeumrisse}. \textit{Datenstand: 09.03.2025}
-
-\paragraph{Messstellen}
-Auf dem Gelände des Wissenschaftsparks befinden sich zahlreiche Grundwassermessstellen (GWM) aus unterschiedlichen Baujahren \todo{Anzahl, Zeitraum}. Im Rahmen der Planung des KONATES-Projekts und der Detailuntersuchung der Grundwasserkontamination durch leichtflüchtige chlorierte Kohlenwasserstoffe (LCKW), die der Staatsbetrieb Sächsisches Immobilien- und Baumanagement (SIB) durchführte, kamen 2023 acht weitere GWM hinzu. Vier weitere wurden gezielt für KONATES errichtet. Nach der Festlegung des KONATES-Testfeldes wurden dort weitere 15 GWM und drei Brunnen errichtet \todo{Jahr}.
-Alle Messstellen sind eingemessen und anhand ihrer Koordinaten als Punktlayer in das GIS-Projekt eingebunden. Die Lage ist, wie im gesamten Projekt, in ETRS89 / UTM Zone~33N (EPSG:25833) angegeben. Beim Höhenbezug ist dagegen zu unterscheiden: Ältere Messstellen wurden im Höhensystem DHHN92 eingemessen, neuere im DHHN2016 (DHHN - Deutsches Haupthöhennetz).
-
-\paragraph{Hydrogeologie}
-Hydrogeologisch sind am Standort zwei Grundwasserleiter (GWL) von Bedeutung \todo{Quelle}. Der durchgängig ausgebildete GWL~1.5 besteht aus rund 5\,m mächtigen Kiesen und Sanden der Hauptterrasse der Mulde (Frühsaale), die in etwa 10 bis 15\,m Tiefe unter Geländeoberkante liegen und von tertiären Schluffen und Feinsanden unterlagert werden. Darüber folgt ein bis zu 10\,m mächtiger Geschiebemergel, in dem eingeschaltete Schmelzwassersande den nur lokal vorhandenen GWL~1.4 bilden. Eine ausführliche Beschreibung des Standortmodells findet sich in {Kapitel~\ref{kap:standortmodell}}.
-Für den Standort liegen Stichtagsmessungen der Grundwasserstände sowie Informationen zur Ausbreitung der LCKW-Schadstofffahne vor. Diese Daten werden derzeit zusammengestellt und sind noch nicht vollständig in das GIS-Projekt eingebunden. Auf ihrer Grundlage lassen sich künftig die Grundwasserfließrichtungen sowie die Ausbreitung der Schadstoffe über mehrere Jahre hinweg visualisieren.
-
-\paragraph{Geologie}
-Die geologischen Daten stammen aus dem Hydrogeologischen 3D-Landesmodell des Sächsischen Landesamts für Umwelt, Landwirtschaft und Geologie (LfULG)\footnote{LfULG: \url{https://luis.sachsen.de/geologie/hydrogeologisches-3d-landesmodell.html}}. Für das Projekt wurde ein Ausschnitt für das \enquote{FIS\_Exportgebiet\_2025\_02\_11} bereitgestellt und in das QGIS-Projekt eingebunden. Die Einbindung ist noch nicht abgeschlossen, da das hierfür benötigte Plugin \texttt{Qgis2threejs} derzeit nicht funktioniert. Eine ausführliche Beschreibung der Geologie folgt in {Kapitel~\ref{kap:standortmodell}.
-
-
+Der Aufbau des GIS-Projekts wird durch die folgenden Layer charakterisiert (vgl. Abb.~\ref{abb:Kap2_GIS_Ebenen}). Die Beschreibung orientiert sich am strukturellen und vertikalen Aufbau des GIS-Projekts. Die Darstellung erfolgt in einer Abfolge von oben nach unten, beginnend mit den Drohnenaufnahmen als oberster Darstellungsebene. Daran schließen sich die weiteren thematischen Ebenen an, die über die 3D-Gebäude Geländeoberfläche und die verschiedenen Gebäude-, Infrastruktur- und Fachdaten bis hin zu den hydrogeologischen und geologischen Informationen des Untergrunds reichen.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{abbildungen/Kap2-GIS_Ebenen.png}
-\caption{Schematischer Aufbau des GIS-Projekts.}
+\caption{Aufbau des GIS-Projekts.}
 \label{abb:Kap2_GIS_Ebenen}
 \end{figure}
 
-\section{Planung 2027}
-\todo{Was ist erreicht, welche Karten/Auswertungen liegen vor?}
+\paragraph{Drohnenaufnahmen}
+Für den Wissenschaftspark liegen Thermal- und RGB-Aufnahmen vor, die am 23.08.2023 zwischen 11:45 und 12:00 Uhr mit einer DJI Mavic 2 Enterprise Advanced aus einer Flughöhe von 120\,m über Grund erfasst wurden. Die Wärmebildkamera (640 × 512\,px, Spektralbereich 8 bis 14\,\textmu m) zeichnet die Oberflächentemperaturen von Dächern, versiegelten Flächen und Vegetation auf, die RGB-Kamera hat eine Auflösung von 48\,MP. Da die Messung bei sonnigem Wetter und rund 28\,°C stattfand, bilden die Daten eine sommerliche Mittagssituation ab und eignen sich vor allem für relative Temperaturvergleiche innerhalb des Gebiets. \textit{Datenstand: 23.08.2023}
+
+\paragraph{3D-Gebäude}  
+Die Daten für die 3D-Gebäude stammen aus dem digitalen 3D-Stadtmodell der Stadt Leipzig. Es wird in drei Detaillierungsstufen bereitgestellt, den sogenannten Levels of Detail (LoD), die angeben, wie genau die Modelle der Wirklichkeit nachempfunden sind \parencite{Leipzig-3DStadtmodell}. Im LoD1 werden die Gebäude als vereinfachtes Blockmodell (\enquote{Klötzchenmodell}) dargestellt, während im hier verwendeten LoD2 zusätzlich die Dachformen modelliert sind. Als dritte Stufe steht vor allem für die Innenstadt das sogenannte Architekturmodell zur Verfügung. Es bildet vielfältige Dachformen und Dachaufbauten deutlich detaillierter ab und enthält zudem fotorealistische Oberflächenstrukturen (Texturen) der straßenseitigen Fassaden \parencite{Leipzig-3DStadtmodell}. Die Modelldaten werden in den Formaten CityGML, DXF und Shapefile angeboten. Da sich Shapefiles einfach und schnell in QGIS einbinden lassen, werden derzeit diese verwendet.  \textit{Datenstand: 22.08.2024}.
+
+\paragraph{Digitales Oberflächenmodell (DOM) und Digitales Geländemodell (DGM)}
+Ein digitales Höhenmodell beschreibt die Erdoberfläche eines Gebietes anhand dreidimensionaler Koordinaten und stellt die Höhenverhältnisse dar, in Sachsen basiert es auf einer klassifizierten Laserscan-Punktwolke \parencite{GeoSN-Hoehen-3D-Stadtmodelle, GeoSN-HoeheninfosSachsen}. Das Digitale Oberflächenmodell (DOM) bildet die Erdoberfläche einschließlich der darauf befindlichen Objekte, wie Gebäude und Vegetation, ab. Im Gegensatz dazu beschreibt das Digitale Geländemodell (DGM) die Geländeoberfläche unter Ausschluss oberirdischer Objekte und Vegetationsbestände und gibt somit die tatsächliche Geländeform wieder. Beide Höhenmodelle liegen als Rasterdaten im GeoTIFF-Format vor und wurden über das Geoportal Sachsen bezogen. Sie umfassen jeweils vier Rasterkacheln, die gemeinsam den gesamten \enquote{WIPA\_Datenausschnitt} abdecken. Für die weitere Verwendung im GIS-Projekt wurden die Daten auf diesen Untersuchungsbereich zugeschnitten. Die räumliche Auflösung beträgt jeweils 1 $\times$ 1 m (Rasterzellengröße), die Höhengenauigkeit der zugrunde liegenden Laserscan-Daten: $\pm$ 0,15 m. Die nächste Befliegung des GeoSN zur Aktualisierung der Digitalen Höhenmodelle und 3D-Stadtmodelle ist für Winter 2028/2029 geplant \parencite{GeoSN-Aktualitaet-Planung}. \textit{Datenstand: 27.04.2024}   
+
+\paragraph{Gebäudeumrisse}
+Die Gebäudeumrisse, auch als Gebäudeumringe bezeichnet, wurden aus zwei Datenquellen zusammengestellt. Grundlage ist zum einen die Digitale Stadtgrundkarte Leipzig (Dateiformat: GeoPackage), die das Amt für Geoinformation und Bodenordnung im Rahmen der offenen Geodaten der Stadt Leipzig bereitstellt \parencite{Leipzig-DSGK}. Zum anderen wurden CAD-Daten im DWG-Format verwendet, die vom Standortmanager Herrn Modes (TCM) bereitgestellt wurden sind.
+Als zentrale kommunale Geodatengrundlage der Stadt Leipzig bildet die Digitale Stadtgrundkarte die sichtbare Stadttopographie ab. Fortgeführt und qualitätsgesichert wird sie auf Basis von Vermessungen, Luftbildern, Straßenbefahrungen und weiteren Geodatenerhebungen, wobei sich die Vollständigkeit einzelner Objekte nach dem jeweiligen Erfassungs- und Aktualisierungsstand richtet \parencite{Leipzig-DSGK}. Die Daten liegen bereits im Projektbezugssystem ETRS89 / UTM Zone~33N (EPSG:25833) vor und konnten daher ohne Koordinatentransformation übernommen werden. Anschließend wurden die Gebäude der Stadtgrundkarte auf den Datenausschnitt des Wissenschaftsparks zugeschnitten. Gebäude, die über den Datenausschnitt hinausreichen, wurden dabei nicht abgeschnitten, sondern vollständig übernommen. Im Projekt dient die Stadtgrundkarte als räumliche Referenz, da auch die 3D-Gebäude des Stadtmodells weitgehend lagegleich mit ihr vorliegen.
+Ergänzend wurden die CAD-Daten einbezogen, da sie neben den Gebäudeumrissen auch die derzeit gesamten Informationen zur Infrastruktur des Wissenschaftsparks enthalten, z.\,B. Elektro-, Regen- und Abwasserleitungen [Stand: 15.12.2026]. Durch die gemeinsame Datengrundlage sind Gebäude und Leitungen innerhalb dieses Datensatzes in ihrer Lage zueinander konsistent. Im Original liegen die DWG-Daten im Koordinatenreferenzsystem RD/83 / 3°-Gauß-Krüger-Zone 4 (EPSG:3398) vor und wurden für die Verwendung im Projekt nach ETRS89 / UTM Zone~33N (EPSG:25833) transformiert und als GeoPackage exportiert. 
+Hinsichtlich der Auflösung liegt die Stadtgrundkarte im Referenzmaßstab 1:1.000 vor, mit einer Lagegenauigkeit von ca.~±\,4\,cm und einer Höhengenauigkeit von ca.~±\,6\,cm \parencite{Leipzig-DSGK}. \textit{Datenstand: 03.08.2026}
+Demgegenüber liegen die CAD-Daten in einem Referenzmaßstab von 1:5.000 vor. \textit{Datenstand: 08.03.2017}
+
+\paragraph{Amtliche Grenzen}
+Zur räumlichen Einordnung enthält das Projekt die Verwaltungsgrenzen von Deutschland \parencite{BKG-VG2500}, Sachsen \parencite{GeoSN-ALKIS}, Leipzig und den Leipziger Stadtteilen \parencite{Leipzig-Ortsteile}. Für Deutschland wird der Datensatz Verwaltungsgebiete 1:2.500.000 (VG2500) des Bundesamts für Kartographie und Geodäsie verwendet \textit{Datenstand: 31.12.2025}. Der grobe Maßstab ist ausreichend, da die Verwaltungsgrenzen im Projekt vor allem der Erstellung von Übersichts- und Lagekarten dienen. Ergänzt werden sie durch die Flurstücke und Gemarkungen aus dem Amtlichen Liegenschaftskatasterinformationssystem (ALKIS) \textcite{GeoSN-ALKIS} \textit{Datenstand: Quartalsaktualisierung Q4/2026 (Abruf: 11/2026)}.
+
+\paragraph{Infrastruktur}
+Die Infrastrukturdaten des Wissenschaftsparks liegen, wie die Gebäudeumrisse, in den CAD-Daten des Standortmanagers Herrn Modes (TCM) vor und wurden auf dieselbe Weise importiert und transformiert. Sie umfassen Leitungsnetze wie Elektro-, Regen- und Abwasserleitungen sowie Fundamente, Grünbestand (Bäume), Parkplätze, Straßen, Leuchten und Poller. Für die Regen- und Abwasserleitungen sind zusätzlich Höhenangaben und Rohrdurchmesser hinterlegt. Da Gebäude und Infrastruktur auf derselben Datengrundlage beruhen, sind sie in ihrer Lage zueinander weitgehend konsistent. Für die weitere Planung auf dem Campus, etwa für die Standortwahl von Erdwärmesonden, ist zunächst die Lage der Leitungen in der Fläche entscheidend, da die oberflächennahe Infrastruktur Bereiche ausweist, in denen keine Bohrungen oder Eingriffe in den Untergrund erfolgen dürfen. Sie wird deshalb als Vektorlayer auf die Geländeoberfläche projiziert geführt. Ein zusätzlicher 3D-Layer, der die Leitungen entsprechend ihrer Tiefe im Untergrund abbildet, ist derzeit nicht erforderlich. Ob ein solcher Layer künftig im GIS oder im Digitalen Zwilling umgesetzt wird, ist noch festzulegen.
+
+\paragraph{Orthophoto}
+Digitale Orthophotos (DOP) sind georeferenzierte Luftbilder, bei denen die durch Geländerelief, Kameraneigung und Zentralprojektion bedingten Verzerrungen rechnerisch korrigiert wurden, sodass sie maßstabsgetreu und lagerichtig wie eine Karte genutzt werden können. Die digitalen Orthophotos wurden ebenfalls über das Geoportal Sachsen bezogen \parencite{GeoSN-Orthofoto}. Bereitgestellt werden sie als Kacheln mit einer Größe von 2\,km $\times$ 2\,km, wahlweise als 3-Kanal-Farbbilder (RGB) oder als 4-Kanal-Bilder (RGB und Infrarot) \parencite{GeoSN-Orthofoto}. Für das Projekt wurden die vier RGB-Kacheln verwendet, die den \enquote{WIPA\_Datenausschnitt} vollständig abdecken, und auf diesen zugeschnitten. Die Bodenauflösung beträgt 0,2~m. Das Orthophoto dient der Orientierung und dem Abgleich der Vektordaten, etwa der Gebäudeumrisse. \textit{Datenstand: 09.03.2025}
+
+\paragraph{Hydrogeologie} 
+Hydrogeologisch sind am Standort oberflächennah zwei Grundwasserleiter (GWL) von Bedeutung. Zwischen etwa 8,5 und 23\,m unter Geländeoberkante liegt der quartäre Grundwasserleiter der Tieferen Mittelterrasse (GWL~1.5) bestehend aus Kiesen/Sanden. Ohne trennende Schicht schließt sich bis in etwa 49\,m Tiefe der tertiäre Grundwasserleiter der Cottbus-Formation aus Kiesen und Sanden an. Eine ausführliche Beschreibung des Standortmodells findet sich in {Kapitel~\ref{kap:standortmodell}}.
+Für den GWL~1.5 liegen am Standort Stichtagsmessungen der Grundwasserstände sowie Informationen zur Ausbreitung der LCKW-Schadstofffahne vor. Der Grundwasserflurabstand beträgt etwa 12\,m. Diese Daten werden derzeit zusammengestellt und sind noch nicht vollständig in das GIS-Projekt eingebunden. Auf ihrer Grundlage lassen sich künftig die Grundwasserfließrichtungen sowie die Ausbreitung der Schadstoffe über mehrere Jahre hinweg visualisieren.
+
+\paragraph{Messstellen}
+Auf dem Gelände des Wissenschaftsparks befinden sich zahlreiche Grundwassermessstellen (GWM) aus unterschiedlichen Baujahren 17 GWM. Im Rahmen der Planung des KONATES-Projekts und der Detailuntersuchung der Grundwasserkontamination durch leichtflüchtige chlorierte Kohlenwasserstoffe (LCKW), die der Staatsbetrieb Sächsisches Immobilien- und Baumanagement (SIB) durchführte, kamen 2023 acht weitere GWM hinzu. Vier weitere wurden gezielt für KONATES errichtet. Nach der Festlegung des KONATES-Testfeldes wurden dort 2024 weitere 15 GWM und drei Brunnen errichtet.
+Alle Messstellen sind eingemessen und anhand ihrer Koordinaten als Punktlayer in das GIS-Projekt eingebunden. Die Lage ist, wie im gesamten Projekt, in ETRS89 / UTM Zone~33N (EPSG:25833) angegeben. Beim Höhenbezug ist dagegen zu unterscheiden: Ältere Messstellen wurden im Höhensystem DHHN92 eingemessen, neuere im DHHN2016 (DHHN - Deutsches Haupthöhennetz).
+
+\paragraph{Geologie}
+Die geologischen Daten stammen aus dem Hydrogeologischen 3D-Landesmodell des Sächsischen Landesamts für Umwelt, Landwirtschaft und Geologie (LfULG)\footnote{\url{https://luis.sachsen.de/geologie/hydrogeologisches-3d-landesmodell.html}}. Für das Projekt wurde ein Ausschnitt in den Grenzen des \enquote{FIS\_Exportgebiet\_2025\_02\_11} bereitgestellt. Die Daten sind für die Einbindung in das QGIS-Projekt aufbereitet, ihre dreidimensionale Darstellung ist jedoch noch nicht abgeschlossen, da das hierfür benötigte Plugin \texttt{Qgis2threejs} kann derzeit nicht genutzt werden  (vermutlich Firewall). Die in Abbildung~\ref{abb:Kap2_GIS_Ebenen} dargestellte Geologie dient lediglich der Veranschaulichung und basiert auf einem Standortprofil des KONATES-Projekts, nicht auf den Daten des Hydrogeologischen 3D-Landesmodells. Eine ausführliche Beschreibung der Geologie folgt in {Kapitel~\ref{kap:standortmodell}.
+
+\section{Planung 2027} \label{kap:gis-planung}
+
+Für 2027 ist vorgesehen, die Daten der Grundwassermessstellen fertigzustellen und um Ausbaudaten sowie Angaben zur Geologie am jeweiligen Standort zu ergänzen. Darauf aufbauend sollen die Messstellen und die Geologie in QGIS dreidimensional dargestellt werden. Die Ergebnisse der Grundwasser- und Schadstoffanalytik werden ebenfalls eingebunden, sodass sich die Entwicklung der Schadstofffahnen und der Grundwassergleichen über mehrere Jahre hinweg visualisieren lässt.
+
+Die gebäudespezifischen Informationen wie Baujahr, Energie- und Wasserverbrauch sowie Wärmebedarf, die bereits im Digitalen Zwilling vorliegen, sollen zusätzlich in die Attributtabelle der Gebäudedaten übernommen werden. Ergänzend werden die Daten der Solaranlagen eingebunden und in QGIS visualisiert. Der Baumbestand, der bisher als Punktlayer vorliegt, soll künftig dreidimensional dargestellt werden.
+
+Darüber hinaus ist die Einbindung der Ergebnisse aus dem SWMM-Modell (Storm Water Management Model) geplant. Dabei handelt es sich um ein von der US-Umweltbehörde EPA entwickeltes Modell zur Simulation von Niederschlagsabfluss und Entwässerungssystemen, mit dem sich das Abflussverhalten des Regenwassers auf dem Campus abbilden lässt \parencite{EPA-SWMM}. \\
 
 \begin{offenepunkte}
 \begin{itemize}
-  \item \todo{Fehlende Daten, Lizenzfragen, Zuständigkeiten}
+    \item Aktualität der Infrastrukturdaten: Neuere Kanaldaten des SIB existieren, sind jedoch noch nicht freigegeben. Ein aktueller koordinierter Leitungsplan liegt nicht vor. Das SIB erarbeitet derzeit einen künftigen Medienplan für den Wissenschaftspark, ein erster Workshop findet im Januar 2027 statt (Rückmeldung von Imre Strehler vom 12.11.2026 auf Anfrage nach aktuellen Daten). Formelle Anfrage an das SIB in 2027.
+    \item Datengenauigkeit: Umgang mit den Lageabweichungen zwischen CAD-Daten und der Stadtgrundkarte
+    \item Unterirdische Infrastruktur: Festlegung, ob ein 3D-Layer der Leitungen künftig im GIS oder im Digitalen Zwilling umgesetzt wird und ob dieser notwendig ist
+    \item Aktualisierung der Daten: Welche Daten können sich künftig verändern und müssen regelmäßig aktualisiert werden? Rhythmus? 
+    \item Software: Klärung mit der IT, warum das QGIS-Plugin \texttt{Qgis2threejs} nicht funktioniert (vermutlich Firewall)
+    \item Lizenz- und Sicherheitsfragen: Klärung der Nutzungsbedingungen für die sensiblen Infrastrukturdaten, insbesondere im Hinblick auf eine Veröffentlichung im Digitalen Zwilling.
 \end{itemize}
 \end{offenepunkte}
+
+% ---- Tabelle der GIS-Layer in zwei Teilen (ohne zusätzliche Pakete) --------------------
+\begingroup
+\newcommand{\brkus}{\textunderscore\allowbreak}
+\newcommand{\brk}{\let\_\brkus\raggedright\arraybackslash\hspace{0pt}}
+% Zeilen im Wechsel hellblau/weiß; die Zählung beginnt in jeder Ebene neu
+\newcount\zeilennr \newif\ifzebra
+\newcommand{\zebra}{\ifzebra\global\advance\zeilennr by 1 \fi}
+\newcommand{\zfarbe}{\ifzebra\ifodd\zeilennr\cellcolor{campushell}\fi\fi}
+% Ebene aus Abbildung~\ref{abb:gis-ebenen}: fett blau, ohne Hintergrund, danach kleiner Abstand
+\newcommand{\ebene}[1]{\multicolumn{4}{@{}l}{\rule{0pt}{2.4ex}\sffamily\bfseries\color{campusblau}#1}\\
+  \noalign{\vskip 2pt\global\zeilennr=0 \global\zebratrue}}
+% gemeinsame Einstellungen und Kopfzeile für beide Teile
+\newcommand{\layerformat}{\centering\small\setlength{\tabcolsep}{4pt}%
+  \renewcommand{\arraystretch}{0.95}\setlength{\fboxsep}{2pt}}
+\newcommand{\layerkopf}{\noalign{\global\zebrafalse}\tabkopf
+  \tk{Datensatz (GIS-Layer)} & \tk{Inhalt} & \tk{Quelle} & \tk{Status} \\}
+
+% ---- Teil 1 ------------------------------------------------------
+
+\begin{table}[H]
+\layerformat
+\begin{tabularx}{\linewidth}{@{}>{\zebra\zfarbe\brk}p{0.30\linewidth} >{\zfarbe\brk\hsize=1.15\hsize}X >{\zfarbe\brk\hsize=0.85\hsize}X >{\zfarbe}l@{}}
+\layerkopf
+%
+\ebene{Drohnenaufnahmen}
+20230823\_UFZ\_Leipzig\_Thermal\_alles\_10cm & Drohnenaufnahmen Thermal vom UFZ-Gelände & UFZ-Cloud BGR@UFZ & \erledigt \\
+20230823\_UFZ\_Leipzig\_RGB\_alles\_15mm & Drohnenaufnahmen RGB vom UFZ-Gelände & UFZ-Cloud BGR@UFZ & \erledigt \\
+%
+\ebene{3D-Gebäude}
+WIPA\_Datenausschnitt\_3D\_Gebaeude\_LE & 3D-Gebäude im WIPA\_Datenausschnitt & Stadt Leipzig -- Amt für Geoinformation und Bodenordnung & \erledigt \\
+WIPA\_Campus\_3D\_Gebaeude\_LE & 3D-Gebäude auf dem WIPA\_Campus & Stadt Leipzig -- Amt für Geoinformation und Bodenordnung & \erledigt \\
+%
+\ebene{Digitales Oberflächenmodell}
+DOM\_WIPA\_Datenausschnitt & Digitales Oberflächenmodell & Geoportal Sachsen & \erledigt \\
+DGM\_WIPA\_Datenausschnitt & Digitales Geländemodell & Geoportal Sachsen & \erledigt \\
+%
+\ebene{Gebäudeumrisse und amtliche Grenzen}
+Deutschland\_Bundeslaender & Umrandung Deutschland und Bundesländer & Bundesamt für Kartografie und Geodäsie & \erledigt \\
+Leipzig\_SN\_kommunalesgebiet & Umrandung Leipzig & Geoportal Sachsen & \erledigt \\
+Ortsteile\_Leipzig\_LE & Umrandung Leipzig und Stadtteile & Stadt Leipzig -- Amt für Statistik und Wahlen & \erledigt \\
+WIPA\_Datenausschnitt & Rechteck um den Wissenschaftspark und die näher liegende Umgebung & FIS\_Exportgebiet\_2025\_02\_11 aus LUIS\textsuperscript{*} & \erledigt \\
+WIPA\_Campus & Umrandung des Wissenschaftsparks & Stadt Leipzig -- Amt für Geoinformation und Bodenordnung (Industrie und Gewerbe aus Digitaler Stadtgrundkarte) & \erledigt \\
+WIPA\_Datenausschnitt\_Flurstuecke\_SN & Flurstücke (ALKIS\textsuperscript{**}) im WIPA\_Datenausschnitt & Geodaten Sachsen & \erledigt \\
+WIPA\_Datenausschnitt\_GK\_Gebaeude\_LE & Gebäude im WIPA\_Datenausschnitt & Stadt Leipzig -- Amt für Geoinformation und Bodenordnung & \erledigt \\
+%
+\ebene{Infrastruktur}
+Leitungen-Elt\_CAD & Lagepläne zur Infrastruktur, beispielhaft: Elektroleitungen & CAD-Daten vom Standortmanager Herrn Modes (TCM) & \laufend \\
+%
+\ebene{Orthophoto}
+WIPA\_Datenausschnitt\_Orthofoto & Digitales Orthophoto & Geodaten Sachsen & \erledigt \\
+\bottomrule
+\multicolumn{4}{@{}r@{}}{\footnotesize\itshape Fortsetzung auf der nächsten Seite}\\
+\end{tabularx}
+\end{table}
+
+% ---- Teil 2 ------------------------------------------------------
+
+\begin{table}[H]
+\layerformat
+\begin{tabularx}{\linewidth}{@{}>{\zebra\zfarbe\brk}p{0.30\linewidth} >{\zfarbe\brk\hsize=1.15\hsize}X >{\zfarbe\brk\hsize=0.85\hsize}X >{\zfarbe}l@{}}
+\multicolumn{4}{@{}l}{\footnotesize\itshape Tabelle~\ref{tab:gis-daten} (Fortsetzung)}\\
+\layerkopf
+%
+\ebene{Hydrogeologie und Messstellen}
+MST\_WIPA & Lage der Grundwassermessstellen im WIPA & CDM (2023), Multi Tec (2002), Konates\textsuperscript{***} & \laufend \\
+MST\_WIPA\_Grundwasser & Grundwasserstände für Grundwassergleichen & CDM (2023), Multi Tec (2002), Konates\textsuperscript{***} & \laufend \\
+GW\_Gleichen2022 & Grundwassergleichen & CDM (2023), Multi Tec (2002), Konates\textsuperscript{***} & \laufend \\
+MST\_WIPA\_Analytik & Ergebnisse der LHKW-Analytik für Schadstoffausbreitung & CDM (2023), Multi Tec (2002), Konates\textsuperscript{***} & \laufend \\
+%
+\ebene{Geologie}
+MST\_WIPA\_Schichten & Schichtenverzeichnisse als Punktlayer für Stäbchenmodell & CDM (2023), Multi Tec (2002), Konates\textsuperscript{***} & \geplant \\
+WIPA\_Geologisches\_Modell & (Hydro-)Geologische Schichten im Untergrund & Für FIS\_Exportgebiet\_2025\_02\_11 aus LUIS\textsuperscript{*} & \geplant \\
+%
+\ebene{Modellergebnisse}
+WIPA\_SWMM\_Ergebnisse & Ergebnisse aus dem SWMM-Modell & UFZ-Cloud BGR@UFZ & \geplant \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize\raggedright
+\textsuperscript{*}\,LUIS -- Landwirtschafts- und Umweltinformationssystem für Geodaten\\
+\textsuperscript{**}\,ALKIS -- Amtliches Liegenschaftskatasterinformationssystem\\
+\textsuperscript{***}\,Quellen der Messstellendaten: CDM (2023): Detailuntersuchung der
+LCKW-Kontaminationen im Grundwasser, Zwischenbericht Grundwassersondierungen, Bericht-Nr.~02,
+im Auftrag des SIB; Multi Tec (2002): Ergebnisbericht zur Grundwasseruntersuchung 2002,
+im Auftrag des SIB; Daten vom KONATES-Projekt \ordner{02_Rohdaten}
+
+\caption{Übersicht der Datensätze im GIS-Projekt, geordnet nach den Ebenen in Abbildung~\ref{abb:Kap2_GIS_Ebenen}.}
+\label{tab:gis-daten}
+\end{table}
+\endgroup
