@@ -27,12 +27,11 @@ entwickelt, damit Planung, Bau und Messkonzepte von Anfang an auf die späteren
 Forschungsfragen ausgerichtet werden können.
 
 Die Themenfelder des Forschungsprogramms decken sowohl natur- als auch
-ingenieurwissenschaftliche Aspekte ab (Abschnitt~\ref{sec:themen}). Erste Forschungsideen
+ingenieurwissenschaftliche Aspekte ab. Erste Forschungsideen
 werden in diesem ersten Jahresbericht entwickelt und in den folgenden Berichten
 kontinuierlich fortgeschrieben. Das Programm gliedert sich in ein Erkundungsprogramm mit
-Vorhaben, die für die Planung der Geothermieanlage unmittelbar benötigt werden
-(Abschnitt~\ref{sec:erkundungsprogramm}), und in weiterführende Forschungsideen
-(Abschnitt~\ref{sec:forschungsideen}).
+Vorhaben, die für die Planung der Geothermieanlage unmittelbar benötigt werden, 
+und in weiterführende Forschungsideen (Abschnitt~\ref{sec:forschungsideen}).
 
 Die verfügbaren Mittel dienen in erster Linie dem Aufbau der Forschungsinfrastruktur. Es ist
 daher absehbar, dass der Großteil der Forschung mit den BGR-Infrastrukturen über
@@ -40,6 +39,7 @@ Drittmittel finanziert werden muss. Projektanträge sind deshalb frühzeitig zu 
 zu stellen. Ziel ist es, den Wissenschaftspark Leipzig langfristig als Reallabor für die
 Entwicklung eines CO\textsubscript{2}-freien Campus zu etablieren.
 
+\begin{comment}
 \clearpage
 % ---------------------------------------------------------------------
 \section{Erkundungsprogramm (kurz- und mittelfristig)}\label{sec:erkundungsprogramm}
@@ -56,10 +56,13 @@ Entwicklung eines CO\textsubscript{2}-freien Campus zu etablieren.
 \caption{Vorhaben des Erkundungsprogramms.}
 \label{tab:erkundungsprogramm}
 \end{table}
+\end{comment}
 
 % ---------------------------------------------------------------------
 \section{Forschungsideen (mittel- und langfristig)}\label{sec:forschungsideen}
 \todo{Weiterführende Fragestellungen, mögliche Drittmittelprojekte und Kooperationen.}
+
+\subsection{Mikrobiologie}\label{sec:mikrobiologie}
 
 \begin{forschungsidee}{Mikroorganismen im Wirkungsbereich der Geothermieanlage}
 \textbf{Fragestellung:} Wir wollen untersuchen, welche Mikroorganismen im Wirkungsbereich der
@@ -81,20 +84,20 @@ Forschungsaspekt.
   \item isotopenchemische und mikrobiologische Analysen von Grundwässern aus verschiedenen
         geologischen Schichten im zeitlichen Verlauf (wenn möglich).
 \end{itemize}
-Details siehe Abschnitt~\ref{sec:mikrobiologie}.
 
 \medskip\noindent\textbf{Beteiligte:} Jan Birkigt, Ivonne Nijenhuis, Carsten Vogt
 \hfill \textbf{Zeithorizont:} \todo{Zeithorizont}
 \end{forschungsidee}
 
+\begin{comment}
 % ---------------------------------------------------------------------
 \section{Themenfelder}\label{sec:themen}
 
 \subsection{Geophysik}
 \todo{…}
+\end{comment}
 
-\subsection{Mikrobiologie}\label{sec:mikrobiologie}
-
+\bigskip
 Der Untergrund gehört zu den größten Lebensräumen für mikrobielles Leben auf der Erde -- über die
 strukturelle und funktionelle mikrobielle Vielfalt in Abhängigkeit von der Tiefe und dem
 Untergrundgestein ist aber wenig bekannt. Wir wollen untersuchen, welche Mikroorganismen im
@@ -116,6 +119,7 @@ Effekt würden wir über biologische und isotopenchemische Tracer nachweisen wol
 
 Methodisch wollen wir wie folgt vorgehen:
 \begin{itemize}
+\tightlist
   \item Gewinnung von unbeeinflussten Feststoffproben aus einer Bohrung bis in eine Tiefe von
         etwa \SI{100}{m}; die Proben sollten aus allen relevanten geologischen Schichten stammen
         und ein hochaufgelöstes Tiefenprofil ergeben.
@@ -152,6 +156,30 @@ ergänzt durch tiefe Erdwärmesonden bis etwa \SI{400}{m}, die weit in das Festg
 (Kapitel~\ref{kap:roadmap}). In beiden Tiefenbereichen bestimmen unterschiedliche Prozesse den
 Wärmetransport (Abbildung~\ref{abb:hybride-ews}). Daraus ergibt sich die Frage, wie flache und
 tiefe Sonden als hybrides System gemeinsam optimal betrieben werden können.
+
+\bigskip
+\begin{forschungsidee}{Optimierung hybrider Erdwärmesondensysteme}
+\textbf{Fragestellung:} Wie lässt sich das Energie-Gesamtsystem des Wissenschaftsparks für
+hybride Erdwärmesonden, also flache und tiefe Sonden, optimal gestalten? Das Gesamtsystem
+umfasst
+\begin{itemize}
+  \item die Wärmequelle und den Wärmespeicher, also das hydrogeologische System des Untergrunds,
+  \item die Wärmeabnahme und -abgabe in den Gebäuden sowie
+  \item die Stromversorgung der Wärmepumpen, z.\,B. über Photovoltaik.
+\end{itemize}
+
+\textbf{Wissenschaftlicher Ansatz:} Durch eine Kombination von Messverfahren und
+Systemmodellierung werden Optionen für das Energie-Gesamtsystem erarbeitet. Dabei sind die
+unterschiedlichen Prozesse in den beiden Tiefenbereichen zu berücksichtigen:
+\begin{itemize}
+  \item oberflächennah die Grundwasserströmung und damit advektive Transportprozesse
+        (Abschnitt~\ref{sec:waermeausbreitung}),
+  \item in größeren Teufen vorwiegend die Wärmeleitung im Festgestein.
+\end{itemize}
+Ziel der Systemanalyse ist ein optimaler Betrieb der verschiedenen Erdwärmesondensysteme.
+
+\medskip\noindent\textbf{Beteiligte:} ENVINF, HTWK \hfill \textbf{Zeithorizont:} mittel- bis langfristig
+\end{forschungsidee}
 
 \begin{figure}[H]
 \centering
@@ -197,31 +225,10 @@ PV-Stromversorgung (nicht maßstäblich).}
 \label{abb:hybride-ews}
 \end{figure}
 
-\begin{forschungsidee}{Optimierung hybrider Erdwärmesondensysteme}
-\textbf{Fragestellung:} Wie lässt sich das Energie-Gesamtsystem des Wissenschaftsparks für
-hybride Erdwärmesonden, also flache und tiefe Sonden, optimal gestalten? Das Gesamtsystem
-umfasst
-\begin{itemize}
-  \item die Wärmequelle und den Wärmespeicher, also das hydrogeologische System des Untergrunds,
-  \item die Wärmeabnahme und -abgabe in den Gebäuden sowie
-  \item die Stromversorgung der Wärmepumpen, z.\,B. über Photovoltaik.
-\end{itemize}
-
-\textbf{Wissenschaftlicher Ansatz:} Durch eine Kombination von Messverfahren und
-Systemmodellierung werden Optionen für das Energie-Gesamtsystem erarbeitet. Dabei sind die
-unterschiedlichen Prozesse in den beiden Tiefenbereichen zu berücksichtigen:
-\begin{itemize}
-  \item oberflächennah die Grundwasserströmung und damit advektive Transportprozesse
-        (Abschnitt~\ref{sec:waermeausbreitung}),
-  \item in größeren Teufen vorwiegend die Wärmeleitung im Festgestein.
-\end{itemize}
-Ziel der Systemanalyse ist ein optimaler Betrieb der verschiedenen Erdwärmesondensysteme.
-
-\medskip\noindent\textbf{Beteiligte:} \todo{\kz{NN}} \hfill \textbf{Zeithorizont:} mittel- bis langfristig
-\end{forschungsidee}
-
+\begin{comment}
 \subsection{Data Science}
 \todo{…}
 
 \subsection{Weitere Themen}
 \todo{…}
+\end{comment}
