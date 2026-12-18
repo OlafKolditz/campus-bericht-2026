@@ -105,6 +105,12 @@
 \setlist{itemsep=2pt,topsep=4pt}
 \setlist[itemize,1]{label=\textcolor{campuswarm}{\small\raisebox{0.15ex}{$\blacktriangleright$}}}
 \setlist[itemize,2]{label=\textcolor{campuspetrol}{\textbullet}}
+% Kompakte Listen ohne Zusatzabstände zwischen den Anstrichen, zwei Varianten:
+%   \begin{itemize}[tight] ... \end{itemize}      (enumitem-Option, auch für enumerate)
+%   \begin{itemize}\tightlist ... \end{itemize}   (Pandoc-kompatibel)
+\SetEnumitemKey{tight}{itemsep=0pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}}
 \RequirePackage{amsmath,amssymb}
 \RequirePackage[locale=DE,per-mode=symbol]{siunitx}
 \sisetup{detect-weight=true}  % \num{} in Fettdruck mitfetten
@@ -167,12 +173,37 @@
 \newcommand{\geplant}{\textcolor{campusgrau}{\faIcon[regular]{circle}}}
 
 % Platzhalter für noch fehlende Texte (in der Endfassung leer lassen)
-\newcommand{\todo}[1]{\leavevmode{\sffamily\small\color{campuswarm}[\,\faIcon{pen}~#1\,]}}
+% Jeder Platzhalter wird zusätzlich in die To-do-Liste am Ende des Berichts
+% eingetragen (\listoftodos, Datei main.tdo), mit Kapitel, Seite und Link.
+\DeclareNewTOC[type=todoeintrag,types=todoeintraege,
+  listname={To-do-Liste},tocentrystyle=tocline,
+  tocentryentryformat=\small,tocentrypagenumberformat=\small\color{campusgrau},
+  tocentryindent=0pt,tocentrynumwidth=2.6em]{tdo}
+\newcommand{\todokapitel}{\ifnum\value{chapter}=0 --\else\thechapter\fi}
+% Schalter: \todosaus blendet alle Platzhalter und die To-do-Liste aus,
+% \todosein (Standard) zeigt sie wieder an. Setzen in main.tex vor \begin{document}.
+\newif\iftodosanzeigen \todosanzeigentrue
+\newcommand{\todosaus}{\todosanzeigenfalse}
+\newcommand{\todosein}{\todosanzeigentrue}
+\DeclareRobustCommand{\todo}[1]{%
+  \iftodosanzeigen
+    \leavevmode
+    \phantomsection\addcontentsline{tdo}{todoeintrag}{\protect\numberline{\todokapitel}#1}%
+    {\sffamily\small\color{campuswarm}[\,\faIcon{pen}~#1\,]}%
+  \else
+    \@bsphack\@esphack% nichts ausgeben, Leerzeichen wie bei \label behandeln
+  \fi}
+\setuptoc{tdo}{totoc}
+\BeforeStartingTOC[tdo]{%
+  Die folgende Liste wird beim Kompilieren automatisch aus allen \texttt{\textbackslash todo\{\dots\}}-Platzhaltern
+  erzeugt. Links steht das Kapitel (\enquote{--} für Titelei und Vorspann), rechts die Seite;
+  ein Klick auf einen Eintrag springt an die Stelle im Text.\par\medskip}
+\newcommand{\listoftodos}{\iftodosanzeigen\listoftodoeintraege\fi}
 
 % ---------------------------------------------------------------------
 %  Literatur (biblatex + Biber)
 % ---------------------------------------------------------------------
-\RequirePackage[backend=biber,style=authoryear,maxcitenames=2,
+\RequirePackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=99,
                 giveninits=true,uniquename=false,dashed=false]{biblatex}
 \setlength{\bibitemsep}{0.4\baselineskip}
 \appto{\bibsetup}{\raggedright}

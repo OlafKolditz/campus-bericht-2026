@@ -42,8 +42,11 @@ Synchronisation über GitHub kaum Konflikte.
 | `\kapitelteam{\kz{OK}, \kz{RT}}{\kz{HW}}` | Zeile „Verantwortlich / Beratend“ unter dem Kapiteltitel |
 | `\kz{OK}` | Personenkürzel einheitlich setzen |
 | `\todo{…}` | orange Platzhalter für fehlenden Text (vor Abgabe entfernen) |
+| `\listoftodos` | automatische To-do-Liste aller `\todo{…}` (am Berichtsende) |
+| `\todosaus` / `\todosein` | in `main.tex`: alle `\todo{…}` und die To-do-Liste aus- bzw. einblenden |
 | `\erledigt`, `\laufend`, `\geplant` | Statussymbole für Tabellen |
 | `\tabkopf \tk{Spalte} & …` | farbiger Tabellenkopf |
+| `\begin{itemize}[tight]` oder `\begin{itemize}\tightlist` | kompakte Liste ohne Zusatzabstände (auch für `enumerate`) |
 | `kernaussagen` | blauer Kasten mit Kernaussagen am Kapitelanfang |
 | `meilenstein` | grüner Kasten für erreichte Meilensteine |
 | `forschungsidee{Titel}` | oranger Kasten für Forschungsideen |
@@ -78,7 +81,8 @@ Stand: 17.12.2026. Erledigte Punkte bitte abhaken (`[x]`).
 - [ ] Anhang A: Langformen von KONATES und BGR-I ergänzen
 
 **Literatur (`literatur.bib`)**
-- [ ] Weiß et al. 2026, Dörnbrack et al. 2025 und 2026: Titel und Erscheinungsort ergänzen
+- [x] Weiß et al. 2027 (KONATES-Buch, Springer Spektrum) vervollständigt
+- [ ] Dörnbrack et al. 2025 und 2026: Titel und Erscheinungsort ergänzen
 - [ ] Hastreiter et al. 2026: Band und Seiten; Jäschke et al. 2026: Autoren und Status
 - [ ] LfULG-Webquellen: Abrufdaten ergänzen (sonst „o. D.[a–d]“)
 - [ ] Ggf. Geoenergiekonzept EasyQuart aufnehmen

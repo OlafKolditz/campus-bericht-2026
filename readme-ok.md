@@ -31,4 +31,45 @@ Durch eine Kombination von Messverfahren und System-Modellierung sollen Optionen
 (7) Zusammenfassung
 Erstelle für die Zusammenfassung zu Beginn des Berichts einen grafischen Abstrakt des Gesamtberichts mit einer kurzen Beschreibung (halbe Seite), so dass beides auf eine Seite passt.
 
-(99) KI Nutzung: Für die Gestaltung des Berichts, Layout, sprachliche Verbesserungen sowie  Literaturrecherche, wurde das KI-Modell Claude Opus 5.5
+18.12.2026
+
+(4) Kap. 8: Ausblick 2027
+Bitte fasse die in den vorangangenen Kapitel genannten Ziel für 2027 hier noch einmal zusammen (jeweils ein kurzer Abschnitt pro Kapitel in 8.1) und schlage entsprechende Meilensteine vor.
+
+(5) Literatur:
+Vervollständige die Literaturstelle Weiß et al. (2027), siehe: https://link.springer.com/book/9783662747889
+
+(6) Autoren auf der Titelseite:
+Ergänze folgende Institutionen auf der Seite Projektteam und Zuständigkeiten vor der Autorentabelle:
+
+Helmholtz-Zentrum für Umweltforschung GmbH UFZ
+- Department Umweltinformatik (ENVINF)
+- Department Monitoring- und Erkundungstechnologien (MET)
+- Department Technische Biogeochemie (TEC)
+- Department Systemische Umweltbiotechnologie (SUBT)
+Hochschule für Technik, Wirtschaft und Kultur Leipzig HTWK
+- Professur Angewandte Mechanik
+
+(7)
+Platziere folgenden KI Disclaimer unten auf der Seite Projektteam und Zuständigkeiten (mit einer dezenten Box):
+Hinweis zu KI-Nutzung: Für die Gestaltung des Berichts, Layout, sprachliche Verbesserungen sowie Literaturrecherche, wurde das KI-Modell Claude Opus 5.5 verwendet. 
+
+Die inhaltliche Verantwortung liegt bei den Autoren
+
+(8) Tabelle Projektteam und Zuständigkeiten
+Ergänze eine Spalte rechts mit den Kapitelnamen.
+
+(2) TeX: 
+Bitte ergänze eine ToDo Liste am Ende des Berichts mit allen aktuellen \todo{...}
+Bitte ergänze für das Makro \todo eine disable Funktionalität, so dass alle \todo{} ausgeschaltet werden können.
+Bitte ergänze ein Makro für eine thightlist (geringe Abstände zwischen Anstrichen von Listen).
+
+Overleaf:
+
+(1) weitere Abstimmung mit SIB
+
+(3) Kap. 5: Absätze zusammenführen
+
+
+
+
