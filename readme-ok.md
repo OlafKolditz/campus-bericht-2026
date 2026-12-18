@@ -59,10 +59,16 @@ Die inhaltliche Verantwortung liegt bei den Autoren
 (8) Tabelle Projektteam und Zuständigkeiten
 Ergänze eine Spalte rechts mit den Kapitelnamen.
 
-(2) TeX: 
+(9) TeX: 
 Bitte ergänze eine ToDo Liste am Ende des Berichts mit allen aktuellen \todo{...}
 Bitte ergänze für das Makro \todo eine disable Funktionalität, so dass alle \todo{} ausgeschaltet werden können.
 Bitte ergänze ein Makro für eine thightlist (geringe Abstände zwischen Anstrichen von Listen).
+
+
+(10) 
+Bitte die Abbildungen in Kap. 3 im Text referenzieren.
+Bitte den Text aus Geothermie-Mikrobiologie_final.docx (in C:\User\94-CLD\campus\Bericht-2026\material) in die Forschungsideen (6.2) in den Abschnitt 6.3.2 integrieren.
+
 
 Overleaf:
 
